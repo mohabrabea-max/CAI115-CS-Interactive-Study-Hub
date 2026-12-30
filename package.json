@@ -1,0 +1,29 @@
+{
+  "name": "cai115-cs-interactive-study-hub",
+  "version": "1.0.0",
+  "description": "Standalone Offline Chrome Interactive CS & C++ Study Hub for CAI115 (MUC / FCAI)",
+  "author": "Mohab Rabea (Group GD1 — Faculty of Computers and Artificial Intelligence)",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:chrome": "tsc --noEmit && vite build --config vite.chrome.config.ts && node scripts/build-chrome-singlefile.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

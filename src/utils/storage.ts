@@ -1,0 +1,91 @@
+import type { StudyProgress } from '../types/course';
+
+const STORAGE_KEY = 'cai115_study_hub_v1';
+
+export const DEFAULT_PROGRESS: StudyProgress = {
+  completedChapters: [],
+  checkedItems: {},
+  quizScores: {},
+  solvedDebugIds: [],
+  solvedOutputIds: [],
+  essaySelfGrades: {},
+  bookmarks: [],
+  notes: {},
+  mockExamHistory: [],
+};
+
+export function loadProgress(): StudyProgress {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_PROGRESS };
+    const parsed = JSON.parse(raw) as Partial<StudyProgress>;
+    return {
+      completedChapters: Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [],
+      checkedItems: parsed.checkedItems && typeof parsed.checkedItems === 'object' ? parsed.checkedItems : {},
+      quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
+      solvedDebugIds: Array.isArray(parsed.solvedDebugIds) ? parsed.solvedDebugIds : [],
+      solvedOutputIds: Array.isArray(parsed.solvedOutputIds) ? parsed.solvedOutputIds : [],
+      essaySelfGrades:
+        parsed.essaySelfGrades && typeof parsed.essaySelfGrades === 'object' ? parsed.essaySelfGrades : {},
+      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+      notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+      mockExamHistory: Array.isArray(parsed.mockExamHistory) ? parsed.mockExamHistory : [],
+    };
+  } catch {
+    return { ...DEFAULT_PROGRESS };
+  }
+}
+
+export function saveProgress(progress: StudyProgress): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Ignore storage quota or private-mode errors safely on file://
+  }
+}
+
+export function exportProgressJson(progress: StudyProgress): void {
+  const payload = {
+    app: 'CAI115-CS-Interactive-Study-Hub',
+    author: 'Mohab Rabea — Group GD1, FCAI, May University in Cairo',
+    exportedAt: new Date().toISOString(),
+    progress,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `cai115-study-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function parseImportedProgress(text: string): StudyProgress | null {
+  try {
+    const parsed = JSON.parse(text) as { progress?: Partial<StudyProgress> } & Partial<StudyProgress>;
+    const src = parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : parsed;
+    if (
+      !Array.isArray(src.completedChapters) &&
+      typeof src.checkedItems !== 'object' &&
+      typeof src.quizScores !== 'object'
+    ) {
+      return null;
+    }
+    return {
+      completedChapters: Array.isArray(src.completedChapters) ? src.completedChapters : [],
+      checkedItems: src.checkedItems && typeof src.checkedItems === 'object' ? src.checkedItems : {},
+      quizScores: src.quizScores && typeof src.quizScores === 'object' ? src.quizScores : {},
+      solvedDebugIds: Array.isArray(src.solvedDebugIds) ? src.solvedDebugIds : [],
+      solvedOutputIds: Array.isArray(src.solvedOutputIds) ? src.solvedOutputIds : [],
+      essaySelfGrades:
+        src.essaySelfGrades && typeof src.essaySelfGrades === 'object' ? src.essaySelfGrades : {},
+      bookmarks: Array.isArray(src.bookmarks) ? src.bookmarks : [],
+      notes: src.notes && typeof src.notes === 'object' ? src.notes : {},
+      mockExamHistory: Array.isArray(src.mockExamHistory) ? src.mockExamHistory : [],
+    };
+  } catch {
+    return null;
+  }
+}

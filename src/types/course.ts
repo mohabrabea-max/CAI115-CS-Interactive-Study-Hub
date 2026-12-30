@@ -1,0 +1,238 @@
+export type TrackId = 'cpp' | 'cs';
+export type LangMode = 'bilingual' | 'en';
+export type ThemeMode = 'dark' | 'light';
+export type ChapterTabId = 'notes' | 'practice' | 'debug' | 'output' | 'examples' | 'pitfalls' | 'quiz';
+
+export type QuestionSourceTag =
+  | 'pdf'
+  | 'lab'
+  | 'sheet'
+  | 'assignment'
+  | 'quiz'
+  | 'revision'
+  | 'midterm-exam'
+  | 'dynamic';
+
+export interface RuleSymbol {
+  symbol: string;
+  meaningEn: string;
+  meaningAr: string;
+  example?: string;
+}
+
+export interface RuleCard {
+  id: string;
+  syntax: string;
+  titleEn: string;
+  titleAr: string;
+  sectionRef: string;
+  summaryEn: string;
+  summaryAr: string;
+  symbols: RuleSymbol[];
+}
+
+export interface CalloutBox {
+  labelEn: string;
+  labelAr: string;
+  textEn: string;
+  textAr: string;
+  variant: 'tip' | 'warning' | 'trap' | 'code';
+}
+
+export interface ModuleSection {
+  number: string;
+  titleEn: string;
+  titleAr: string;
+  summaryEn: string;
+  summaryAr: string;
+  keyPointsEn: string[];
+  keyPointsAr: string[];
+  codeSnippet?: string;
+  callout?: CalloutBox;
+  rules?: RuleCard[];
+}
+
+export interface WorkedExampleStep {
+  labelEn: string;
+  labelAr: string;
+  content: string;
+}
+
+export interface WorkedExample {
+  id: string;
+  titleEn: string;
+  titleAr: string;
+  sectionRef: string;
+  givenEn: string;
+  givenAr: string;
+  requiredEn: string;
+  requiredAr: string;
+  formulaOrCode: string;
+  isCode?: boolean;
+  defaultStdin?: string;
+  steps: WorkedExampleStep[];
+  answerEn: string;
+  answerAr: string;
+}
+
+export interface MisconceptionItem {
+  mythEn: string;
+  mythAr: string;
+  factEn: string;
+  factAr: string;
+  example?: string;
+}
+
+export interface ChecklistItem {
+  id: string;
+  textEn: string;
+  textAr: string;
+}
+
+export interface CppStarterProgram {
+  id: string;
+  titleEn: string;
+  titleAr: string;
+  descEn: string;
+  descAr: string;
+  code: string;
+  defaultStdin: string;
+  sourceLabel?: string;
+}
+
+export interface CppTestCase {
+  stdin: string;
+  expectedOutput: string;
+  labelEn?: string;
+  labelAr?: string;
+}
+
+export interface CppDebugChallenge {
+  id: string;
+  titleEn: string;
+  titleAr: string;
+  promptEn: string;
+  promptAr: string;
+  buggyCode: string;
+  solutionCode: string;
+  hintEn: string;
+  hintAr: string;
+  testCases: CppTestCase[];
+  requireSubstrings?: string[];
+  sourceLabel?: string;
+}
+
+export interface CppOutputChallenge {
+  id: string;
+  titleEn: string;
+  titleAr: string;
+  code: string;
+  stdin: string;
+  expectedOutput: string;
+  explanationEn: string;
+  explanationAr: string;
+  sourceLabel?: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  chapterId: number;
+  track: TrackId;
+  type?: 'mcq' | 'tf';
+  questionEn: string;
+  questionAr: string;
+  codeSnippet?: string;
+  optionsEn: string[];
+  optionsAr: string[];
+  correctIndex: number;
+  explanationEn: string;
+  explanationAr: string;
+  sourceTag?: QuestionSourceTag;
+  sourceLabel?: string;
+  excludeFromMidtermMock?: boolean;
+}
+
+export type EssayCategory =
+  | 'theory'
+  | 'comparison'
+  | 'conversion'
+  | 'arithmetic'
+  | 'logic'
+  | 'flowchart'
+  | 'cpp-program';
+
+export interface EssayQuestion {
+  id: string;
+  chapterId: number;
+  track: TrackId;
+  category: EssayCategory;
+  titleEn: string;
+  titleAr: string;
+  promptEn: string;
+  promptAr: string;
+  codeSnippet?: string;
+  modelAnswerEn: string;
+  modelAnswerAr: string;
+  modelCode?: string;
+  flowchartSteps?: string[];
+  rubricPointsEn: string[];
+  rubricPointsAr: string[];
+  sourceTag: Exclude<QuestionSourceTag, 'dynamic'>;
+  sourceLabel: string;
+}
+
+export interface StudyModule {
+  id: number;
+  track: TrackId;
+  moduleCode: string;
+  accent: string;
+  titleEn: string;
+  titleAr: string;
+  subtitleEn: string;
+  subtitleAr: string;
+  overviewEn: string;
+  overviewAr: string;
+  sourceNote: { en: string; ar: string };
+  sections: ModuleSection[];
+  rules: RuleCard[];
+  workedExamples: WorkedExample[];
+  misconceptions: MisconceptionItem[];
+  checklist: ChecklistItem[];
+  quiz: QuizQuestion[];
+  starters?: CppStarterProgram[];
+  debugChallenges?: CppDebugChallenge[];
+  outputChallenges?: CppOutputChallenge[];
+  labTitleEn: string;
+  labTitleAr: string;
+  labDescEn: string;
+  labDescAr: string;
+}
+
+export interface TrackMeta {
+  id: TrackId;
+  titleEn: string;
+  titleAr: string;
+  descEn: string;
+  descAr: string;
+  badgeClass: string;
+  accentBorder: string;
+}
+
+export interface MockExamRecord {
+  date: string;
+  mode: string;
+  score: number;
+  total: number;
+}
+
+export interface StudyProgress {
+  completedChapters: number[];
+  checkedItems: Record<string, boolean>;
+  quizScores: Record<number, { best: number; total: number }>;
+  solvedDebugIds: string[];
+  solvedOutputIds: string[];
+  essaySelfGrades: Record<string, 'full' | 'partial' | 'review'>;
+  bookmarks: number[];
+  notes: Record<number, string>;
+  mockExamHistory: MockExamRecord[];
+}
