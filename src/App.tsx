@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { ALL_MODULES, CPP_MODULES, CS_MODULES, getModuleById } from './data/courseIndex';
 import type { ChapterTabId, LangMode, StudyProgress, ThemeMode, TrackId } from './types/course';
-import { DEFAULT_PROGRESS, loadProgress, saveProgress } from './utils/storage';
+import { DEFAULT_PROGRESS, loadLang, loadProgress, loadTheme, saveLang, saveProgress, saveTheme } from './utils/storage';
 import { DashboardView } from './components/DashboardView';
 import { ModuleView } from './components/ModuleView';
 import { ExamsHubView } from './components/ExamsHubView';
@@ -35,12 +35,14 @@ type RouteState =
   | { view: 'playground' }
   | { view: 'module'; moduleId: number; initialTab: ChapterTabId };
 
-const PLAYGROUND_STARTERS = ALL_MODULES.filter((m) => m.track === 'cpp').flatMap((m) => m.starters ?? []).slice(0, 6);
+const PLAYGROUND_STARTERS = CPP_MODULES
+  .map((m) => m.starters?.[0])
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
 export default function App() {
   const [route, setRoute] = useState<RouteState>({ view: 'dashboard' });
-  const [lang, setLang] = useState<LangMode>('bilingual');
-  const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [lang, setLang] = useState<LangMode>(() => loadLang());
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -54,7 +56,13 @@ export default function App() {
     const html = document.documentElement;
     if (theme === 'dark') html.classList.add('dark');
     else html.classList.remove('dark');
+    saveTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'bilingual' ? 'ar' : 'en';
+    saveLang(lang);
+  }, [lang]);
 
   useEffect(() => {
     saveProgress(progress);
@@ -98,10 +106,12 @@ export default function App() {
     if (total <= 0) return;
     setProgress((p) => {
       const existing = p.quizScores[id];
+      if (existing && total < existing.total) return p;
       const newRatio = score / total;
       const oldRatio = existing && existing.total > 0 ? existing.best / existing.total : -1;
       const shouldUpdate =
         !existing ||
+        total > existing.total ||
         newRatio > oldRatio ||
         (Math.abs(newRatio - oldRatio) < 1e-9 && total >= existing.total);
       if (!shouldUpdate) return p;
@@ -115,11 +125,13 @@ export default function App() {
       solvedDebugIds: p.solvedDebugIds.includes(challengeId) ? p.solvedDebugIds : [...p.solvedDebugIds, challengeId],
     }));
 
-  const markOutputSolved = (challengeId: string) =>
+  const markOutputSolved = (challengeId: string) => {
+    if (challengeId.startsWith('dyn_trace_')) return;
     setProgress((p) => ({
       ...p,
       solvedOutputIds: p.solvedOutputIds.includes(challengeId) ? p.solvedOutputIds : [...p.solvedOutputIds, challengeId],
     }));
+  };
 
   const setEssayGrade = (id: string, grade: 'full' | 'partial' | 'review') =>
     setProgress((p) => ({ ...p, essaySelfGrades: { ...p.essaySelfGrades, [id]: grade } }));
@@ -159,8 +171,8 @@ export default function App() {
           </button>
         </div>
 
-        {/* Global Search (hidden on tiny portrait widths, shown inside Dashboard instead) */}
-        <div className="hidden sm:block relative flex-1 max-w-md mx-1">
+        {/* Global Search (wider on desktop; mobile icon jumps straight to search input) */}
+        <div className="hidden sm:block relative flex-1 max-w-lg mx-1">
           <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -170,12 +182,28 @@ export default function App() {
               if (route.view !== 'dashboard') setRoute({ view: 'dashboard' });
             }}
             dir={isBi ? 'rtl' : 'ltr'}
-            placeholder={isBi ? 'ابحث في دروس C++ و CS...' : 'Search C++, conversions, gates...'}
+            placeholder={isBi ? 'ابحث في دروس C++ و CS...' : 'Search C++, CS, gates...'}
             className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-shadow"
           />
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              if (route.view !== 'dashboard') setRoute({ view: 'dashboard' });
+              setSidebarOpen(false);
+              window.setTimeout(() => {
+                const el = document.getElementById('mobile-global-search');
+                el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el?.focus();
+              }, 80);
+            }}
+            aria-label="Search modules"
+            className="sm:hidden btn-press p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            <Search className="w-4 h-4 text-cyan-500" />
+          </button>
           <button
             type="button"
             onClick={() => setLang((l) => (l === 'bilingual' ? 'en' : 'bilingual'))}
@@ -261,7 +289,7 @@ export default function App() {
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   {item.icon}
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate" dir={isBi ? 'rtl' : 'ltr'}>{item.label}</span>
                 </span>
                 {'badge' in item && item.badge !== null && (
                   <span
@@ -302,7 +330,7 @@ export default function App() {
                       <span className="ltr-math font-bold shrink-0 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">
                         {String(m.id).padStart(2, '0')}
                       </span>
-                      <span className={`truncate flex-1 ${isBi ? 'text-right' : 'text-left'}`} dir={isBi ? 'rtl' : 'ltr'}>
+                      <span className={`line-clamp-2 leading-snug flex-1 ${isBi ? 'text-right' : 'text-left'}`} dir={isBi ? 'rtl' : 'ltr'}>
                         {isBi ? m.titleAr : m.titleEn}
                       </span>
                     </span>
@@ -338,7 +366,7 @@ export default function App() {
                       <span className="ltr-math font-bold shrink-0 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">
                         {String(m.id).padStart(2, '0')}
                       </span>
-                      <span className={`truncate flex-1 ${isBi ? 'text-right' : 'text-left'}`} dir={isBi ? 'rtl' : 'ltr'}>
+                      <span className={`line-clamp-2 leading-snug flex-1 ${isBi ? 'text-right' : 'text-left'}`} dir={isBi ? 'rtl' : 'ltr'}>
                         {isBi ? m.titleAr : m.titleEn}
                       </span>
                     </span>
@@ -422,8 +450,8 @@ export default function App() {
               <div className="space-y-4 pb-10">
                 <div className="rounded-2xl border border-cyan-500/30 bg-white dark:bg-slate-900/90 p-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <h1 className="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
-                      <Terminal className="w-6 h-6 text-cyan-500" />
+                    <h1 className="text-xl sm:text-2xl font-extrabold flex items-center gap-2" dir={isBi ? 'rtl' : 'ltr'}>
+                      <Terminal className="w-6 h-6 text-cyan-500 shrink-0" />
                       <span>{isBi ? 'ملعب وكومبايلر C++ الحر (100% أوفلاين)' : 'Free C++ Offline Playground & Tracer'}</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
@@ -444,7 +472,13 @@ export default function App() {
           </div>
 
           <footer className="mt-8 py-4 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-            <strong>Mohab Rabea</strong> · Group <strong>GD1</strong> · طالب في كلية الحاسبات والذكاء الاصطناعي (FCAI) · May University in Cairo — CAI115 Intro to CS &amp; C++ (100% Offline)
+            <strong>Mohab Rabea</strong> · Group <strong>GD1</strong> ·{' '}
+            {isBi ? (
+              <span dir="rtl" className="inline-block">طالب في كلية الحاسبات والذكاء الاصطناعي (FCAI)</span>
+            ) : (
+              <span>Student at Faculty of Computers &amp; AI (FCAI)</span>
+            )}{' '}
+            · May University in Cairo — CAI115 Intro to CS &amp; C++ (Online &amp; Offline PWA)
           </footer>
         </main>
       </div>

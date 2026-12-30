@@ -95,6 +95,19 @@ input[type='range'] {
   }
 }
 
+@keyframes wireFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-wire-flow {
+  animation: wireFlow 0.9s linear infinite;
+}
+
 .animate-view-enter {
   animation: viewEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -129,7 +142,8 @@ input[type='range'] {
 @media (prefers-reduced-motion: reduce) {
   .animate-view-enter,
   .animate-modal-enter,
-  .animate-soft-pulse {
+  .animate-soft-pulse,
+  .animate-wire-flow {
     animation: none !important;
   }
   .card-hover,

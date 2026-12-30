@@ -1,5 +1,6 @@
 import React from 'react';
 import type { LangMode, RuleCard as RuleCardType } from '../types/course';
+import { FormattedText } from './FormattedText';
 
 interface Props {
   rule: RuleCardType;
@@ -13,7 +14,11 @@ export const RuleCard: React.FC<Props> = ({ rule, lang }) => {
       <div className="flex items-center justify-between gap-2 text-[11px]">
         <span className="font-semibold text-slate-700 dark:text-slate-200">
           {rule.titleEn}
-          {isBi && <span className="text-slate-500 dark:text-slate-400 font-normal"> · {rule.titleAr}</span>}
+          {isBi && (
+            <span className="text-slate-500 dark:text-slate-400 font-normal inline-block ms-1" dir="rtl">
+              · <FormattedText text={rule.titleAr} />
+            </span>
+          )}
         </span>
         <span className="ltr-math text-slate-500 shrink-0">§ {rule.sectionRef}</span>
       </div>
@@ -23,7 +28,7 @@ export const RuleCard: React.FC<Props> = ({ rule, lang }) => {
       </pre>
 
       <p className="text-xs text-slate-600 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
-        {isBi ? rule.summaryAr : rule.summaryEn}
+        <FormattedText text={isBi ? rule.summaryAr : rule.summaryEn} />
       </p>
 
       {rule.symbols.length > 0 && (

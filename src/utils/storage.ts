@@ -1,6 +1,44 @@
-import type { StudyProgress } from '../types/course';
+import type { LangMode, StudyProgress, ThemeMode } from '../types/course';
 
 const STORAGE_KEY = 'cai115_study_hub_v1';
+const THEME_KEY = 'cai115_theme_v1';
+const LANG_KEY = 'cai115_lang_v1';
+
+export function loadTheme(): ThemeMode {
+  try {
+    const raw = window.localStorage.getItem(THEME_KEY);
+    if (raw === 'light' || raw === 'dark') return raw;
+  } catch {
+    // ignore
+  }
+  return 'dark';
+}
+
+export function saveTheme(theme: ThemeMode): void {
+  try {
+    window.localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // ignore
+  }
+}
+
+export function loadLang(): LangMode {
+  try {
+    const raw = window.localStorage.getItem(LANG_KEY);
+    if (raw === 'bilingual' || raw === 'en') return raw;
+  } catch {
+    // ignore
+  }
+  return 'bilingual';
+}
+
+export function saveLang(lang: LangMode): void {
+  try {
+    window.localStorage.setItem(LANG_KEY, lang);
+  } catch {
+    // ignore
+  }
+}
 
 export const DEFAULT_PROGRESS: StudyProgress = {
   completedChapters: [],

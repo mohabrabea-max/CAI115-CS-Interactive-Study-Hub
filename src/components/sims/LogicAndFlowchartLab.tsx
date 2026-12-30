@@ -81,24 +81,8 @@ export const LogicAndFlowchartLab: React.FC<Props> = ({ lang }) => {
   const [fcInput, setFcInput] = useState(35);
   const [fcStep, setFcStep] = useState(0);
   const [fcPlaying, setFcPlaying] = useState(false);
-  const [sigPhase, setSigPhase] = useState(0);
   const activeFc = FLOWCHARTS[fcIdx];
   const fcNodes = activeFc.nodes(fcInput);
-
-  // Smooth rAF signal flow animation on Logic Gates SVG wires
-  useEffect(() => {
-    if (subTab !== 'gates') return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      setSigPhase((p) => (p + dt * 28) % 24);
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [subTab]);
 
   // Auto-play Flowchart stepper
   useEffect(() => {
@@ -204,7 +188,7 @@ export const LogicAndFlowchartLab: React.FC<Props> = ({ lang }) => {
                           stroke={high ? '#22d3ee' : '#334155'}
                           strokeWidth={high ? '3.5' : '2'}
                           strokeDasharray={high ? '8 4' : undefined}
-                          strokeDashoffset={high ? -sigPhase : 0}
+                          className={high ? 'animate-wire-flow' : undefined}
                         />
                       </g>
                     );
@@ -224,7 +208,7 @@ export const LogicAndFlowchartLab: React.FC<Props> = ({ lang }) => {
                     stroke={evalRes.valid && evalRes.value === 1 ? '#10b981' : '#334155'}
                     strokeWidth={evalRes.valid && evalRes.value === 1 ? '4' : '2.5'}
                     strokeDasharray={evalRes.valid && evalRes.value === 1 ? '8 4' : undefined}
-                    strokeDashoffset={evalRes.valid && evalRes.value === 1 ? -sigPhase : 0}
+                    className={evalRes.valid && evalRes.value === 1 ? 'animate-wire-flow' : undefined}
                   />
 
                   {/* Glowing Output LED */}

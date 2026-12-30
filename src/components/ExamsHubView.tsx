@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -59,20 +59,25 @@ export const ExamsHubView: React.FC<Props> = ({
 
   // Infinite Generator state
   const [genTopic, setGenTopic] = useState<number[]>([11, 12, 13, 4, 5, 6, 7]);
-  const [genQs, setGenQs] = useState<QuizQuestion[]>(() => generateDynamicQuestions([11, 12, 13, 4, 5, 7], 6));
+  const [genQs, setGenQs] = useState<QuizQuestion[]>(() => generateDynamicQuestions([11, 12, 13, 4, 5, 6, 7], 6));
   const [genAns, setGenAns] = useState<Record<string, number>>({});
 
   const completedSorted = [...progress.completedChapters].sort((a, b) => a - b);
+  const finishExamRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     if (!questions || submitted || !useTimer) return;
-    if (secsLeft <= 0) {
-      finishExam();
-      return;
+    const id = window.setInterval(() => {
+      setSecsLeft((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [questions, submitted, useTimer]);
+
+  useEffect(() => {
+    if (questions && !submitted && useTimer && secsLeft <= 0) {
+      finishExamRef.current();
     }
-    const id = setInterval(() => setSecsLeft((s) => s - 1), 1000);
-    return () => clearInterval(id);
-  }, [questions, submitted, useTimer, secsLeft]);
+  }, [secsLeft, questions, submitted, useTimer]);
 
   const startExam = (chosen: ExamMode) => {
     let ids: number[] = [];
@@ -117,6 +122,7 @@ export const ExamsHubView: React.FC<Props> = ({
     };
     onRecordExam(labels[mode], score, questions.length);
   };
+  finishExamRef.current = finishExam;
 
   const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -178,10 +184,11 @@ export const ExamsHubView: React.FC<Props> = ({
                       type="button"
                       disabled={submitted}
                       onClick={() => setAnswers((p) => ({ ...p, [q.id]: oIdx }))}
-                      className={`text-start px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium ${cls}`}
-                      dir="auto"
+                      dir={isBi ? 'rtl' : 'ltr'}
+                      className={`flex items-start gap-2 text-start px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium ${cls}`}
                     >
-                      {String.fromCharCode(65 + oIdx)}) <FormattedText text={opt} />
+                      <span className="ltr-math font-bold shrink-0">{String.fromCharCode(65 + oIdx)})</span>
+                      <span className="flex-1 min-w-0" dir="auto"><FormattedText text={opt} /></span>
                     </button>
                   );
                 })}
@@ -214,8 +221,8 @@ export const ExamsHubView: React.FC<Props> = ({
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <ClipboardCheck className="w-6 h-6 text-emerald-500" />
-            <h1 className="text-xl sm:text-2xl font-extrabold">
+            <ClipboardCheck className="w-6 h-6 text-emerald-500 shrink-0" />
+            <h1 className="text-xl sm:text-2xl font-extrabold" dir={isBi ? 'rtl' : 'ltr'}>
               {isBi ? 'مركز الامتحانات (اختياري · مقالي · مولّد مسائل)' : 'Exams, Essays & Problem Generator Hub'}
             </h1>
           </div>
@@ -239,6 +246,7 @@ export const ExamsHubView: React.FC<Props> = ({
             <button
               key={t.id}
               type="button"
+              dir={isBi ? 'rtl' : 'ltr'}
               onClick={() => setHubTab(t.id)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
                 hubTab === t.id
@@ -513,8 +521,9 @@ export const ExamsHubView: React.FC<Props> = ({
                       <button
                         key={oIdx}
                         type="button"
+                        disabled={picked !== undefined}
                         onClick={() => setGenAns((p) => ({ ...p, [q.id]: oIdx }))}
-                        className={`px-3 py-2 rounded-xl border text-xs font-bold ltr-code ${cls}`}
+                        className={`px-3 py-2 rounded-xl border text-xs font-bold ltr-code disabled:cursor-default ${cls}`}
                       >
                         <FormattedText text={opt} />
                       </button>

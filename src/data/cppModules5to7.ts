@@ -76,12 +76,12 @@ export const CPP_MODULES_5_TO_7: StudyModule[] = [
           'if ↔ switch: any switch can become if/else if (using == and ||); if/else if with ranges (> / <) CANNOT become switch.',
         ],
         keyPointsAr: [
-          'بدون break; يستمر التنفيذ في الـ case التالية تلقائيًا (Fall-through).',
-          'نستفيد من Fall-through لتجميع أكثر من حالة بنفس النتيجة مثل case \'R\': case \'r\':.',
-          'تعمل switch مع int و char فقط — ولا تعمل مع double أو شروط المقارنة مثل score >= 90.',
-          'المقارنة مع char في switch حساسة لحالة الأحرف: \'b\' لا يطابق case \'B\': ويذهب إلى default:.',
-          'حيلة النطاقات (Lec 7 / Lab 07): استخدام switch (marks / 10) يحول 90–100 إلى case 9: case 10: و80–89 إلى case 8:.',
-          'كل switch يمكن تحويلها لـ if/else if (باستخدام == و ||)، لكن ليست كل if يمكن تحويلها لـ switch.',
+          'بدون `break;` يستمر التنفيذ في الـ `case` التالية تلقائيًا (Fall-through).',
+          'نستفيد من Fall-through لتجميع أكثر من حالة بنفس النتيجة مثل `case \'R\': case \'r\':`.',
+          'تعمل `switch` مع `int` و `char` فقط — ولا تعمل مع `double` أو شروط المقارنة مثل `score >= 90`.',
+          'المقارنة مع `char` في `switch` حساسة لحالة الأحرف: `\'b\'` لا يطابق `case \'B\':` ويذهب إلى `default:`.',
+          'حيلة النطاقات (Lec 7 / Lab 07): استخدام `switch (marks / 10)` يحول 90–100 إلى `case 9: case 10:` و80–89 إلى `case 8:`.',
+          'كل `switch` يمكن تحويلها لـ `if/else if` (باستخدام `==` و `||`)، لكن ليست كل `if` يمكن تحويلها لـ `switch`.',
         ],
       },
     ],
@@ -535,7 +535,7 @@ int main() {
     return 0;
 }`,
         hintEn: 'Add `break;` at the end of case 1 and case 2.',
-        hintAr: 'أضف break; في نهاية case 1 و case 2.',
+        hintAr: 'أضف `break;` في نهاية `case 1` و `case 2`.',
         testCases: [
           { stdin: '1', expectedOutput: 'One' },
           { stdin: '2', expectedOutput: 'Two' },

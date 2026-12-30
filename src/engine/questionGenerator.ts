@@ -24,9 +24,31 @@ function uniqueOptions(correct: string, candidates: string[]): { options: string
     if (set.size >= 4) break;
     set.add(c);
   }
+  if (set.size < 4) {
+    if (/^[01]+$/.test(correct)) {
+      const width = correct.length;
+      const mask = (1 << Math.min(width, 30)) - 1;
+      const baseVal = parseInt(correct, 2);
+      for (let flip = 1; set.size < 4 && flip <= Math.max(mask, 15); flip++) {
+        const alt = ((baseVal ^ flip) & mask).toString(2).padStart(width, '0');
+        set.add(alt);
+      }
+    } else if (/^-?\d+$/.test(correct)) {
+      const baseNum = parseInt(correct, 10);
+      for (let delta = 1; set.size < 4 && delta <= 20; delta++) {
+        set.add(String(baseNum + delta));
+        if (set.size < 4) set.add(String(baseNum - delta));
+      }
+    } else if (/^[0-9A-F]+$/.test(correct)) {
+      const baseHex = parseInt(correct, 16);
+      for (let delta = 1; set.size < 4 && delta <= 20; delta++) {
+        set.add((baseHex + delta).toString(16).toUpperCase());
+      }
+    }
+  }
   let suffix = 1;
   while (set.size < 4) {
-    set.add(`${correct}${suffix++}`);
+    set.add(`${correct} (${suffix++})`);
   }
   const arr = Array.from(set);
   // Shuffle
@@ -296,6 +318,12 @@ function genLogicQuestion(): QuizQuestion {
     (a | b).toString(2).padStart(4, '0'),
     (a ^ b).toString(2).padStart(4, '0'),
     ((~val) & 15).toString(2).padStart(4, '0'),
+    (val ^ 1).toString(2).padStart(4, '0'),
+    (val ^ 2).toString(2).padStart(4, '0'),
+    (val ^ 4).toString(2).padStart(4, '0'),
+    (val ^ 8).toString(2).padStart(4, '0'),
+    (val ^ 3).toString(2).padStart(4, '0'),
+    (val ^ 5).toString(2).padStart(4, '0'),
   ]);
   return {
     id, chapterId: 13, track: 'cs', sourceTag: 'dynamic',

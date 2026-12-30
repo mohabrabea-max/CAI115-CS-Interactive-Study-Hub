@@ -69,4 +69,41 @@ describe('Number Systems & Binary Arithmetic Engine', () => {
     expect(eqOnes.stepsEn.some((s) => /Result is NEGATIVE/i.test(s))).toBe(false);
     expect(eqOnes.stepsAr.some((s) => /الناتج سالب/.test(s))).toBe(false);
   });
+
+  it("handles 2's complement subtraction when B = 0 (101 - 0 and 0 - 0) without sign inversion", () => {
+    const aMinusZero = binarySubtractTwosCompDetailed('101', '0');
+    expect(aMinusZero.valid).toBe(true);
+    expect(aMinusZero.isNegative).toBe(false);
+    expect(aMinusZero.resultBits).toBe('101');
+    expect(aMinusZero.resultNormalized).toBe('101');
+    expect(aMinusZero.decDiff).toBe(5);
+    expect(aMinusZero.carryOut).toBe(1);
+    expect(aMinusZero.stepsEn.some((s) => /Result is NEGATIVE/i.test(s))).toBe(false);
+    expect(aMinusZero.stepsAr.some((s) => /الناتج سالب/.test(s))).toBe(false);
+
+    const zeroMinusZero = binarySubtractTwosCompDetailed('0', '0');
+    expect(zeroMinusZero.valid).toBe(true);
+    expect(zeroMinusZero.isNegative).toBe(false);
+    expect(zeroMinusZero.resultBits).toBe('0');
+    expect(zeroMinusZero.resultNormalized).toBe('0');
+    expect(zeroMinusZero.decDiff).toBe(0);
+    expect(zeroMinusZero.stepsEn.some((s) => /Result is NEGATIVE/i.test(s))).toBe(false);
+    expect(zeroMinusZero.stepsAr.some((s) => /الناتج سالب/.test(s))).toBe(false);
+  });
+
+  it('produces zero floating-point drift in decimal fraction conversion table for (35.45)_10 -> OCT', () => {
+    const res = convertNumberDetailed('35.45', 10, 8, 8);
+    expect(res.valid).toBe(true);
+    expect(res.output).toBe('43.34631463');
+    const rows = res.stages[0]?.fractionRows ?? [];
+    expect(rows.length).toBe(8);
+    expect(rows.map((r) => r.inputFrac)).toEqual([0.45, 0.6, 0.8, 0.4, 0.2, 0.6, 0.8, 0.4]);
+    expect(rows.map((r) => r.product)).toEqual([3.6, 4.8, 6.4, 3.2, 1.6, 4.8, 6.4, 3.2]);
+    expect(rows.map((r) => r.remainingFrac)).toEqual([0.6, 0.8, 0.4, 0.2, 0.6, 0.8, 0.4, 0.2]);
+    for (const r of rows) {
+      expect(String(r.inputFrac)).not.toMatch(/00000|99999/);
+      expect(String(r.product)).not.toMatch(/00000|99999/);
+      expect(String(r.remainingFrac)).not.toMatch(/00000|99999/);
+    }
+  });
 });

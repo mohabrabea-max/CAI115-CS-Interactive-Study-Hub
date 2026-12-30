@@ -314,4 +314,47 @@ describe('Offline C++ Subset Compiler & Interpreter Engine', () => {
     expect(rWarn.stdout).toBe('ALWAYS');
     expect(rWarn.diagnostics.some((d) => d.severity === 'warning' && /semicolon/i.test(d.messageEn))).toBe(true);
   });
+
+  it('supports float suffixes (2.5f / 2.5F) for Lec 8 overloading while rejecting illegal identifiers like 2foo', () => {
+    const rFloat = runCppCode(`
+      #include <iostream>
+      using namespace std;
+      int op(int a, int b) { return a + b; }
+      float op(float a, float b) { return a * b; }
+      int main() {
+        float x = 2.5f;
+        float y = 4.0F;
+        cout << op(3, 4) << " " << op(x, y) << " " << op(2.5f, 2.0f);
+        return 0;
+      }
+    `);
+    expect(rFloat.ok, JSON.stringify(rFloat.diagnostics)).toBe(true);
+    expect(rFloat.stdout).toBe('7 10 5');
+
+    const rBad = runCppCode(`
+      #include <iostream>
+      using namespace std;
+      int main() {
+        int 2foo = 5;
+        return 0;
+      }
+    `);
+    expect(rBad.ok).toBe(false);
+    expect(rBad.diagnostics.some((d) => /Illegal identifier '2foo'/i.test(d.messageEn))).toBe(true);
+  });
+
+  it('supports multi-expression comma updates in for-loops (for (int i = 0, j = 3; i < j; i++, j--))', () => {
+    const r = runCppCode(`
+      #include <iostream>
+      using namespace std;
+      int main() {
+        for (int i = 0, j = 3; i < j; i++, j--) {
+          cout << i << "-" << j << " ";
+        }
+        return 0;
+      }
+    `);
+    expect(r.ok, JSON.stringify(r.diagnostics)).toBe(true);
+    expect(r.stdout.trim()).toBe('0-3 1-2');
+  });
 });

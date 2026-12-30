@@ -166,7 +166,7 @@ int main() {
       {
         id: 's1-comments',
         titleEn: 'Comments & Multiple cout Chains',
-        titleAr: 'التعليقات وربط أكثر من << في سطر واحد',
+        titleAr: 'التعليقات وربط أكثر من `<<` في سطر واحد',
         descEn: 'Notice comments never execute and cout prints on the same line unless you add endl or \\n.',
         descAr: 'لاحظ أن التعليقات لا تُنفَّذ وأن cout يطبع في نفس السطر ما لم تضف endl أو \\n.',
         code: `#include <iostream>
@@ -233,7 +233,7 @@ int main() {
     return 0;
 }`,
         hintEn: 'cout uses << (arrows point toward cout!). Also check the spelling of return.',
-        hintAr: 'مع cout نستخدم << (الأسهم تشير لـ cout). وراجع إملاء كلمة return.',
+        hintAr: 'مع `cout` نستخدم `<<` (الأسهم تشير لـ `cout`). وراجع إملاء كلمة `return`.',
         testCases: [{ stdin: '', expectedOutput: 'FCAI Student' }],
         sourceLabel: 'Practical 5 Lab',
       },
@@ -348,7 +348,7 @@ int main() {
       },
       {
         mythEn: 'cout << "endl" moves to a new line.',
-        mythAr: 'كتابة cout << "endl" تنزل سطر جديد.',
+        mythAr: 'كتابة `cout << "endl"` تنزل سطر جديد.',
         factEn: 'Inside double quotes, "endl" is just the word endl. Without quotes, endl inserts a newline.',
         factAr: 'داخل علامات التنصيص تُطبع كلمة endl حرفيًا. بدون تنصيص فقط تنزل سطرًا جديدًا.',
       },
@@ -356,7 +356,7 @@ int main() {
     checklist: [
       { id: 'c1-1', textEn: 'Distinguish Machine, Assembly, and High-Level languages', textAr: 'أفرّق بين لغة الآلة والتجميع ولغات المستوى العالي' },
       { id: 'c1-2', textEn: 'Memorize all 6 steps: Edit → Preprocess → Compile → Link → Load → Execute', textAr: 'أحفظ الخطوات الست لتنفيذ برنامج C++ وامتدادات .cpp/.obj/.exe' },
-      { id: 'c1-3', textEn: 'Use cout <<, endl, and escape sequences (\\n, \\t, \\", \\\\) accurately', textAr: 'أستخدم cout << و endl ورموز الهروب بدون أخطاء' },
+      { id: 'c1-3', textEn: 'Use `cout <<`, `endl`, and escape sequences (`\\n`, `\\t`, `\\"`, `\\\\`) accurately', textAr: 'أستخدم `cout <<` و `endl` ورموز الهروب بدون أخطاء' },
       { id: 'c1-4', textEn: 'Explain the difference between Syntax Errors and Logic Errors', textAr: 'أشرح الفرق بين Syntax Error و Logic Error' },
     ],
     quiz: [
@@ -914,7 +914,7 @@ int main() {
     overviewEn:
       'Turn static programs into interactive apps using cin >>! Learn chained input, arrow direction memory tricks, and build official CAI115 programs: Rectangle Area/Perimeter, Feet & Inches to cm, and Swapping two variables (with and without temp).',
     overviewAr:
-      'حوّل برامجك لبرامج تفاعلية باستخدام cin >>! اتعلم القراءة المتتالية، حيلة حفظ اتجاه الأسهم، ونفّذ برامج المنهج الرسمية: المستطيل، تحويل القدم والبوصة إلى سم، وتبديل قيمتين (مع وبدون متغير مؤقت temp).',
+      'حوّل برامجك لبرامج تفاعلية باستخدام `cin >>`! اتعلم القراءة المتتالية، حيلة حفظ اتجاه الأسهم، ونفّذ برامج المنهج الرسمية: المستطيل، تحويل القدم والبوصة إلى سم، وتبديل قيمتين (مع وبدون متغير مؤقت `temp`).',
     sourceNote: {
       en: 'Grounded in Lec 6 (Feet/Inches to cm), Practical 5 Lab (Swap without temp) & Revision Sheet Section H.',
       ar: 'مبني على محاضرة 6 ولاب 5 العملي (Swap بدون temp) وشيت المراجعة قسم H.',
@@ -927,7 +927,7 @@ int main() {
       {
         number: '3.1',
         titleEn: 'Reading Data with cin >>',
-        titleAr: 'قراءة البيانات باستخدام cin >>',
+        titleAr: 'قراءة البيانات باستخدام `cin >>`',
         summaryEn: 'cin extracts whitespace-separated values typed by the user and stores them into variables.',
         summaryAr: 'الأمر cin يقرأ ما يكتبه المستخدم (مفصولًا بمسافات أو Enter) ويضعه داخل المتغيرات.',
         codeSnippet: `int a, b;
@@ -940,9 +940,9 @@ cout << "Sum = " << a + b << endl;`,
           'Always print a clear prompt with cout before cin so the user knows what to type.',
         ],
         keyPointsAr: [
-          'طريقة سهلة للحفظ: مع cout << السهم متجه للـ cout (إخراج للشاشة). مع cin >> السهم متجه للمتغير (إدخال للذاكرة).',
-          'يمكن قراءة أكثر من متغير في سطر واحد: cin >> length >> width;',
-          'اكتب دائمًا رسالة توضيحية بـ cout قبل cin.',
+          'طريقة سهلة للحفظ: مع `cout <<` السهم متجه للـ `cout` (إخراج للشاشة). مع `cin >>` السهم متجه للمتغير (إدخال للذاكرة).',
+          'يمكن قراءة أكثر من متغير في سطر واحد: `cin >> length >> width;`',
+          'اكتب دائمًا رسالة توضيحية بـ `cout` قبل `cin`.',
         ],
       },
       {
@@ -977,10 +977,10 @@ a = a - b;`,
         id: 'r3-io',
         syntax: 'cin >> var1 >> var2;\ncout << expr1 << expr2 << endl;',
         titleEn: 'Input & Output Stream Operators',
-        titleAr: 'عوامل الإدخال والإخراج (<< و >>)',
+        titleAr: 'عوامل الإدخال والإخراج (`<<` و `>>`)',
         sectionRef: '3.1',
-        summaryEn: 'Never flip the direction of << and >>!',
-        summaryAr: 'انتبه دائمًا لاتجاه العلامتين << و >>!',
+        summaryEn: 'Never flip the direction of `<<` and `>>`!',
+        summaryAr: 'انتبه دائمًا لاتجاه العلامتين `<<` و `>>`!',
         symbols: [
           { symbol: 'cout <<', meaningEn: 'Insertion operator (outputs to console)', meaningAr: 'عامل الإخراج إلى الشاشة', example: 'cout << x;' },
           { symbol: 'cin >>', meaningEn: 'Extraction operator (reads into variable)', meaningAr: 'عامل الإدخال من المستخدم إلى المتغير', example: 'cin >> x;' },
@@ -1108,7 +1108,7 @@ int main() {
     return 0;
 }`,
         hintEn: 'cin uses >> (points into variable x).',
-        hintAr: 'استخدم >> مع cin وليس <<.',
+        hintAr: 'استخدم `>>` مع `cin` وليس `<<`.',
         testCases: [{ stdin: '5', expectedOutput: 'Double = 10' }, { stdin: '9', expectedOutput: 'Double = 18' }],
         sourceLabel: 'Lec 6',
       },
@@ -1280,13 +1280,13 @@ cout << "Perimeter = " << perimeter << ", Area = " << area << endl;`,
     misconceptions: [
       {
         mythEn: 'cin << x; reads input into x.',
-        mythAr: 'الأمر cin << x; يقرأ قيمة المتغير.',
-        factEn: 'Wrong direction! Always use cin >> x; and cout << x;.',
-        factAr: 'الاتجاه مقلوب! الصحيح هو cin >> x; و cout << x;.',
+        mythAr: 'الأمر `cin << x;` يقرأ قيمة المتغير.',
+        factEn: 'Wrong direction! Always use `cin >> x;` and `cout << x;`.',
+        factAr: 'الاتجاه مقلوب! الصحيح هو `cin >> x;` و `cout << x;`.',
       },
     ],
     checklist: [
-      { id: 'c3-1', textEn: 'Never confuse cout << with cin >>', textAr: 'لا أخلط أبدًا بين cout << و cin >>' },
+      { id: 'c3-1', textEn: 'Never confuse `cout <<` with `cin >>`', textAr: 'لا أخلط أبدًا بين `cout <<` و `cin >>`' },
       { id: 'c3-2', textEn: 'Write complete IPO programs with cin prompts', textAr: 'أكتب برنامج كامل: إدخال + حساب + إخراج' },
       { id: 'c3-3', textEn: 'Trace both Swap methods (with temp & without temp)', textAr: 'أتتبع طريقتي Swap بسهولة' },
     ],
@@ -1299,7 +1299,7 @@ cout << "Perimeter = " << perimeter << ", Area = " << area << endl;`,
         optionsAr: ['cin << a << b;', 'cin >> a >> b;', 'cout >> a >> b;', 'cin >> a, b;'],
         correctIndex: 1,
         explanationEn: 'Chain extraction operators with >> for each variable: cin >> a >> b;.',
-        explanationAr: 'نستخدم >> لكل متغير بالتتابع: cin >> a >> b;.',
+        explanationAr: 'نستخدم `>>` لكل متغير بالتتابع: `cin >> a >> b;`.',
       },
       {
         id: 'q3-2', chapterId: 3, track: 'cpp', sourceTag: 'lab', sourceLabel: 'Practical 5 Lab',
@@ -1377,10 +1377,10 @@ int main() {
         questionEn: 'Which of the following is NOT one of the three ways to give a variable a value in C++ (Lec 6)?',
         questionAr: 'أي مما يلي ليس من الطرق الثلاث لإعطاء قيمة لمتغير في C++ (محاضرة 6)؟',
         optionsEn: ['Initialize at declaration (int x = 5;)', 'Assignment statement (x = 5;)', 'Input statement (cin >> x;)', 'Output statement (cout << x;)'],
-        optionsAr: ['التهيئة عند التعريف (int x = 5;)', 'جملة الإسناد (x = 5;)', 'جملة الإدخال (cin >> x;)', 'جملة الإخراج (cout << x;)'],
+        optionsAr: ['التهيئة عند التعريف (`int x = 5;`)', 'جملة الإسناد (`x = 5;`)', 'جملة الإدخال (`cin >> x;`)', 'جملة الإخراج (`cout << x;`)'],
         correctIndex: 3,
-        explanationEn: 'cout << x only prints the variable; it never assigns a value into x.',
-        explanationAr: 'الأمر cout << x يطبع قيمة المتغير فقط ولا يسند له قيمة.',
+        explanationEn: '`cout << x` only prints the variable; it never assigns a value into `x`.',
+        explanationAr: 'الأمر `cout << x` يطبع قيمة المتغير فقط ولا يسند له قيمة.',
       },
     ],
   },

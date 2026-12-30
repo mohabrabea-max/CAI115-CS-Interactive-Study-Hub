@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { runCppCode, type CppRunResult } from '../../engine/cppEngine';
 import type { CppStarterProgram, LangMode } from '../../types/course';
+import { FormattedText } from '../FormattedText';
 
 interface Props {
   lang: LangMode;
@@ -44,12 +45,25 @@ export const CppCompilerWidget: React.FC<Props> = ({
   };
 
   const [activeId, setActiveId] = useState(fallback.id);
+  const [usingInitial, setUsingInitial] = useState(Boolean(initialCode));
   const [code, setCode] = useState(initialCode ?? fallback.code);
   const [stdin, setStdin] = useState(initialStdin ?? fallback.defaultStdin);
   const [result, setResult] = useState<CppRunResult | null>(() => runCppCode(initialCode ?? fallback.code, initialStdin ?? fallback.defaultStdin));
   const [stepIdx, setStepIdx] = useState<number | null>(null);
   const [autoPlaying, setAutoPlaying] = useState(false);
   const [copied, setCopied] = useState(false);
+  const gutterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (initialCode !== undefined) {
+      setUsingInitial(true);
+      setCode(initialCode);
+      setStdin(initialStdin ?? '');
+      setResult(runCppCode(initialCode, initialStdin ?? ''));
+      setStepIdx(null);
+      setAutoPlaying(false);
+    }
+  }, [initialCode, initialStdin]);
 
   useEffect(() => {
     if (!autoPlaying || stepIdx === null || !result || result.trace.length === 0) return;
@@ -66,6 +80,7 @@ export const CppCompilerWidget: React.FC<Props> = ({
   const lines = useMemo(() => code.split('\n'), [code]);
 
   const handleSelectStarter = (s: CppStarterProgram) => {
+    setUsingInitial(false);
     setActiveId(s.id);
     setCode(s.code);
     setStdin(s.defaultStdin);
@@ -92,9 +107,11 @@ export const CppCompilerWidget: React.FC<Props> = ({
 
   const handleReset = () => {
     const cur = starters.find((s) => s.id === activeId) ?? fallback;
-    setCode(initialCode ?? cur.code);
-    setStdin(initialStdin ?? cur.defaultStdin);
-    setResult(runCppCode(initialCode ?? cur.code, initialStdin ?? cur.defaultStdin));
+    const targetCode = usingInitial && initialCode !== undefined ? initialCode : cur.code;
+    const targetStdin = usingInitial && initialStdin !== undefined ? initialStdin : cur.defaultStdin;
+    setCode(targetCode);
+    setStdin(targetStdin);
+    setResult(runCppCode(targetCode, targetStdin));
     setStepIdx(null);
     setAutoPlaying(false);
   };
@@ -138,13 +155,14 @@ export const CppCompilerWidget: React.FC<Props> = ({
               key={s.id}
               type="button"
               onClick={() => handleSelectStarter(s)}
+              dir={isBi ? 'rtl' : 'ltr'}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
-                activeId === s.id
+                !usingInitial && activeId === s.id
                   ? 'bg-cyan-600 text-white border-cyan-500'
                   : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50'
               }`}
             >
-              {isBi ? s.titleAr : s.titleEn}
+              <FormattedText text={isBi ? s.titleAr : s.titleEn} />
             </button>
           ))}
         </div>
@@ -175,8 +193,11 @@ export const CppCompilerWidget: React.FC<Props> = ({
                 </button>
               </div>
             </div>
-            <div className="flex ltr-code text-xs sm:text-[13px] leading-6 overflow-x-auto">
-              <div className="select-none py-3 px-2.5 bg-slate-900/70 text-slate-500 text-right border-r border-slate-800 shrink-0">
+            <div className="flex ltr-code text-xs sm:text-[13px] leading-6 max-h-[504px] overflow-hidden">
+              <div
+                ref={gutterRef}
+                className="select-none py-3 px-2.5 bg-slate-900/70 text-slate-500 text-right border-r border-slate-800 shrink-0 overflow-hidden"
+              >
                 {lines.map((_, i) => (
                   <div
                     key={i}
@@ -193,10 +214,14 @@ export const CppCompilerWidget: React.FC<Props> = ({
               <textarea
                 aria-label="C++ Source Code Editor"
                 spellCheck={false}
+                wrap="off"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
+                onScroll={(e) => {
+                  if (gutterRef.current) gutterRef.current.scrollTop = e.currentTarget.scrollTop;
+                }}
                 rows={Math.max(9, Math.min(20, lines.length + 1))}
-                className="w-full min-w-[260px] p-3 bg-slate-950 text-slate-100 focus:outline-none resize-y leading-6 font-mono"
+                className="w-full min-w-[260px] p-3 bg-slate-950 text-slate-100 focus:outline-none resize-y leading-6 font-mono overflow-auto whitespace-pre"
               />
             </div>
           </div>
@@ -317,8 +342,8 @@ export const CppCompilerWidget: React.FC<Props> = ({
                   ) : (
                     <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
                   )}
-                  <div className="min-w-0 space-y-0.5" dir={isBi ? 'rtl' : 'ltr'}>
-                    <div className="font-bold ltr-math inline-block me-1.5">Line {d.line}:</div>
+                  <div className="min-w-0 leading-relaxed" dir={isBi ? 'rtl' : 'ltr'}>
+                    <span className="font-bold ltr-math inline-block">Line {d.line}:</span>{' '}
                     <span>{isBi ? d.messageAr : d.messageEn}</span>
                   </div>
                 </div>

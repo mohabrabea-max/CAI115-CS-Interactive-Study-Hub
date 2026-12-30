@@ -12,10 +12,9 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
 
   // Ch 8: Software Layers
   const [selectedLayer, setSelectedLayer] = useState(0);
-  // Ch 9: CPU Instruction Cycle + rAF animation
+  // Ch 9: CPU Instruction Cycle (paused by default to save CPU/battery; advances via low-frequency timer + CSS wire flow)
   const [cycleStep, setCycleStep] = useState(0);
-  const [cpuPlaying, setCpuPlaying] = useState(true);
-  const [packetT, setPacketT] = useState(0);
+  const [cpuPlaying, setCpuPlaying] = useState(false);
 
   // Ch 10: Text -> ASCII + RGB
   const [text, setText] = useState('FCAI');
@@ -25,23 +24,10 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
 
   useEffect(() => {
     if (moduleId !== 9 || !cpuPlaying) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      setPacketT((prev) => {
-        const next = prev + dt * 0.65;
-        if (next >= 1) {
-          setCycleStep((s) => (s + 1) % 4);
-          return 0;
-        }
-        return next;
-      });
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const id = window.setInterval(() => {
+      setCycleStep((s) => (s + 1) % 4);
+    }, 1400);
+    return () => window.clearInterval(id);
   }, [moduleId, cpuPlaying]);
 
   if (moduleId === 8) {
@@ -94,12 +80,12 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
     ];
     const active = steps[cycleStep];
 
-    // Animated signal packet position across the 4-node bus diagram
+    // Indicator position per stage (CSS-transitioned without 60fps React re-renders)
     const packetCoords = (() => {
-      if (cycleStep === 0) return { x: 80 + packetT * 105, y: 100 }; // RAM -> CU
-      if (cycleStep === 1) return { x: 245, y: 72 + packetT * 52 }; // CU decode inside
-      if (cycleStep === 2) return { x: 280 + packetT * 95, y: 100 }; // CU -> ALU
-      return { x: 430 - packetT * 350, y: 158 }; // ALU -> RAM writeback bus
+      if (cycleStep === 0) return { x: 155, y: 100 }; // RAM -> CU
+      if (cycleStep === 1) return { x: 245, y: 92 };  // CU decode inside
+      if (cycleStep === 2) return { x: 335, y: 100 }; // CU -> ALU
+      return { x: 252, y: 158 };                      // ALU -> RAM writeback bus
     })();
 
     const pyramid = [
@@ -128,7 +114,7 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
               </button>
               <button
                 type="button"
-                onClick={() => { setCycleStep((s) => (s + 1) % 4); setPacketT(0); }}
+                onClick={() => setCycleStep((s) => (s + 1) % 4)}
                 className="btn-press px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 {isBi ? 'الخطوة التالية →' : 'Step →'}
@@ -149,10 +135,10 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
                 </filter>
               </defs>
 
-              {/* Bus Wires */}
-              <line x1="115" y1="100" x2="195" y2="100" stroke={cycleStep === 0 ? '#22d3ee' : '#334155'} strokeWidth={cycleStep === 0 ? '4' : '2.5'} strokeDasharray={cycleStep === 0 ? '6 4' : undefined} />
-              <line x1="295" y1="100" x2="375" y2="100" stroke={cycleStep === 2 ? '#f59e0b' : '#334155'} strokeWidth={cycleStep === 2 ? '4' : '2.5'} strokeDasharray={cycleStep === 2 ? '6 4' : undefined} />
-              <path d="M 430 130 L 430 158 L 75 158 L 75 130" fill="none" stroke={cycleStep === 3 ? '#10b981' : '#334155'} strokeWidth={cycleStep === 3 ? '4' : '2.5'} strokeDasharray={cycleStep === 3 ? '6 4' : undefined} />
+              {/* Bus Wires (CSS GPU-animated dash flow when active) */}
+              <line x1="115" y1="100" x2="195" y2="100" stroke={cycleStep === 0 ? '#22d3ee' : '#334155'} strokeWidth={cycleStep === 0 ? '4' : '2.5'} strokeDasharray={cycleStep === 0 ? '8 4' : undefined} className={cycleStep === 0 ? 'animate-wire-flow' : undefined} />
+              <line x1="295" y1="100" x2="375" y2="100" stroke={cycleStep === 2 ? '#f59e0b' : '#334155'} strokeWidth={cycleStep === 2 ? '4' : '2.5'} strokeDasharray={cycleStep === 2 ? '8 4' : undefined} className={cycleStep === 2 ? 'animate-wire-flow' : undefined} />
+              <path d="M 430 130 L 430 158 L 75 158 L 75 130" fill="none" stroke={cycleStep === 3 ? '#10b981' : '#334155'} strokeWidth={cycleStep === 3 ? '4' : '2.5'} strokeDasharray={cycleStep === 3 ? '8 4' : undefined} className={cycleStep === 3 ? 'animate-wire-flow' : undefined} />
 
               {/* RAM Box */}
               <rect x="25" y="65" width="90" height="65" rx="10" fill={cycleStep === 0 || cycleStep === 3 ? '#083344' : '#0f172a'} stroke={cycleStep === 0 ? '#22d3ee' : cycleStep === 3 ? '#10b981' : '#475569'} strokeWidth="2.5" />
@@ -173,9 +159,9 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
               <text x="432" y="88" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontWeight="bold">ALU</text>
               <text x="432" y="108" textAnchor="middle" fill="#fbbf24" fontSize="9.5">{cycleStep === 2 ? 'ADD / LOGIC' : 'Registers & Math'}</text>
 
-              {/* Animated Traveling Data Packet */}
-              <circle cx={packetCoords.x} cy={packetCoords.y} r="7" fill={active.color} filter="url(#cpuGlow)" />
-              <circle cx={packetCoords.x} cy={packetCoords.y} r="3" fill="#ffffff" />
+              {/* Active Bus Signal Node */}
+              <circle cx={packetCoords.x} cy={packetCoords.y} r="7" fill={active.color} filter="url(#cpuGlow)" className="transition-all duration-500" />
+              <circle cx={packetCoords.x} cy={packetCoords.y} r="3" fill="#ffffff" className="transition-all duration-500" />
 
               {/* Bottom Stage Label */}
               <text x="270" y="180" textAnchor="middle" fill={active.color} fontSize="12" fontWeight="bold">
@@ -189,7 +175,7 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
               <button
                 key={s.name}
                 type="button"
-                onClick={() => { setCycleStep(i); setPacketT(0); }}
+                onClick={() => setCycleStep(i)}
                 className={`btn-press p-2.5 rounded-xl border text-center font-black text-xs transition-all ${
                   cycleStep === i
                     ? 'bg-cyan-600 text-white border-cyan-400 scale-[1.02] shadow-md'
@@ -228,12 +214,14 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
   const hexColor = `#${rgb.r.toString(16).padStart(2, '0')}${rgb.g.toString(16).padStart(2, '0')}${rgb.b.toString(16).padStart(2, '0')}`.toUpperCase();
   const bytesCount =
     storageUnit === 'GB' ? storageVal * 1024 ** 3 : storageUnit === 'MB' ? storageVal * 1024 ** 2 : storageVal * 1024;
+  const chars = Array.from(text);
+  const hasNonAscii = chars.some((ch) => (ch.codePointAt(0) ?? 0) > 127);
 
   return (
     <div className="space-y-5">
       <div className="space-y-3">
         <label className="block font-bold text-sm" dir={isBi ? 'rtl' : 'ltr'}>
-          {isBi ? 'اكتب أي كلمة وشاهد كود ASCII والثنائي والهيكسا لكل حرف:' : 'Live Text ↔ ASCII / Binary / Hex Inspector:'}
+          {isBi ? 'اكتب أي كلمة وشاهد كود ASCII (أو Unicode) والثنائي والهيكسا لكل حرف:' : 'Live Text ↔ ASCII / Unicode / Binary / Hex Inspector:'}
         </label>
         <input
           type="text"
@@ -242,15 +230,43 @@ export const CsFoundationsSims: React.FC<Props> = ({ moduleId, lang }) => {
           onChange={(e) => setText(e.target.value)}
           className="w-full sm:w-64 ltr-code px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500"
         />
+        {hasNonAscii && (
+          <div
+            className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs leading-relaxed"
+            dir={isBi ? 'rtl' : 'ltr'}
+          >
+            {isBi
+              ? 'ملاحظة مهمة: بعض الأحرف المكتوبة خارج نطاق ASCII القياسي (0 إلى 127 فقط)، لذا تُعرَض بقيمتها في نظام Unicode (UTF-16 / UTF-8).'
+              : 'Important note: Standard 7-bit ASCII only covers codes 0–127. Characters above 127 are shown as Unicode (UTF-16 / UTF-8) code points.'}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2 ltr-code">
-          {text.split('').map((ch, i) => {
-            const code = ch.charCodeAt(0);
+          {chars.map((ch, i) => {
+            const code = ch.codePointAt(0) ?? 0;
+            const isUnicode = code > 127;
+            const binWidth = code <= 0xff ? 8 : code <= 0xffff ? 16 : 21;
             return (
-              <div key={i} className="card-hover p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center min-w-[92px]">
+              <div
+                key={i}
+                className={`card-hover p-2.5 rounded-xl border bg-slate-50 dark:bg-slate-950 text-center min-w-[96px] ${
+                  isUnicode ? 'border-amber-500/50' : 'border-slate-300 dark:border-slate-700'
+                }`}
+              >
                 <div className="text-xl font-black text-pink-500">{ch === ' ' ? '␣' : ch}</div>
+                <div className="mt-0.5 mb-1">
+                  <span
+                    className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                      isUnicode
+                        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30'
+                        : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30'
+                    }`}
+                  >
+                    {isUnicode ? 'Unicode' : 'ASCII (0–127)'}
+                  </span>
+                </div>
                 <div className="text-[11px]">Dec: <strong>{code}</strong></div>
-                <div className="text-[11px]">Hex: <strong>0x{code.toString(16).toUpperCase()}</strong></div>
-                <div className="text-[10px] text-cyan-500 font-bold">{code.toString(2).padStart(8, '0')}</div>
+                <div className="text-[11px]">Hex: <strong>{isUnicode ? `U+${code.toString(16).toUpperCase().padStart(4, '0')}` : `0x${code.toString(16).toUpperCase()}`}</strong></div>
+                <div className="text-[10px] text-cyan-500 font-bold break-all">{code.toString(2).padStart(binWidth, '0')}</div>
               </div>
             );
           })}

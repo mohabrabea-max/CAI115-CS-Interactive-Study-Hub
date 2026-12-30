@@ -26,6 +26,7 @@ export const CppOutputLab: React.FC<Props> = ({
   const [answer, setAnswer] = useState('');
   const [checked, setChecked] = useState<'none' | 'correct' | 'wrong'>('none');
   const [showTrace, setShowTrace] = useState(false);
+  const [dynSolvedIds, setDynSolvedIds] = useState<string[]>([]);
 
   useEffect(() => {
     setList(challenges);
@@ -59,7 +60,11 @@ export const CppOutputLab: React.FC<Props> = ({
     const expNorm = normalizeOutput(current.expectedOutput);
     if (userNorm === expNorm) {
       setChecked('correct');
-      onMarkSolved(current.id);
+      if (current.id.startsWith('dyn_trace_')) {
+        setDynSolvedIds((prev) => (prev.includes(current.id) ? prev : [...prev, current.id]));
+      } else {
+        onMarkSolved(current.id);
+      }
     } else {
       setChecked('wrong');
     }
@@ -73,7 +78,7 @@ export const CppOutputLab: React.FC<Props> = ({
         <div className="flex items-center gap-2">
           <TerminalSquare className="w-5 h-5 text-violet-500" />
           <div>
-            <h3 className="font-bold text-base">
+            <h3 className="font-bold text-base" dir={isBi ? 'rtl' : 'ltr'}>
               {isBi ? 'مختبر توقّع المخرجات (Predict & Type the Output)' : 'Predict-the-Output Lab'}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
@@ -94,7 +99,7 @@ export const CppOutputLab: React.FC<Props> = ({
       {/* Pills */}
       <div className="flex flex-wrap gap-2">
         {list.map((c, i) => {
-          const done = solvedIds.includes(c.id);
+          const done = solvedIds.includes(c.id) || dynSolvedIds.includes(c.id);
           return (
             <button
               key={c.id}
@@ -108,8 +113,9 @@ export const CppOutputLab: React.FC<Props> = ({
                   : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-violet-400/50'
               }`}
             >
-              {done && <CheckCircle2 className="w-3.5 h-3.5" />}
-              <span>#{i + 1} {isBi ? c.titleAr : c.titleEn}</span>
+              {done && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+              <span className="ltr-math">#{i + 1}</span>
+              <span dir={isBi ? 'rtl' : 'ltr'}><FormattedText text={isBi ? c.titleAr : c.titleEn} /></span>
             </button>
           );
         })}

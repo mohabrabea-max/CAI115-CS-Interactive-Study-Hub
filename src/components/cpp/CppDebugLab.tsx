@@ -83,7 +83,7 @@ export const CppDebugLab: React.FC<Props> = ({ lang, challenges, solvedIds, onMa
           <div className="flex items-center gap-2">
             <Bug className="w-5 h-5 text-rose-500" />
             <div>
-              <h3 className="font-bold text-base">{isBi ? 'مختبر اكتشاف وتصليح الأخطاء (Fix the Bug)' : 'Fix-the-Bug Compiler Lab'}</h3>
+              <h3 className="font-bold text-base" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'مختبر اكتشاف وتصليح الأخطاء (Fix the Bug)' : 'Fix-the-Bug Compiler Lab'}</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
                 {isBi ? 'الكود فيه خطأ أو أكتر — عدّله واضغط "فحص الحل" عشان يتختبر تلقائيًا!' : 'Each snippet has syntax or logic bugs. Edit and click Check Fix to run automated tests!'}
               </p>
@@ -111,8 +111,9 @@ export const CppDebugLab: React.FC<Props> = ({ lang, challenges, solvedIds, onMa
                     : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-rose-400/50'
                 }`}
               >
-                {done && <CheckCircle2 className="w-3.5 h-3.5" />}
-                <span>#{i + 1} {isBi ? c.titleAr : c.titleEn}</span>
+                {done && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                <span className="ltr-math">#{i + 1}</span>
+                <span dir={isBi ? 'rtl' : 'ltr'}><FormattedText text={isBi ? c.titleAr : c.titleEn} /></span>
               </button>
             );
           })}

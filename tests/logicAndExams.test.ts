@@ -66,6 +66,24 @@ describe('Logic Gates, Bitwise Ops & Exam Pool Integrity', () => {
     }
   });
 
+  it('stress-tests 4-bit bitwise generator: ALL options are 4 unique valid 4-bit binary strings', () => {
+    let bitwiseCount = 0;
+    for (let trial = 0; trial < 25; trial++) {
+      const qs = generateDynamicQuestions([13], 20);
+      for (const q of qs) {
+        if (/4-bit bitwise/i.test(q.questionEn)) {
+          bitwiseCount++;
+          expect(q.optionsEn.length).toBe(4);
+          expect(new Set(q.optionsEn).size).toBe(4);
+          for (const opt of q.optionsEn) {
+            expect(opt, `Invalid 4-bit binary option '${opt}' in ${q.questionEn}`).toMatch(/^[01]{4}$/);
+          }
+        }
+      }
+    }
+    expect(bitwiseCount).toBeGreaterThanOrEqual(100);
+  });
+
   it('AUDIT: zero draft/thinking text or unresolved references anywhere in questions, essays, or traps', () => {
     const draftPatterns = [/\bwait:/i, /\bTODO\b/i, /\bFIXME\b/i, /1101\? NO!/];
     const unresolvedPatterns = [/سؤال الأسبوع/, /Official Midterm/i, /سؤال الميدتيرم الرسمي/];

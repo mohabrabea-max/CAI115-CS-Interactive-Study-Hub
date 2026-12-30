@@ -315,6 +315,21 @@ function tokenize(code: string, diagnostics: CppDiagnostic[]): Token[] {
         if (code[i] === '+' || code[i] === '-') numStr += code[i++];
         while (i < n && /[0-9]/.test(code[i])) numStr += code[i++];
       }
+      // Support C++ float literal suffix (e.g. 2.5f / 2.5F) when not part of a longer identifier
+      let floatSuffix = '';
+      if ((code[i] === 'f' || code[i] === 'F') && !/[A-Za-z0-9_]/.test(code[i + 1] ?? '')) {
+        isFloat = true;
+        floatSuffix = 'f';
+        i++;
+      } else if (!isFloat && (code[i] === 'l' || code[i] === 'L' || code[i] === 'u' || code[i] === 'U')) {
+        // Support C++ integer literal suffixes (L, LL, U, UL, ULL) when standalone
+        let j = i;
+        while (j < n && /[lLuU]/.test(code[j])) j++;
+        const suf = code.slice(i, j);
+        if (/^(u|U|l|L|ll|LL|ul|UL|lu|LU|ull|ULL|llu|LLU)$/.test(suf) && !/[A-Za-z0-9_]/.test(code[j] ?? '')) {
+          i = j;
+        }
+      }
       if (/[A-Za-z_]/.test(code[i] ?? '')) {
         let bad = numStr;
         while (i < n && /[A-Za-z0-9_]/.test(code[i])) bad += code[i++];
@@ -327,7 +342,7 @@ function tokenize(code: string, diagnostics: CppDiagnostic[]): Token[] {
         tokens.push({ type: 'IDENT', val: bad, line: startLine });
         continue;
       }
-      tokens.push({ type: isFloat ? 'FLOAT' : 'INT', val: numStr, line: startLine });
+      tokens.push({ type: isFloat ? 'FLOAT' : 'INT', val: numStr + floatSuffix, line: startLine });
       continue;
     }
     // Identifiers & keywords
@@ -387,7 +402,8 @@ type Expr =
   | { kind: 'assign'; op: string; target: Expr; value: Expr; line: number }
   | { kind: 'ternary'; cond: Expr; thenE: Expr; elseE: Expr; line: number }
   | { kind: 'call'; name: string; args: Expr[]; line: number }
-  | { kind: 'cast'; toType: CppType; arg: Expr; line: number };
+  | { kind: 'cast'; toType: CppType; arg: Expr; line: number }
+  | { kind: 'seq'; exprs: Expr[]; line: number };
 
 interface DeclItem {
   name: string;
@@ -1006,7 +1022,7 @@ class Parser {
       ) {
         init = this.parseDeclStmt(this.peek().val === 'const');
       } else {
-        const e = this.parseExpr();
+        const e = this.parseCommaExpr();
         this.expect('PUNC', ';', "Expected ';' after for-loop initializer.", "متوقع ';' بعد الجزء الأول في for.");
         init = { kind: 'expr', expr: e, line: e.line };
       }
@@ -1017,7 +1033,7 @@ class Parser {
       }
       let update: Expr | undefined;
       if (!this.match('PUNC', ')')) {
-        update = this.parseExpr();
+        update = this.parseCommaExpr();
         this.expect('PUNC', ')', "Expected ')' after for-loop header.", "متوقع ')' لإغلاق رأس حلقة for.");
       }
       this.loopDepth++;
@@ -1091,6 +1107,16 @@ class Parser {
     }
     this.expect('PUNC', ';', "Missing semicolon ';' at end of variable declaration.", "نسيت الفاصلة المنقوطة ';' في نهاية تعريف المتغير.");
     return { kind: 'decl', vtype, isConst, items, line: startLine };
+  }
+
+  private parseCommaExpr(): Expr {
+    const first = this.parseExpr();
+    if (!this.match('PUNC', ',')) return first;
+    const exprs: Expr[] = [first];
+    do {
+      exprs.push(this.parseExpr());
+    } while (this.match('PUNC', ','));
+    return { kind: 'seq', exprs, line: first.line };
   }
 
   private parseExpr(): Expr {
@@ -1250,7 +1276,8 @@ class Parser {
     }
     if (t.type === 'FLOAT') {
       this.eat();
-      return { kind: 'lit', vtype: 'double', value: parseFloat(t.val), line: t.line };
+      const isSingle = t.val.endsWith('f') || t.val.endsWith('F');
+      return { kind: 'lit', vtype: isSingle ? 'float' : 'double', value: parseFloat(t.val), line: t.line };
     }
     if (t.type === 'STR') {
       this.eat();
@@ -1944,6 +1971,13 @@ class Interpreter {
       case 'cast': {
         const v = this.evalExpr(e.arg);
         return coerceValue(v, e.toType);
+      }
+      case 'seq': {
+        let last: RuntimeValue = { type: 'int', val: 0 };
+        for (const sub of e.exprs) {
+          last = this.evalExpr(sub);
+        }
+        return last;
       }
       case 'unary': {
         if (e.op === '++' || e.op === '--') {

@@ -241,28 +241,34 @@ function buildDecToBaseStage(intStr: string, fracStr: string, toBase: Radix, max
   let fractionTruncated = false;
   const fractionRows: FractionMulRow[] = [];
   if (fracStr && trimTrailingZeros(fracStr) !== '') {
-    let f = Number('0.' + fracStr);
+    const cleanFracDigits = trimTrailingZeros(fracStr);
+    const scale = 10n ** BigInt(cleanFracDigits.length);
+    let num = BigInt(cleanFracDigits);
+    const baseBig = BigInt(toBase);
+    const scaledToCleanNum = (v: bigint): number => {
+      const whole = v / scale;
+      const frac = (v % scale).toString().padStart(cleanFracDigits.length, '0').replace(/0+$/, '');
+      return Number(frac ? `${whole}.${frac}` : `${whole}`);
+    };
     let count = 0;
-    while (f > 1e-12 && count < maxFracDigits) {
-      const prod = f * toBase;
-      // Protect against floating-point noise like 0.9999999999999
-      const intD = Math.floor(prod + 1e-12);
-      const safeIntD = Math.min(intD, toBase - 1);
-      const rem = Math.max(0, prod - safeIntD);
-      const remClean = rem < 1e-11 ? 0 : rem;
+    while (num > 0n && count < maxFracDigits) {
+      const inputFrac = scaledToCleanNum(num);
+      const prodNum = num * baseBig;
+      const safeIntD = Math.min(Number(prodNum / scale), toBase - 1);
+      const remNum = prodNum - BigInt(safeIntD) * scale;
       fractionRows.push({
-        inputFrac: f,
+        inputFrac,
         multiplier: toBase,
-        product: Number(prod.toFixed(10)),
+        product: scaledToCleanNum(prodNum),
         intDigit: safeIntD,
         digit: valueToDigit(safeIntD),
-        remainingFrac: Number(remClean.toFixed(10)),
+        remainingFrac: scaledToCleanNum(remNum),
       });
       fracOut += valueToDigit(safeIntD);
-      f = remClean;
+      num = remNum;
       count++;
     }
-    if (f > 1e-11 && count >= maxFracDigits) fractionTruncated = true;
+    if (num > 0n && count >= maxFracDigits) fractionTruncated = true;
   }
 
   const outStr = intOut + (fracOut ? '.' + fracOut : '');
@@ -792,22 +798,42 @@ export function binarySubtractTwosCompDetailed(aInput: string, bInput: string): 
   const decA = binaryToDecimalPositive(a);
   const decB = binaryToDecimalPositive(b);
   const twosB = computeTwosComplement(b);
-  const { sum, carryOut } = addFixedWidth(a, twosB);
+  const { sum, carryOut: rawCarryOut } = addFixedWidth(a, twosB);
+  // Mathematically, 2's complement of 0 (all-1s + 1) generates a Carry-Out = 1 leaving 0 bits.
+  const isBZero = decB === 0;
+  const carryOut: 0 | 1 = isBZero ? 1 : rawCarryOut;
 
   const stepsEn: string[] = [
     `Equalize widths: A = ${a} (${decA}), B = ${b} (${decB}).`,
-    `Step 1 — 2's Complement of B (flip every bit, then +1): ${twosB}.`,
-    `Step 2 — Add A + 2's(B): ${a} + ${twosB} = ${carryOut ? '1 ' : ''}${sum}.`,
+    isBZero
+      ? `Step 1 — 2's Complement of B = 0 (flip all 0s → all 1s, then +1): produces Carry-Out = 1 and ${twosB}.`
+      : `Step 1 — 2's Complement of B (flip every bit, then +1): ${twosB}.`,
+    isBZero
+      ? `Step 2 — Add A + 2's(0): ${a} + ${twosB} = ${sum} (with Carry-Out = 1 from 2's(0)).`
+      : `Step 2 — Add A + 2's(B): ${a} + ${twosB} = ${carryOut ? '1 ' : ''}${sum}.`,
   ];
   const stepsAr: string[] = [
     `نوحد عدد الخانات والفاصلة: A = ${a} (${decA}) و B = ${b} (${decB}).`,
-    `الخطوة 1 — المتمم الثاني للعدد B (اعكس كل بت ثم +1): ${twosB}.`,
-    `الخطوة 2 — اجمع A + المتمم الثاني لـ B: ${a} + ${twosB} = ${carryOut ? '1 ' : ''}${sum}.`,
+    isBZero
+      ? `الخطوة 1 — المتمم الثاني للعدد B = 0 (عكس الأصفار إلى وحايد ثم +1): يولّد Carry-Out = 1 مع ${twosB}.`
+      : `الخطوة 1 — المتمم الثاني للعدد B (اعكس كل بت ثم +1): ${twosB}.`,
+    isBZero
+      ? `الخطوة 2 — اجمع A + المتمم الثاني للصفر: ${a} + ${twosB} = ${sum} (مع Carry-Out = 1 ناتج عن المتمم الثاني للصفر).`
+      : `الخطوة 2 — اجمع A + المتمم الثاني لـ B: ${a} + ${twosB} = ${carryOut ? '1 ' : ''}${sum}.`,
   ];
 
   let isNeg = false;
   let finalBits = '';
-  if (carryOut === 1) {
+  if (isBZero) {
+    finalBits = a;
+    if (decA === 0) {
+      stepsEn.push(`Step 3 — Subtracting 0 from 0: Result is 0 (non-negative). Discard Carry-Out = 1 → Final = ${finalBits}.`);
+      stepsAr.push(`الخطوة 3 — طرح 0 من 0: الناتج يساوي 0 (غير سالب). نتجاهل الـ Carry-Out = 1 ← الناتج = ${finalBits}.`);
+    } else {
+      stepsEn.push(`Step 3 — B = 0 (Carry-Out = 1 from 2's(0)): Result is POSITIVE (${a} - 0 = ${finalBits}). Discard the carry!`);
+      stepsAr.push(`الخطوة 3 — بما أن B = 0 (يوجد Carry-Out = 1 من المتمم الثاني للصفر): الناتج موجب ويساوي A كما هو ← الناتج = ${finalBits}.`);
+    }
+  } else if (carryOut === 1) {
     finalBits = sum;
     stepsEn.push(`Step 3 — Carry-Out = 1: Result is POSITIVE. DISCARD the extra carry! Final = ${finalBits}.`);
     stepsAr.push(`الخطوة 3 — يوجد Carry-Out = 1: إذن الناتج موجب! تجاهل الـ Carry الإضافي (لا تجمعه!) ← الناتج = ${finalBits}.`);

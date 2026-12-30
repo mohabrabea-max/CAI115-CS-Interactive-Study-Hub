@@ -16,8 +16,8 @@ export const QuickRefView: React.FC<Props> = ({ lang, onGoDashboard }) => {
     <div className="space-y-5 pb-10">
       <div className="rounded-2xl border border-amber-500/30 bg-white dark:bg-slate-900/90 p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Zap className="w-6 h-6 text-amber-500" />
-          <h1 className="text-xl sm:text-2xl font-extrabold">
+          <Zap className="w-6 h-6 text-amber-500 shrink-0" />
+          <h1 className="text-xl sm:text-2xl font-extrabold" dir={isBi ? 'rtl' : 'ltr'}>
             {isBi ? 'المرجع السريع ليلة الامتحان (Cheat Sheet)' : 'CAI115 Quick Reference Cheat Sheet'}
           </h1>
         </div>
@@ -40,6 +40,7 @@ export const QuickRefView: React.FC<Props> = ({ lang, onGoDashboard }) => {
           <button
             key={t.id}
             type="button"
+            dir={isBi ? 'rtl' : 'ltr'}
             onClick={() => setTab(t.id)}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${
               tab === t.id ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'

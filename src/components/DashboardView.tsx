@@ -37,6 +37,13 @@ interface Props {
   onOpenPlayground: () => void;
 }
 
+const STATIC_DEBUG_IDS = new Set(
+  ALL_MODULES.flatMap((m) => (m.debugChallenges ?? []).map((c) => c.id))
+);
+const STATIC_OUTPUT_IDS = new Set(
+  ALL_MODULES.flatMap((m) => (m.outputChallenges ?? []).map((c) => c.id))
+);
+
 export const DashboardView: React.FC<Props> = ({
   lang,
   progress,
@@ -53,6 +60,8 @@ export const DashboardView: React.FC<Props> = ({
 }) => {
   const isBi = lang === 'bilingual';
   const completionPct = Math.round((progress.completedChapters.length / ALL_MODULES.length) * 100);
+  const solvedStaticDebugCount = progress.solvedDebugIds.filter((id) => STATIC_DEBUG_IDS.has(id)).length;
+  const solvedStaticOutputCount = progress.solvedOutputIds.filter((id) => STATIC_OUTPUT_IDS.has(id)).length;
   const q = searchQuery.trim().toLowerCase();
 
   const visibleTracks = trackFilter === 'all' ? TRACKS : TRACKS.filter((t) => t.id === trackFilter);
@@ -94,7 +103,11 @@ export const DashboardView: React.FC<Props> = ({
             <div className="pt-1 flex flex-wrap items-center gap-2 text-xs text-cyan-200/90">
               <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 font-medium" dir="ltr">
                 By: <strong>Mohab Rabea</strong> · Group <strong>GD1</strong> ·{' '}
-                <span dir="rtl">كلية الحاسبات والذكاء الاصطناعي</span> (FCAI)
+                {isBi ? (
+                  <span dir="rtl" className="inline-block">كلية الحاسبات والذكاء الاصطناعي (FCAI)</span>
+                ) : (
+                  <span>Faculty of Computers &amp; AI (FCAI)</span>
+                )}
               </span>
             </div>
           </div>
@@ -103,26 +116,29 @@ export const DashboardView: React.FC<Props> = ({
             <button
               type="button"
               onClick={onOpenPlayground}
+              dir={isBi ? 'rtl' : 'ltr'}
               className="btn-press flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-colors"
             >
-              <Terminal className="w-4 h-4" />
-              {isBi ? 'كومبايلر C++' : 'C++ Compiler'}
+              <Terminal className="w-4 h-4 shrink-0" />
+              <span>{isBi ? 'كومبايلر C++' : 'C++ Compiler'}</span>
             </button>
             <button
               type="button"
               onClick={() => onOpenModule(11, 'practice')}
+              dir={isBi ? 'rtl' : 'ltr'}
               className="btn-press flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition-colors"
             >
-              <Binary className="w-4 h-4" />
-              {isBi ? 'مختبر التحويلات' : 'Base Converter'}
+              <Binary className="w-4 h-4 shrink-0" />
+              <span>{isBi ? 'مختبر التحويلات' : 'Base Converter'}</span>
             </button>
             <button
               type="button"
               onClick={onOpenExams}
+              dir={isBi ? 'rtl' : 'ltr'}
               className="btn-press flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-slate-100 font-semibold text-sm hover:bg-slate-700 transition-colors"
             >
-              <ClipboardCheck className="w-4 h-4 text-emerald-400" />
-              {isBi ? 'امتحانات ومقالي' : 'Exams & Essays'}
+              <ClipboardCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>{isBi ? 'امتحانات ومقالي' : 'Exams & Essays'}</span>
             </button>
           </div>
         </div>
@@ -130,25 +146,25 @@ export const DashboardView: React.FC<Props> = ({
         {/* Progress KPI Strip (BSC111 Parity) */}
         <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-slate-400">{isBi ? 'الدروس المكتملة' : 'Modules Studied'}</div>
+            <div className="text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'الدروس المكتملة' : 'Modules Studied'}</div>
             <div className="text-lg sm:text-xl font-bold text-cyan-300 mt-0.5 ltr-math">
               {progress.completedChapters.length}/{ALL_MODULES.length} ({completionPct}%)
             </div>
           </div>
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-slate-400">{isBi ? 'أخطاء C++ مُصلَحة' : 'Bugs Fixed'}</div>
+            <div className="text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'أخطاء C++ مُصلَحة' : 'Bugs Fixed'}</div>
             <div className="text-lg sm:text-xl font-bold text-rose-300 mt-0.5 ltr-math">
-              {progress.solvedDebugIds.length}/{QUESTION_BANK_STATS.totalDebug}
+              {solvedStaticDebugCount}/{QUESTION_BANK_STATS.totalDebug}
             </div>
           </div>
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-slate-400">{isBi ? 'تحديات Output' : 'Traces Solved'}</div>
+            <div className="text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'تحديات Output' : 'Traces Solved'}</div>
             <div className="text-lg sm:text-xl font-bold text-violet-300 mt-0.5 ltr-math">
-              {progress.solvedOutputIds.length}/{QUESTION_BANK_STATS.totalOutput}
+              {solvedStaticOutputCount}/{QUESTION_BANK_STATS.totalOutput}
             </div>
           </div>
           <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <div className="text-slate-400">{isBi ? 'بنك الأسئلة' : 'Question Bank'}</div>
+            <div className="text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'بنك الأسئلة' : 'Question Bank'}</div>
             <div className="text-lg sm:text-xl font-bold text-emerald-300 mt-0.5 ltr-math">
               {QUESTION_BANK_STATS.total} + {QUESTION_BANK_STATS.totalEssay}
             </div>
@@ -158,9 +174,9 @@ export const DashboardView: React.FC<Props> = ({
             onClick={onOpenBookmarks}
             className="btn-press col-span-2 sm:col-span-1 text-start p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-amber-500/15 hover:border-amber-400/40 transition-colors cursor-pointer"
           >
-            <div className="flex items-center justify-between gap-1 text-slate-400">
-              <span>{isBi ? 'المحفوظات' : 'Bookmarks'}</span>
-              <span className="text-[10px] text-amber-300/90 font-semibold">{isBi ? 'عرض ←' : 'Open →'}</span>
+            <div className="flex items-center justify-between gap-1 text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
+              <span className="truncate">{isBi ? 'المحفوظات' : 'Bookmarks'}</span>
+              <span className="text-[10px] text-amber-300/90 font-semibold whitespace-nowrap shrink-0">{isBi ? 'عرض ←' : 'Open →'}</span>
             </div>
             <div className="text-lg sm:text-xl font-bold text-amber-300 mt-0.5 ltr-math">
               {progress.bookmarks.length}
@@ -173,11 +189,12 @@ export const DashboardView: React.FC<Props> = ({
       <div className="sm:hidden relative">
         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
+          id="mobile-global-search"
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           dir={isBi ? 'rtl' : 'ltr'}
-          placeholder={isBi ? 'ابحث في دروس C++ و CS...' : 'Search C++, conversions, gates...'}
+          placeholder={isBi ? 'ابحث في دروس C++ و CS...' : 'Search C++, CS, gates...'}
           className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
         />
       </div>
@@ -194,6 +211,7 @@ export const DashboardView: React.FC<Props> = ({
               key={tab.id}
               type="button"
               onClick={() => onTrackFilterChange(tab.id)}
+              dir={isBi ? 'rtl' : 'ltr'}
               className={`btn-press px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
                 trackFilter === tab.id
                   ? 'bg-cyan-600 text-white border-cyan-500 shadow-sm'
@@ -207,16 +225,17 @@ export const DashboardView: React.FC<Props> = ({
         <button
           type="button"
           onClick={onOpenQuickRef}
+          dir={isBi ? 'rtl' : 'ltr'}
           className="btn-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold hover:bg-amber-500/20"
         >
-          <Zap className="w-4 h-4" />
-          {isBi ? 'المرجع السريع (Cheat Sheet)' : 'Quick Reference'}
+          <Zap className="w-4 h-4 shrink-0" />
+          <span>{isBi ? 'المرجع السريع (Cheat Sheet)' : 'Quick Reference'}</span>
         </button>
       </div>
 
       {/* Search Indicator */}
       {q && (
-        <div className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="text-xs text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
           {isBi
             ? `نتائج البحث عن "${searchQuery}": ${visibleTracks.reduce((acc, t) => acc + filterModules(t.id).length, 0)} درس`
             : `Search results for "${searchQuery}": ${visibleTracks.reduce((acc, t) => acc + filterModules(t.id).length, 0)} module(s)`}
@@ -235,9 +254,13 @@ export const DashboardView: React.FC<Props> = ({
                   {track.id === 'cpp' ? <Code2 className="w-3.5 h-3.5" /> : <Cpu className="w-3.5 h-3.5" />}
                   {track.id === 'cpp' ? 'Modules 01–07' : 'Modules 08–13'}
                 </span>
-                <h2 className="text-lg font-bold">
-                  {track.titleEn}
-                  {isBi && <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 ms-2">· {track.titleAr}</span>}
+                <h2 className="text-lg font-bold flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                  <span>{track.titleEn}</span>
+                  {isBi && (
+                    <span className="text-sm font-semibold text-slate-500 dark:text-slate-400 inline-block" dir="rtl">
+                      · {track.titleAr}
+                    </span>
+                  )}
                 </h2>
               </div>
             </div>
@@ -343,8 +366,8 @@ export const DashboardView: React.FC<Props> = ({
       <section className="rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900/90 p-5 space-y-3 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <PlayCircle className="w-5 h-5 text-indigo-500" />
-            <h2 className="text-base sm:text-lg font-bold">
+            <PlayCircle className="w-5 h-5 text-indigo-500 shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold" dir={isBi ? 'rtl' : 'ltr'}>
               {isBi ? 'فيديوهات الشرح الرسمية للمادة (Course Videos)' : 'Official CAI115 Course Video Folders'}
             </h2>
           </div>
@@ -408,7 +431,7 @@ export const DashboardView: React.FC<Props> = ({
                   {isBi ? v.descAr : v.descEn}
                 </p>
               </div>
-              <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+              <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400" dir={isBi ? 'rtl' : 'ltr'}>
                 {isBi ? 'فتح مجلد الفيديوهات ↗' : 'Open Drive Folder ↗'}
               </span>
             </a>

@@ -131,7 +131,9 @@ export const ModuleView: React.FC<Props> = ({
   const handleSubmitQuiz = () => {
     const score = filteredQuiz.reduce((acc, q) => acc + (selectedOpts[q.id] === q.correctIndex ? 1 : 0), 0);
     setQuizSubmitted(true);
-    onSaveQuizScore(mod.id, score, filteredQuiz.length);
+    if (quizFilter === 'all') {
+      onSaveQuizScore(mod.id, score, filteredQuiz.length);
+    }
   };
 
   const prevMod = ALL_MODULES.find((m) => m.id === mod.id - 1);
@@ -205,14 +207,18 @@ export const ModuleView: React.FC<Props> = ({
         </div>
       </header>
 
-      {/* Sub-navigation Tabs */}
-      <nav className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      {/* Sub-navigation Tabs (wraps cleanly on desktop; scrollable with clear indicator on mobile) */}
+      <nav
+        aria-label={isBi ? 'أقسام الدرس' : 'Module sections'}
+        className="flex md:flex-wrap gap-2 overflow-x-auto pb-1.5"
+      >
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`btn-press flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors ${
+            dir={isBi ? 'rtl' : 'ltr'}
+            className={`btn-press flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors shrink-0 ${
               tab === t.id
                 ? 'bg-cyan-600 text-white border-cyan-500 shadow-sm'
                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-cyan-500/40'
@@ -230,9 +236,9 @@ export const ModuleView: React.FC<Props> = ({
         {tab === 'notes' && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 space-y-2">
-              <h2 className="font-bold text-base">{isBi ? 'ملخص الدرس (Overview)' : 'Module Overview'}</h2>
+              <h2 className="font-bold text-base" dir={isBi ? 'rtl' : 'ltr'}>{isBi ? 'ملخص الدرس (Overview)' : 'Module Overview'}</h2>
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed" dir={isBi ? 'rtl' : 'ltr'}>
-                {isBi ? mod.overviewAr : mod.overviewEn}
+                <FormattedText text={isBi ? mod.overviewAr : mod.overviewEn} />
               </p>
             </div>
 
@@ -247,7 +253,11 @@ export const ModuleView: React.FC<Props> = ({
                       § {sec.number}
                     </span>
                     <h3 className="font-bold text-base">{sec.titleEn}</h3>
-                    {isBi && <span className="text-sm font-semibold text-cyan-700 dark:text-cyan-300">· {sec.titleAr}</span>}
+                    {isBi && (
+                      <span className="text-sm font-semibold text-cyan-700 dark:text-cyan-300 inline-block" dir="rtl">
+                        · <FormattedText text={sec.titleAr} />
+                      </span>
+                    )}
                   </div>
                   <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed" dir={isBi ? 'rtl' : 'ltr'}>
                     <FormattedText text={isBi ? sec.summaryAr : sec.summaryEn} />
@@ -391,9 +401,14 @@ export const ModuleView: React.FC<Props> = ({
               return (
                 <div key={ex.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 overflow-hidden card-hover">
                   <div className="px-5 py-3 bg-slate-100/80 dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                    <div className="font-bold text-sm">
-                      <span className="text-cyan-600 dark:text-cyan-400 me-2">#{idx + 1}</span>
-                      {ex.titleEn} {isBi && <span className="text-xs text-slate-500 font-medium">· {ex.titleAr}</span>}
+                    <div className="font-bold text-sm flex flex-wrap items-baseline gap-x-1.5">
+                      <span className="text-cyan-600 dark:text-cyan-400 ltr-math">#{idx + 1}</span>
+                      <span>{ex.titleEn}</span>
+                      {isBi && (
+                        <span className="text-xs text-slate-500 font-medium inline-block" dir="rtl">
+                          · <FormattedText text={ex.titleAr} />
+                        </span>
+                      )}
                     </div>
                     <div className="flex items-center gap-2">
                       {ex.isCode && mod.track === 'cpp' && (
@@ -447,13 +462,19 @@ export const ModuleView: React.FC<Props> = ({
                         </div>
                         {ex.steps.map((st, sIdx) => (
                           <div key={sIdx} className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                            <span className="font-bold text-slate-500 text-[11px] block">{isBi ? st.labelAr : st.labelEn}</span>
+                            <span className="font-bold text-slate-500 text-[11px] block" dir={isBi ? 'rtl' : 'ltr'}>
+                              <FormattedText text={isBi ? st.labelAr : st.labelEn} />
+                            </span>
                             <span className="ltr-code">{st.content}</span>
                           </div>
                         ))}
                         <div className="p-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-800 dark:text-emerald-200 font-bold" dir={isBi ? 'rtl' : 'ltr'}>
                           {isBi ? 'الإجابة: ' : 'Answer: '}
-                          <span className="ltr-code">{isBi ? ex.answerAr : ex.answerEn}</span>
+                          {isBi ? (
+                            <FormattedText text={ex.answerAr} />
+                          ) : (
+                            <FormattedText text={ex.answerEn} className="ltr-code" />
+                          )}
                         </div>
                       </>
                     )}
@@ -512,8 +533,8 @@ export const ModuleView: React.FC<Props> = ({
                         onChange={() => onToggleCheck(item.id)}
                         className="mt-1 w-4 h-4 accent-emerald-500"
                       />
-                      <span className={`text-sm ${checked ? 'line-through text-slate-500' : ''}`} dir={isBi ? 'rtl' : 'ltr'}>
-                        {isBi ? item.textAr : item.textEn}
+                      <span className={`text-sm flex-1 ${checked ? 'line-through text-slate-500' : ''}`} dir={isBi ? 'rtl' : 'ltr'}>
+                        <FormattedText text={isBi ? item.textAr : item.textEn} />
                       </span>
                     </label>
                   );
@@ -544,6 +565,7 @@ export const ModuleView: React.FC<Props> = ({
                   <button
                     key={f.id}
                     type="button"
+                    dir={isBi ? 'rtl' : 'ltr'}
                     onClick={() => {
                       setQuizFilter(f.id);
                       setSelectedOpts({});
@@ -593,10 +615,11 @@ export const ModuleView: React.FC<Props> = ({
                           type="button"
                           disabled={quizSubmitted}
                           onClick={() => setSelectedOpts((prev) => ({ ...prev, [q.id]: oIdx }))}
-                          className={`btn-press text-start px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${cls}`}
-                          dir="auto"
+                          dir={isBi ? 'rtl' : 'ltr'}
+                          className={`btn-press flex items-start gap-2 text-start px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors ${cls}`}
                         >
-                          {String.fromCharCode(65 + oIdx)}) <FormattedText text={opt} />
+                          <span className="ltr-math font-bold shrink-0">{String.fromCharCode(65 + oIdx)})</span>
+                          <span className="flex-1 min-w-0" dir="auto"><FormattedText text={opt} /></span>
                         </button>
                       );
                     })}
@@ -625,6 +648,13 @@ export const ModuleView: React.FC<Props> = ({
                   <div className="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-sm ltr-math">
                     Score: {filteredQuiz.reduce((a, q) => a + (selectedOpts[q.id] === q.correctIndex ? 1 : 0), 0)} / {filteredQuiz.length}
                   </div>
+                  {quizFilter !== 'all' && (
+                    <span className="text-xs text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
+                      {isBi
+                        ? '(الفلتر الجزئي للتدريب فقط — الكويز الكامل هو الذي يُحفظ كأعلى درجة)'
+                        : '(Filtered practice only — full quiz saves to Best Quiz)'}
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={() => { setSelectedOpts({}); setQuizSubmitted(false); }}
