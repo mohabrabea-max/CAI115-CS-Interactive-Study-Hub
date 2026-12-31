@@ -1,4 +1,5 @@
 import type { StudyModule } from '../types/course';
+import { CS11_SECTIONS, CS12_SECTIONS, CS13_SECTIONS } from './notes/csNotes11to13';
 
 export const NUMBER_SYSTEM_TRAPS: {
   id: string;
@@ -146,72 +147,7 @@ export const CS_MODULES_11_TO_13: StudyModule[] = [
     labTitleAr: 'المحوّل التفاعلي الشامل + مختبر الفهم + الحاجات اللي بتلخبط',
     labDescEn: 'Convert ANY number (integer or fraction) across Binary/Octal/Decimal/Hex with exact worked steps, toggle 8-bit switches, and review all 10 traps!',
     labDescAr: 'حوّل أي رقم (صحيح أو كسري) بين الأنظمة الأربعة بالخطوات الكاملة، وجرّب أوزان البتات وتجنّب أشهر 10 فخاخ!',
-    sections: [
-      {
-        number: '11.1',
-        titleEn: 'The 4 Number Systems & How to Think About Them',
-        titleAr: 'الأنظمة الأربعة وليه أصلاً موجودة؟ (سر الفهم)',
-        summaryEn: 'Every number system is just a different way to group the same quantity — like counting eggs individually vs in dozens!',
-        summaryAr: 'كل نظام عد مجرد طريقة مختلفة لتجميع نفس الكمية — زي ما تعد الفلوس بجنيهات أو بعشرات أو بمئات!',
-        keyPointsEn: [
-          'Decimal (Base 10): digits 0–9. Humans love it (10 fingers). Weights: ..., 1000, 100, 10, 1 | .1, .01.',
-          'Binary (Base 2): digits 0–1. Computers love it (ON/OFF switches). Weights: ..., 128, 64, 32, 16, 8, 4, 2, 1 | .5, .25, .125.',
-          'Octal (Base 8): digits 0–7. Shortcut for Binary! 1 Octal digit = 3 bits (8 = 2³). Weights: 4-2-1.',
-          'Hexadecimal (Base 16): digits 0–9, A=10, B=11, C=12, D=13, E=14, F=15. Ultimate shortcut! 1 Hex digit = 4 bits (16 = 2⁴). Weights: 8-4-2-1.',
-          'Sanity Check Trick: same value in a BIGGER base looks SHORTER! Example: (1010)₂ [4 digits] = (12)₈ [2 digits] = (10)₁₀ [2 digits] = (A)₁₆ [1 digit].',
-        ],
-        keyPointsAr: [
-          'العشري (Base 10): الأرقام 0–9. نظام البشر الطبيعي.',
-          'الثنائي (Base 2): الأرقام 0–1 فقط. لغة الكهرباء داخل الكمبيوتر. الأوزان: 128، 64، 32، 16، 8، 4، 2، 1.',
-          'الثماني (Base 8): الأرقام 0–7 فقط. اختصار للثنائي: كل خانة = 3 بتات (بأوزان 4-2-1).',
-          'السادس عشري (Base 16): الأرقام 0–9 والحروف A=10 حتى F=15. أذكى اختصار: كل خانة = 4 بتات (بأوزان 8-4-2-1).',
-          'حيلة ذكية للتأكد من حلك: كل ما الأساس كبر، شكل الرقم يصغر! مثال: 1010₂ ← 12₈ ← 10₁₀ ← A₁₆.',
-        ],
-      },
-      {
-        number: '11.2',
-        titleEn: 'The 4 Golden Rules (Memorize These & Never Get Lost)',
-        titleAr: 'القواعد الذهبية الأربع للتحويل (ملخص ينقذك في الامتحان)',
-        summaryEn: 'Every single one of the 12 conversion directions comes from just 4 simple rules.',
-        summaryAr: 'كل الـ 12 تحويلة بين الأنظمة الأربعة متلخصة في 4 قواعد فقط!',
-        keyPointsEn: [
-          'Rule 1 — Any Base → Decimal: Multiply each digit by Base^(position). (Left of dot: 0,1,2... | Right of dot: -1,-2,-3...).',
-          'Rule 2 — Decimal → Any Base: Integer part = repeatedly DIVIDE by Base and read remainders BOTTOM-UP (↑). Fraction part = repeatedly MULTIPLY by Base and read integer parts TOP-DOWN (↓).',
-          'Rule 3 — Binary ↔ Octal (3 bits) & Binary ↔ Hex (4 bits): Group outward from the radix point (Int: right→left pad left | Frac: left→right pad right). Reverse: expand every digit to FULL 3 or 4 bits!',
-          'Rule 4 — Octal ↔ Hex: Use the Binary Bridge! Octal → 3-bit Binary → regroup 4-bit → Hex (and vice versa).',
-        ],
-        keyPointsAr: [
-          'قاعدة 1 — من أي نظام إلى Decimal: اضرب كل رقم في الأساس مرفوع لقوة خانته (قبل العلامة 0,1,2 وبعدها -1,-2).',
-          'قاعدة 2 — من Decimal إلى أي نظام: الصحيح = اقسم على الأساس واقرأ البواقي من أسفل لأعلى (↑). الكسر = اضرب في الأساس وخذ الجزء الصحيح من أعلى لأسفل (↓).',
-          'قاعدة 3 — Binary مع Octal (3 بتات) ومع Hex (4 بتات): جمّع من العلامة العشرية للخارج! والعكس فك كل رقم بـ 3 أو 4 بتات كاملة.',
-          'قاعدة 4 — بين Octal و Hex: لا تحوّل مباشرة أبدًا! استخدم الـ Binary كجسر: Oct → 3-bit Bin → 4-bit Hex.',
-        ],
-        callout: {
-          labelEn: 'How to Master This Instantly!',
-          labelAr: 'السر اللي يخليك تحل أي تحويلة في ثواني!',
-          textEn: 'Practice the "8-4-2-1 Mental Table" (0 to 15) and Sum-of-Powers (128, 64, 32, 16, 8, 4, 2, 1). For example, 45 = 32 + 8 + 4 + 1 = 101101₂ — NO division needed! And always double-check by converting your answer back to Decimal.',
-          textAr: 'احفظ صف الأوزان (128-64-32-16-8-4-2-1). مثلاً 45 = 32 + 8 + 4 + 1 = 101101₂ بدون ما تقسم! وبعد ما تحل أي سؤال في الامتحان حوّل الناتج بالعكس للعشري عشان تتأكد إنك واخد الدرجة كاملة!',
-          variant: 'tip',
-        },
-      },
-      {
-        number: '11.3',
-        titleEn: 'Fast Lookup: 3-Bit Octal & 4-Bit Hex Quick Memory Anchors',
-        titleAr: 'جدول الحفظ السريع (3 بتات و 4 بتات) بدون مجهود',
-        summaryEn: 'You don’t need to memorize 16 rows blindly — use the 8-4-2-1 addition trick!',
-        summaryAr: 'مش لازم تحفظ 16 سطر صم — اجمع أوزان 8-4-2-1 فقط!',
-        keyPointsEn: [
-          'Key Hex Anchors: 0=0000 · 5=0101 (4+1) · 9=1001 (8+1) · A(10)=1010 (8+2) · B(11)=1011 · C(12)=1100 (8+4) · D(13)=1101 · E(14)=1110 · F(15)=1111.',
-          'Octal 3-bit (4-2-1): 0=000 · 1=001 · 2=010 · 3=011 · 4=100 · 5=101 · 6=110 · 7=111.',
-          'Non-terminating fractions (Lab 02 Assignment 1 Q1(f) & Practice): e.g., (0.4475)₁₀ in binary or (35.45)₁₀ ≈ (43.34631...)₈ — stop when asked for N digits or when digits repeat!',
-        ],
-        keyPointsAr: [
-          'نقاط ارتكاز للهيكسا: A(10)=1010 (8+2)، C(12)=1100 (8+4)، E(14)=1110، F(15)=1111، 5=0101، 9=1001.',
-          'أرقام الأوكتال (4-2-1): من 0 (000) إلى 7 (111).',
-          'الكسور غير المنتهية (مثل واجب لاب 02 Q1(f) على 0.4475 وكذلك (35.45)₁₀ ≈ (43.34631...)₈): توقف عند عدد الخانات المطلوب في السؤال أو عند تكرار الأرقام.',
-        ],
-      },
-    ],
+    sections: CS11_SECTIONS,
     rules: [
       {
         id: 'r11-golden',
@@ -451,65 +387,7 @@ export const CS_MODULES_11_TO_13: StudyModule[] = [
     labTitleAr: 'مختبر الجمع والطرح الثنائي والمتمم الأول والثاني',
     labDescEn: 'Switch between Addition, Borrow Sub, 1’s Comp Sub, 2’s Comp Sub, and 8-bit Signed Encoder!',
     labDescAr: 'جرّب الجمع والطرح بالاستلاف والمتمم الأول (End-Around Carry) والمتمم الثاني (Discard Carry) وتمثيل 8 بتات!',
-    sections: [
-      {
-        number: '12.1',
-        titleEn: 'Binary Addition & Borrowing Rules',
-        titleAr: 'قواعد الجمع والطرح بالاستلاف',
-        summaryEn: 'Same column-by-column logic as decimal — just carry/borrow at 2 instead of 10!',
-        summaryAr: 'نفس فكرة الجمع والطرح العشري لكن الأساس 2 بدل 10!',
-        keyPointsEn: [
-          'Addition: 0+0=0 · 0+1=1 · 1+0=1 · 1+1=10 (write 0, carry 1) · 1+1+1=11 (write 1, carry 1).',
-          'Borrowing: 0 − 1 borrows 2 from the left → (2 − 1) = 1. When a borrow is already owed: 0 − 1 − 1 = 0 (borrow 1) and 1 − 1 − 1 = 1 (borrow 1). Across multiple 0s (domino borrow), intermediate 0s turn into 1s!',
-          'Smaller minus Bigger (A < B) in Borrow Method: compute B − A first, then place a negative sign (−) in front.',
-          'Always align radix points (.) and pad fractional zeros before adding or subtracting.',
-        ],
-        keyPointsAr: [
-          'الجمع: 1+1 = 0 و Carry 1، و 1+1+1 = 1 و Carry 1.',
-          'الاستلاف: 0 − 1 يستلف 2 من أول 1 على اليسار، وعند وجود استلاف سابق: 0 − 1 − 1 = 0 (باستلاف 1) و 1 − 1 − 1 = 1 (باستلاف 1). وفي الاستلاف المتسلسل تتحول الأصفار الوسطية إلى 1!',
-          'طرح الأصغر من الأكبر (A < B) بطريقة الاستلاف: احسب B − A أولًا ثم ضع إشارة سالب (−) قبل الناتج.',
-          'وحّد مكان العلامة العشرية وأكمل الخانات بأصفار دائمًا قبل البدء.',
-        ],
-      },
-      {
-        number: '12.2',
-        titleEn: 'Negative Numbers: Sign-Magnitude vs 1’s vs 2’s Complement',
-        titleAr: 'الأعداد السالبة: المقارنة بين الطرق الثلاث ولماذا يفوز المتمم الثاني؟',
-        summaryEn: '2’s Complement is used by EVERY modern CPU!',
-        summaryAr: 'المتمم الثاني (2’s Complement) هو النظام المعتمد في كل المعالجات الحديثة!',
-        keyPointsEn: [
-          'Sign-Magnitude: MSB=sign (0=+, 1=−). Problem: TWO zeros (+0=00000000, −0=10000000). General n-bit range: −(2^(n−1)−1)..+(2^(n−1)−1) (8-bit: −127..+127).',
-          '1’s Complement: Flip every bit (0↔1). Check identity: N + 1’s(N) = all 1s. Still has TWO zeros (+0=00000000, −0=11111111). 8-bit range: −127..+127.',
-          '2’s Complement: Flip every bit + 1. Check identity: N + 2’s(N) = 2ⁿ. Only ONE zero (00000000), unified adder circuit, wider n-bit range: −2^(n−1)..+(2^(n−1)−1) (8-bit: −128..+127)!',
-          'Decoding an 8-bit Signed 2’s Complement Number (MSB = 1 → negative!): flip bits and add 1 to get magnitude, then prepend − (e.g., `11111110` → flip `00000001` + 1 = `00000010` → `−2`).',
-        ],
-        keyPointsAr: [
-          'الإشارة والمقدار: أول بت للإشارة فقط — عيبها: لها صفران (+0 و -0). المدى لـ 8 بتات: من -127 إلى +127.',
-          'المتمم الأول (1’s): عكس كل بت — التحقق: N + 1’s(N) = كلها وحايد — لا يزال له صفران، والمدى لـ 8 بتات: -127 إلى +127.',
-          'المتمم الثاني (2’s): عكس كل بت ثم +1 — التحقق: N + 2’s(N) = 2ⁿ — صفر واحد فقط، دائرة جمع واحدة، ومدى أوسع: من −2^(n−1) إلى +(2^(n−1)−1) (لـ 8 بتات: -128 إلى +127)!',
-          'قراءة عدد سالب بـ 8 بتات (عندما MSB = 1): اعكس البتات وأضف 1 لتعرف المقدار ثم ضع (−)، مثلًا `11111110` ← `00000010` ← `−2`.',
-        ],
-      },
-      {
-        number: '12.3',
-        titleEn: 'THE Golden Difference: 1’s Comp vs 2’s Comp Subtraction Carry',
-        titleAr: 'الفرق الذهبي في الطرح بالمتمم الأول مقابل الثاني (مهم جدًا!)',
-        summaryEn: 'Both turn A − B into A + Comp(B). Look carefully at the Carry-Out!',
-        summaryAr: 'الاثنان يحوّلان الطرح A − B إلى جمع A + متمم B — لكن تصرّفك مع الـ Carry-Out مختلف تمامًا!',
-        keyPointsEn: [
-          'Equalize bit widths FIRST — including fractional digits! Align the radix point and pad zeros on BOTH sides (e.g., 1011.01 − 1111.1 → 1011.01 − 1111.10) before taking complement.',
-          'Fractional +1 Trap (Lab 03 Assignment 2): When adding +1 in 2’s complement (or end-around carry in 1’s complement) for a FRACTIONAL binary number, add +1 to the RIGHTMOST fractional bit (2⁻ᵏ), NOT the 2⁰ units column!',
-          '1’s Complement A + (~B): Carry-Out = 1 → POSITIVE (ADD the 1 back to rightmost LSB — End-Around Carry!). No Carry → NEGATIVE (take 1’s comp & add −).',
-          '2’s Complement A + 2’s(B): Carry-Out = 1 → POSITIVE (DISCARD the 1, because A + (2ⁿ − B) = 2ⁿ + (A − B)!). No Carry → NEGATIVE (take 2’s comp & add −).',
-        ],
-        keyPointsAr: [
-          'وحّد عدد الخانات للرقمين أولًا — حتى في الكسور! حاذِ العلامة العشرية وأضف أصفارًا على الجانبين (مثل 1011.01 − 1111.10) قبل حساب المتمم.',
-          'تحذير الكسور (واجب لاب 03): عند إضافة +1 في المتمم الثاني أو جمع الـ Carry في المتمم الأول لعدد كسري، يُضاف الـ 1 عند أقصى بت يمين الكسر (`2⁻ᵏ`) وليس عند خانة الآحاد (`2⁰`)!',
-          'في المتمم الأول: لو طلع Carry → موجب واجمعه على أقصى خانة يمينًا (End-Around Carry). لو مفيش Carry → سالب، خذ المتمم الأول وحط (−).',
-          'في المتمم الثاني: لو طلع Carry → موجب وتجاهله (لأن `A + (2ⁿ − B) = 2ⁿ + (A − B)`). لو مفيش Carry → سالب، خذ المتمم الثاني وحط (−).',
-        ],
-      },
-    ],
+    sections: CS12_SECTIONS,
     rules: [
       {
         id: 'r12-carry',
@@ -742,65 +620,7 @@ export const CS_MODULES_11_TO_13: StudyModule[] = [
     labTitleAr: 'محاكي البوابات المنطقية و Bitwise وخطوات الـ Flowchart',
     labDescEn: 'Evaluate ANY Boolean expression live, flip 8-bit bitwise masks, and step through official CAI115 flowcharts!',
     labDescAr: 'اختبر أي دائرة منطقية بجدول الحقيقة، وجرّب عمليات Bitwise، وتتبّع خرائط الـ Flowchart التفاعلية!',
-    sections: [
-      {
-        number: '13.1',
-        titleEn: 'Analog vs Digital & ADC (3 Steps)',
-        titleAr: 'الإشارات التناظرية والرقمية وخطوات ADC',
-        summaryEn: 'Real-world sound/light is analog (continuous). Computers convert it to digital (discrete 0s/1s) via ADC.',
-        summaryAr: 'الإشارة التناظرية مستمرة (Analog)، والرقمية متقطعة (Digital 0/1). يتم التحويل عبر ADC في 3 خطوات.',
-        keyPointsEn: [
-          'Analog vs Digital (7 Aspects — Binary Arithmetic HTML): Analog = continuous wave, lower accuracy, sensitive to noise & temperature, hard to store/process, less portable (examples: human voice, temperature, light, old TV). Digital = discrete 0/1 levels, high accuracy, noise-resistant, easy to store/process, portable (examples: smartphone, calculator, computer, microchip).',
-          'ADC (Analog-to-Digital Converter) 3 steps: (1) Sample → (2) Quantize → (3) Encode (into binary!).',
-          'Sampling Rate Trade-off: doubling the sampling rate produces a closer, higher-quality digital copy, at the cost of 2× storage space.',
-        ],
-        keyPointsAr: [
-          'المقارنة بين Analog و Digital (7 أوجه): التناظرية مستمرة وتتأثر بالتشويش والحرارة وصعبة التخزين (أمثلة: الصوت البشري، الحرارة، الضوء، التلفاز القديم). الرقمية متقطعة (0/1)، عالية الدقة ومقاومة للتشويش وسهلة التخزين والمعالجة (أمثلة: الهاتف الذكي، الآلة الحاسبة، الكمبيوتر، الشريحة).',
-          'خطوات ADC الثلاث: (1) أخذ عينات Sample ← (2) تكميم/تقريب Quantize ← (3) تشفير لثنائي Encode.',
-          'معدل أخذ العينات (Sampling Rate): مضاعفة عدد العينات تعطي جودة أقرب للأصل، لكنها تضاعف مساحة التخزين (2×).',
-        ],
-      },
-      {
-        number: '13.2',
-        titleEn: 'The 7 Logic Gates, 74xx ICs, Bitwise Ops & Bit Shifting',
-        titleAr: 'البوابات المنطقية السبع وأرقام IC وعمليات Bitwise وإزاحة البتات',
-        summaryEn: 'From Lab 04, Tinkercad & Lec 3 — master gates, opposite pairs, applications, bitwise operators, and bit shifts.',
-        summaryAr: 'من لاب 04 و Tinkercad ومحاضرة 3 — احفظ البوابات السبع وتطبيقاتها وعمليات Bitwise وإزاحة البتات (Shifting).',
-        keyPointsEn: [
-          'NOT (7404): A\' | AND (7408): A·B | OR (7432): A+B | NAND (7400/7401): (A·B)\' | NOR (7402): (A+B)\' | XOR (7486): A⊕B = A·B\' + A\'·B (1 if different) | XNOR (74266): (A⊕B)\' (1 if equal).',
-          'Opposite Pairs & Bubble Rule (Lab 04): AND↔NAND, OR↔NOR, XOR↔XNOR — a small circle (bubble) on a gate output means NOT (inversion).',
-          'Applications of Logic Gates (Lab 04 Slide 4): Digital Computers (ALUs, CUs, Registers, CPUs), Memory Systems (Latches, Flip-Flops, SRAM, Counters), Control Systems (automatic doors, elevators, washing machines, robotics).',
-          "De Morgan's Law (Quiz 2 Model D): (A + B)' = A' · B' and (A · B)' = A' + B'. Tinkercad 14-pin DIP power: Pin 14 → +5V (VCC), Pin 7 → GND.",
-          'Bitwise Ops (Lec 3): & (AND — masking/clearing bits), | (OR — setting bits to 1), ~ (NOT — 1’s comp flip), ^ (XOR — toggle / simple encryption!).',
-          'Bit Shifting & Circular Shift (Lec 3 Slides 56–61): Left Shift `<< N` moves bits left & fills 0s on right (multiplies by `2^N`, e.g., `0010 1101 << 2 = 1011 0100`). Right Shift `>> N` moves bits right & fills 0s on left (divides by `2^N`, e.g., `0010 1101 >> 2 = 0000 1011`). Left Circular Shift wraps MSB back to LSB with ZERO bit loss!',
-        ],
-        keyPointsAr: [
-          'البوابات السبع وأرقام الـ IC: NOT (7404)، AND (7408)، OR (7432)، NAND (7400/7401)، NOR (7402)، XOR (7486، وتكافئ A·B\' + A\'·B)، XNOR (74266).',
-          'الأزواج المتعاكسة وقاعدة الدائرة (لاب 04): AND↔NAND و OR↔NOR و XOR↔XNOR — الدائرة الصغيرة (Bubble) عند مخرج أي بوابة تعني نفي (NOT).',
-          'تطبيقات البوابات المنطقية (لاب 04 صـ4): الحواسيب الرقمية (ALU و CU و Registers)، أنظمة الذاكرة (Latches و Flip-Flops و SRAM والعدادات)، وأنظمة التحكم (الأبواب الأوتوماتيكية والمصاعد والغسالات والروبوتات).',
-          "قانون دي مورجان (Quiz 2 Model D): ‎(A + B)' = A' · B'‎ و ‎(A · B)' = A' + B'‎. وتوصيل الطاقة في Tinkercad: الرجل 14 ← +5V، الرجل 7 ← GND.",
-          'عمليات Bitwise: & للتصفية (Masking)، | لتفعيل بت (Set to 1)، ~ للعكس، ^ للتبديل والتشفير البسيط.',
-          'إزاحة البتات (Bit Shifting — محاضرة 3 صـ56–61): الإزاحة لليسار `<< N` تملأ اليمين بأصفار وتضرب في `2^N` (`0010 1101 << 2 = 1011 0100`). الإزاحة لليمين `>> N` تملأ اليسار بأصفار وتقسم على `2^N` (`0010 1101 >> 2 = 0000 1011`). أما الإزاحة الدائرية (Left Circular Shift) فتعيد الـ MSB إلى الـ LSB بدون فقد أي بت!',
-        ],
-      },
-      {
-        number: '13.3',
-        titleEn: 'Algorithms, Trace Tables & The 5 Standard Flowchart Symbols',
-        titleAr: 'الخوارزميات وجداول التتبع ورموز الـ Flowchart الخمسة',
-        summaryEn: 'Always plan your solution BEFORE writing a single line of C++!',
-        summaryAr: 'ارسم خطتك بالخوارزمية و الـ Flowchart قبل كتابة كود الـ C++!',
-        keyPointsEn: [
-          '3 properties of a good algorithm: (1) Well-defined (unambiguous), (2) Finite (MUST terminate!), (3) Effective (doable steps).',
-          '5 Standard Symbols: Oval (Start / End), Parallelogram (Input Read / Output Print), Rectangle (Process / calculation), Diamond (Decision — ALWAYS 2 outgoing arrows: YES & NO), Circle (Connector with matching letters like A, B to join segments).',
-          'Control Structures & Trace Tables (Lec 5 / Lab 05): Flowcharts combine Sequence (top-to-bottom steps) and Decision (branching on conditions, e.g., Largest of Three, Even/Odd, or Quadratic Roots using discriminant `D = b² − 4ac`). Use a Trace Table to track every variable value step-by-step.',
-        ],
-        keyPointsAr: [
-          'خصائص الخوارزمية الجيدة الثلاث: محددة بوضوح (Well-defined)، منتهية (Finite)، وفعّالة (Effective).',
-          'الرموز الخمسة القياسية: بيضاوي Oval (بداية/نهاية)، متوازي أضلاع Parallelogram (إدخال/إخراج)، مستطيل Rectangle (عملية حسابية)، معين Diamond (قرار شرطي له سهمان Yes/No دائمًا)، دائرة Circle (موصل Connector بحروف متطابقة مثل A و B).',
-          'هياكل التحكم وجداول التتبع (محاضرة 5 ولاب 5): تجمع الخرائط بين التسلسل (Sequence) والقرار (Decision) — مثل أكبر 3 أرقام أو جذور معادلة الدرجة الثانية (`D = b² − 4ac`) — وتُختبر بجدول تتبع (Trace Table) يتابع قيم المتغيرات خطوة بخطوة.',
-        ],
-      },
-    ],
+    sections: CS13_SECTIONS,
     rules: [
       {
         id: 'r13-gates',

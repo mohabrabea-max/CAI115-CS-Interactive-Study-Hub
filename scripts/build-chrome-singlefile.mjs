@@ -36,7 +36,7 @@ const html =
   '<html lang="en" class="dark">\n' +
   '  <head>\n' +
   '    <meta charset="UTF-8" />\n' +
-  '    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />\n' +
+  '    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />\n' +
   '    <meta name="mobile-web-app-capable" content="yes" />\n' +
   '    <meta name="apple-mobile-web-app-capable" content="yes" />\n' +
   '    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />\n' +

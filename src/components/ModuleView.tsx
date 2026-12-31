@@ -242,51 +242,310 @@ export const ModuleView: React.FC<Props> = ({
               </p>
             </div>
 
-            <div className="space-y-3">
-              {mod.sections.map((sec) => (
-                <article
-                  key={sec.number}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 space-y-2.5"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-bold text-cyan-700 dark:text-cyan-300 ltr-math">
-                      § {sec.number}
-                    </span>
-                    <h3 className="font-bold text-base">{sec.titleEn}</h3>
-                    {isBi && (
-                      <span className="text-sm font-semibold text-cyan-700 dark:text-cyan-300 inline-block" dir="rtl">
-                        · <FormattedText text={sec.titleAr} />
+            {/* Section Quick-Jump Table of Contents */}
+            {mod.sections.length > 1 && (
+              <nav
+                aria-label={isBi ? 'فهرس عناصر الدرس' : 'Lesson table of contents'}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-4 space-y-2.5"
+              >
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
+                  {isBi ? 'فهرس الشرح — انتقل مباشرة لأي جزئية:' : 'Jump to Section:'}
+                </div>
+                <div className="flex flex-wrap gap-2" dir={isBi ? 'rtl' : 'ltr'}>
+                  {mod.sections.map((sec, idx) => (
+                    <button
+                      key={sec.number}
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById(`sec-${mod.id}-${idx}`);
+                        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      className="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-cyan-500/60 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors"
+                    >
+                      <span className="font-mono text-[11px] font-bold text-cyan-600 dark:text-cyan-400 ltr-math">
+                        §{sec.number}
                       </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed" dir={isBi ? 'rtl' : 'ltr'}>
-                    <FormattedText text={isBi ? sec.summaryAr : sec.summaryEn} />
-                  </p>
-                  {sec.codeSnippet && (
-                    <pre className="ltr-code overflow-x-auto rounded-xl bg-slate-950 text-cyan-200 border border-slate-700 p-3.5 text-xs sm:text-sm leading-6">
-                      {sec.codeSnippet}
-                    </pre>
-                  )}
-                  <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300" dir={isBi ? 'rtl' : 'ltr'}>
-                    {(isBi ? sec.keyPointsAr : sec.keyPointsEn).map((pt, i) => (
-                      <li key={i}><FormattedText text={pt} /></li>
-                    ))}
-                  </ul>
-                  {sec.callout && (
+                      <span className="truncate max-w-[240px]">
+                        <FormattedText text={isBi ? sec.titleAr : sec.titleEn} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </nav>
+            )}
+
+            <div className="space-y-4">
+              {mod.sections.map((sec, secIdx) => {
+                const paragraphs = isBi ? sec.paragraphsAr : sec.paragraphsEn;
+                const keyPoints = isBi ? sec.keyPointsAr : sec.keyPointsEn;
+                return (
+                  <article
+                    id={`sec-${mod.id}-${secIdx}`}
+                    key={sec.number}
+                    className="scroll-mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 space-y-4"
+                  >
+                    {/* Section Title & Optional Source Reference */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-xs font-bold text-cyan-700 dark:text-cyan-300 ltr-math">
+                          § {sec.number}
+                        </span>
+                        <h3 className="font-extrabold text-base sm:text-lg text-slate-900 dark:text-slate-100">{sec.titleEn}</h3>
+                        {isBi && (
+                          <span className="text-sm sm:text-base font-bold text-cyan-700 dark:text-cyan-300 inline-block" dir="rtl">
+                            · <FormattedText text={sec.titleAr} />
+                          </span>
+                        )}
+                      </div>
+                      {sec.sourceRef && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-500 dark:text-slate-400 ltr-math">
+                          {sec.sourceRef}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Lead Summary Box */}
                     <div
-                      className={`p-3 rounded-xl border text-xs sm:text-sm ${
-                        sec.callout.variant === 'warning' || sec.callout.variant === 'trap'
-                          ? 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
-                          : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-800 dark:text-indigo-200'
+                      className={`p-3.5 rounded-xl bg-cyan-500/5 dark:bg-cyan-500/10 border-cyan-500 text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed ${
+                        isBi ? 'border-r-4' : 'border-l-4'
                       }`}
                       dir={isBi ? 'rtl' : 'ltr'}
                     >
-                      <strong>{isBi ? sec.callout.labelAr : sec.callout.labelEn}: </strong>
-                      <FormattedText text={isBi ? sec.callout.textAr : sec.callout.textEn} />
+                      <FormattedText text={isBi ? sec.summaryAr : sec.summaryEn} />
                     </div>
-                  )}
-                </article>
-              ))}
+
+                    {/* Deep Multi-Paragraph Explanation */}
+                    {paragraphs && paragraphs.length > 0 && (
+                      <div className="space-y-2.5 text-sm leading-7 text-slate-700 dark:text-slate-200" dir={isBi ? 'rtl' : 'ltr'}>
+                        {paragraphs.map((para, pIdx) => (
+                          <p key={pIdx}>
+                            <FormattedText text={para} />
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Analogy / Intuition Box */}
+                    {sec.analogy && (
+                      <div
+                        className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 space-y-1 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"
+                        dir={isBi ? 'rtl' : 'ltr'}
+                      >
+                        <div className="flex items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-300">
+                          <Lightbulb className="w-4 h-4 shrink-0" />
+                          <span>
+                            <FormattedText text={isBi ? sec.analogy.titleAr : sec.analogy.titleEn} />
+                          </span>
+                        </div>
+                        <p className="leading-relaxed">
+                          <FormattedText text={isBi ? sec.analogy.textAr : sec.analogy.textEn} />
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Visual Step-by-Step Pipeline / Trace */}
+                    {sec.steps && sec.steps.length > 0 && (
+                      <ol className="space-y-2">
+                        {sec.steps.map((st, sIdx) => (
+                          <li
+                            key={sIdx}
+                            dir={isBi ? 'rtl' : 'ltr'}
+                            className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70"
+                          >
+                            <span className="shrink-0 px-2 py-0.5 rounded-lg bg-cyan-600 text-white text-[11px] font-bold font-mono ltr-math mt-0.5">
+                              {st.badge ?? String(sIdx + 1).padStart(2, '0')}
+                            </span>
+                            <div className="space-y-0.5 text-xs sm:text-sm min-w-0">
+                              <div className="font-bold text-slate-900 dark:text-slate-100">
+                                <FormattedText text={isBi ? st.titleAr : st.titleEn} />
+                              </div>
+                              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <FormattedText text={isBi ? st.detailAr : st.detailEn} />
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+
+                    {/* Structured Comparison / Reference Tables */}
+                    {sec.tables && sec.tables.length > 0 && (
+                      <div className="space-y-3">
+                        {sec.tables.map((tbl, tIdx) => {
+                          const headers = isBi ? tbl.headersAr : tbl.headersEn;
+                          const rows = isBi ? tbl.rowsAr : tbl.rowsEn;
+                          const caption = isBi ? tbl.captionAr : tbl.captionEn;
+                          const monoSet = new Set(tbl.monoCols ?? []);
+                          return (
+                            <div key={tIdx} className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                              {caption && (
+                                <div
+                                  className="px-3.5 py-2 bg-slate-100/90 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200"
+                                  dir={isBi ? 'rtl' : 'ltr'}
+                                >
+                                  <FormattedText text={caption} />
+                                </div>
+                              )}
+                              <table className="w-full text-xs sm:text-sm border-collapse" dir={isBi ? 'rtl' : 'ltr'}>
+                                <thead>
+                                  <tr className="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-700">
+                                    {headers.map((h, hIdx) => (
+                                      <th
+                                        key={hIdx}
+                                        className={`px-3 py-2 font-bold text-slate-800 dark:text-slate-100 ${
+                                          isBi ? 'text-right' : 'text-left'
+                                        }`}
+                                      >
+                                        <FormattedText text={h} />
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
+                                  {rows.map((row, rIdx) => (
+                                    <tr
+                                      key={rIdx}
+                                      className={
+                                        rIdx % 2 === 1
+                                          ? 'bg-slate-50/70 dark:bg-slate-900/60'
+                                          : 'bg-white dark:bg-slate-950/30'
+                                      }
+                                    >
+                                      {row.map((cell, cIdx) => {
+                                        const isMono = monoSet.has(cIdx);
+                                        return (
+                                          <td
+                                            key={cIdx}
+                                            dir={isMono ? 'ltr' : undefined}
+                                            className={`px-3 py-2 align-top leading-relaxed ${
+                                              isMono
+                                                ? 'font-mono text-cyan-700 dark:text-cyan-300 font-semibold whitespace-nowrap text-left'
+                                                : 'text-slate-700 dark:text-slate-300'
+                                            }`}
+                                          >
+                                            <FormattedText text={cell} />
+                                          </td>
+                                        );
+                                      })}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Legacy Single Code Snippet */}
+                    {sec.codeSnippet && (
+                      <pre className="ltr-code overflow-x-auto rounded-xl bg-slate-950 text-cyan-200 border border-slate-700 p-3.5 text-xs sm:text-sm leading-6">
+                        {sec.codeSnippet}
+                      </pre>
+                    )}
+
+                    {/* Annotated Code Examples with Optional Run-in-Compiler & Sample Output */}
+                    {sec.codeExamples && sec.codeExamples.length > 0 && (
+                      <div className="space-y-3">
+                        {sec.codeExamples.map((ex, eIdx) => {
+                          const canRun = mod.track === 'cpp' && ex.runnable !== false && ex.code.includes('int main');
+                          return (
+                            <div
+                              key={eIdx}
+                              className="rounded-xl border border-slate-700/80 overflow-hidden bg-slate-950"
+                            >
+                              <div
+                                className="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2"
+                                dir={isBi ? 'rtl' : 'ltr'}
+                              >
+                                <span className="text-xs font-bold text-slate-200">
+                                  <FormattedText text={isBi ? ex.titleAr : ex.titleEn} />
+                                </span>
+                                {canRun && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setCompilerOverride({ code: ex.code, stdin: ex.stdin ?? '' });
+                                      setTab('practice');
+                                    }}
+                                    className="btn-press inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition-colors"
+                                  >
+                                    <Terminal className="w-3 h-3" />
+                                    <span>{isBi ? 'جرّب في الكومبايلر' : 'Run in Compiler'}</span>
+                                  </button>
+                                )}
+                              </div>
+                              <pre className="ltr-code overflow-x-auto bg-slate-950 text-cyan-200 p-3.5 text-xs sm:text-sm leading-6">
+                                {ex.code}
+                              </pre>
+                              {(ex.stdin || ex.sampleOutput) && (
+                                <div className="px-3.5 py-2.5 bg-emerald-950/50 border-t border-emerald-500/30 space-y-1.5">
+                                  {ex.stdin && (
+                                    <div className="text-[11px] font-mono text-amber-300 ltr-code">
+                                      <span className="font-bold text-slate-400">Input (cin): </span>
+                                      {ex.stdin}
+                                    </div>
+                                  )}
+                                  {ex.sampleOutput && (
+                                    <div>
+                                      <div className="text-[11px] font-bold text-emerald-400 mb-0.5" dir={isBi ? 'rtl' : 'ltr'}>
+                                        {isBi ? 'ناتج التنفيذ (Sample Output):' : 'Sample Output:'}
+                                      </div>
+                                      <pre className="ltr-code text-xs text-emerald-200 whitespace-pre-wrap leading-5">
+                                        {ex.sampleOutput}
+                                      </pre>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              {(ex.noteEn || ex.noteAr) && (
+                                <div
+                                  className="px-3.5 py-2 bg-slate-900/80 border-t border-slate-800 text-xs text-slate-300 leading-relaxed"
+                                  dir={isBi ? 'rtl' : 'ltr'}
+                                >
+                                  <FormattedText text={(isBi ? ex.noteAr : ex.noteEn) ?? ''} />
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Key Takeaways Box */}
+                    {keyPoints.length > 0 && (
+                      <div
+                        className="rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-1.5"
+                        dir={isBi ? 'rtl' : 'ltr'}
+                      >
+                        <div className="text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-400">
+                          {isBi ? 'النقاط الأساسية للامتحان:' : 'Key Takeaways:'}
+                        </div>
+                        <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                          {keyPoints.map((pt, i) => (
+                            <li key={i}><FormattedText text={pt} /></li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Optional Callout */}
+                    {sec.callout && (
+                      <div
+                        className={`p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed ${
+                          sec.callout.variant === 'warning' || sec.callout.variant === 'trap'
+                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
+                            : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-800 dark:text-indigo-200'
+                        }`}
+                        dir={isBi ? 'rtl' : 'ltr'}
+                      >
+                        <strong>{isBi ? sec.callout.labelAr : sec.callout.labelEn}: </strong>
+                        <FormattedText text={isBi ? sec.callout.textAr : sec.callout.textEn} />
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
 
             {/* Rules / Symbol Legends Card */}

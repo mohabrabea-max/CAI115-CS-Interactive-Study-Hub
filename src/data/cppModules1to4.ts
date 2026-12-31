@@ -1,4 +1,5 @@
 import type { StudyModule } from '../types/course';
+import { CPP1_SECTIONS, CPP2_SECTIONS, CPP3_SECTIONS, CPP4_SECTIONS } from './notes/cppNotes1to4';
 
 export const CPP_MODULES_1_TO_4: StudyModule[] = [
   // ===================== MODULE 1 =====================
@@ -23,91 +24,7 @@ export const CPP_MODULES_1_TO_4: StudyModule[] = [
     labTitleAr: 'كومبايلر C++ مبسّط للطباعة ورموز الهروب',
     labDescEn: 'Edit the code, test escape sequences, and step through execution line by line.',
     labDescAr: 'عدّل الكود وجرّب رموز الهروب (\\n و \\t و \\") ونفّذ السطور خطوة بخطوة.',
-    sections: [
-      {
-        number: '1.1',
-        titleEn: 'Three Generations of Programming Languages & Translators',
-        titleAr: 'أجيال لغات البرمجة الثلاثة والمترجمات',
-        summaryEn: 'Computers only execute binary machine code (0s and 1s). Higher-level languages need translators.',
-        summaryAr: 'الكمبيوتر لا يفهم سوى لغة الآلة (0 و 1). لذلك نحتاج مترجمات لتحويل لغات البرمجة إلى لغة الآلة.',
-        keyPointsEn: [
-          'Programming Language = set of rules/symbols (Syntax) used to write a Computer Program (sequence of instructions solving a problem).',
-          'Machine Language (1st Gen): raw 0s and 1s executed directly by the CPU; fastest but hardest for humans.',
-          'Assembly Language (2nd Gen): low-level mnemonics translated by an Assembler — official Lec 5 opcodes: `LOAD=100100`, `STOR=100010`, `MULT=100110`, `ADD=100101`, `SUB=100011`.',
-          'High-Level Languages (3rd Gen): English-like (e.g., `pay = rate * hours;` in C++, Python, Java) translated by a Compiler (whole program → .obj/.exe) or Interpreter.',
-          'C++ is a compiled, case-sensitive language (cout ≠ Cout).',
-        ],
-        keyPointsAr: [
-          'لغة البرمجة هي مجموعة قواعد ورموز (Syntax) تُستخدم لكتابة برنامج (تسلسل أوامر يحل مشكلة).',
-          'لغة الآلة (Machine Language): أصفار ووحايد فقط يفهمها المعالج مباشرة — سريعة جدًا وصعبة على الإنسان.',
-          'لغة التجميع (Assembly): لغة منخفضة المستوى تستخدم اختصارات يترجمها الـ Assembler — أكواد محاضرة 5: `LOAD=100100`، `STOR=100010`، `MULT=100110`، `ADD=100101`، `SUB=100011`.',
-          'لغات المستوى العالي (High-Level): مثل C++ و Python قريبة من الإنجليزية (`pay = rate * hours;`) — يترجمها Compiler إلى ملف تنفيذي أو مفسّر (Interpreter).',
-          'لغة C++ حساسة لحالة الأحرف (Case-Sensitive): cout غير Cout، وmain غير Main.',
-        ],
-      },
-      {
-        number: '1.2',
-        titleEn: 'The 6 Steps to Execute a C++ Program',
-        titleAr: 'الخطوات الست لتشغيل برنامج C++',
-        summaryEn: 'Every time you press "Run", your source file travels through six stages from .cpp to .exe.',
-        summaryAr: 'في كل مرة تضغط Run، يمر الكود بـ 6 مراحل متتالية حتى يصبح برنامجًا يعمل في الـ RAM.',
-        keyPointsEn: [
-          '1. Editor: you write source code and save it as program.cpp.',
-          '2. Preprocessor: handles lines starting with # (e.g., #include <iostream>).',
-          '3. Compiler: checks syntax rules and converts source code into object code (.obj).',
-          '4. Linker: combines object code with standard library code to build the executable (.exe).',
-          '5. Loader: copies the .exe program from storage (SSD/HDD) into Main Memory (RAM).',
-          '6. Execution: the CPU fetches and executes instructions one by one.',
-          'Problem Analysis–Coding–Execution Cycle (Lec 5 & Lab 5): Understand problem → Analyze I/O → Design algorithm → Draw flowchart → Write C++ → Compile & test. Syntax errors loop back to Coding; wrong output (Logic Errors) loops back to Analysis / Algorithm Design!',
-        ],
-        keyPointsAr: [
-          '1. المحرر (Editor): كتابة الكود وحفظه بامتداد .cpp.',
-          '2. المعالج المسبق (Preprocessor): ينفّذ السطور التي تبدأ بـ # مثل #include <iostream>.',
-          '3. المترجم (Compiler): يفحص الأخطاء النحوية ويحول الكود إلى ملف .obj (Object Code).',
-          '4. الرابط (Linker): يدمج ملف .obj مع المكتبات لإنتاج الملف التنفيذي .exe.',
-          '5. المحمّل (Loader): يرفع البرنامج من الهارد/SSD إلى الـ RAM.',
-          '6. التنفيذ (Execution): المعالج CPU ينفّذ التعليمات سطرًا بسطر.',
-          'دورة حل المشكلات (محاضرة 5 ولاب 5): فهم المشكلة ← تحليل المدخلات/المخرجات ← تصميم الخوارزمية ← رسم Flowchart ← كتابة C++ ← الترجمة والاختبار. خطأ القواعد يعيدك للكود، أما الخطأ المنطقي فيعيدك للتحليل وتصميم الخوارزمية!',
-        ],
-      },
-      {
-        number: '1.3',
-        titleEn: 'Anatomy of Your First C++ Program & Escape Sequences',
-        titleAr: 'تشريح أول برنامج C++ ورموز الهروب',
-        summaryEn: 'Every line has an exact job. Memorize this skeleton — you will write it in every single lab and exam.',
-        summaryAr: 'كل سطر له وظيفة محددة. احفظ الهيكل الأساسي ده لأنك هتكتبه في كل برنامج وكل امتحان.',
-        codeSnippet: `#include <iostream>      // Library for cout & cin
-using namespace std;     // So we write cout instead of std::cout
-
-int main() {             // Program ALWAYS starts here
-    cout << "Hello, FCAI!\\n";
-    cout << "Name:\\tMohab\\n";
-    cout << "He said \\"Hi\\"!" << endl;
-    return 0;            // 0 = program finished successfully
-}`,
-        keyPointsEn: [
-          'Single-line comment: // ignored by compiler. Multi-line comment: /* ... */ ignored by compiler.',
-          'Every statement MUST end with a semicolon (;). Do NOT place a semicolon after `#include <iostream>`, `int main()`, or `{ }` blocks!',
-          'Escape sequences inside quotes: \\n (new line), \\t (tab space), \\" (print quote), \\\\ (print backslash).',
-          'Syntax Error: breaks C++ rules (missing ;, wrong keyword) — caught by the compiler, program will NOT run.',
-          'Logic Error: compiles & runs fine, but gives the WRONG answer (e.g., printing + instead of *).',
-        ],
-        keyPointsAr: [
-          'التعليق لسطر واحد: // ، ولأكثر من سطر: /* ... */ (يتجاهلهما الكومبايلر تمامًا).',
-          'كل أمر (Statement) في C++ يجب أن ينتهي بفاصلة منقوطة (;)، ولكن لا نضع فاصلة منقوطة بعد `#include` أو `int main()` أو أقواس `{ }`!',
-          'رموز الهروب داخل النص: \\n سطر جديد، \\t مسافة Tab، \\" لطباعة علامة تنصيص، \\\\ لطباعة الشرطة المائلة.',
-          'Syntax Error: خطأ في قواعد اللغة (نسيان ; أو قوس) — يوقفه الكومبايلر ولا يعمل البرنامج.',
-          'Logic Error: البرنامج يعمل بدون أخطاء لكن النتيجة غلط (مثل الجمع بدل الضرب!).',
-        ],
-        callout: {
-          labelEn: 'Golden Exam Tip',
-          labelAr: 'نصيحة ذهبية للامتحان',
-          textEn: 'A program with zero compile/syntax errors does NOT guarantee correct results — it can still have Logic Errors!',
-          textAr: 'كون البرنامج اشتغل بدون أخطاء كومبايل لا يعني أن النتيجة صحيحة — ممكن يكون فيه خطأ منطقي (Logic Error)!',
-          variant: 'warning',
-        },
-      },
-    ],
+    sections: CPP1_SECTIONS,
     rules: [
       {
         id: 'r1-skeleton',
@@ -463,74 +380,7 @@ int main() {
     labTitleAr: 'ملعب المتغيرات وأنواع البيانات والثوابت',
     labDescEn: 'Declare variables, inspect their types and values in the live Memory Watch, and test const rules.',
     labDescAr: 'عرّف متغيرات وشاهد نوعها وقيمتها لحظة بلحظة في شاشة الذاكرة، وجرّب قيود const.',
-    sections: [
-      {
-        number: '2.1',
-        titleEn: 'Reserved Words & Legal Identifier Rules',
-        titleAr: 'الكلمات المحجوزة وقواعد تسمية المتغيرات',
-        summaryEn: 'An identifier names a variable, constant, or function. Break one rule and the compiler rejects it.',
-        summaryAr: 'الـ Identifier هو اسم المتغير أو الدالة. لو خالفت أي قاعدة من القواعد التالية سيظهر خطأ كومبايل.',
-        keyPointsEn: [
-          'Must start with a letter (A–Z, a–z) or underscore (_). NEVER start with a digit!',
-          'Can contain only letters, digits (0–9), and underscore (_). No spaces, hyphens (-), or special symbols ($/@/!).',
-          'Cannot be a C++ reserved keyword (all reserved words are strictly lowercase: int, double, return, if, while, for, const, void, switch, class...). Also avoid reusing predefined identifiers like `cout` or `cin`!',
-          'Two-character special symbols have NO space inside (`<=`, `>=`, `==`, `!=` — NOT `< =`).',
-          'Legal: studentAge, _total, score1, final_grade. Illegal: 2ndPlace, total-cost, my age, int.',
-        ],
-        keyPointsAr: [
-          'يجب أن يبدأ بحرف (A–Z أو a–z) أو شرطة سفلية (_). ممنوع يبدأ برقم!',
-          'يُسمح فقط بالحروف والأرقام و (_) — ممنوع المسافات أو (-) أو الرموز الخاصة.',
-          'ممنوع استخدام الكلمات المحجوزة في C++ (وهي دائمًا بحروف صغيرة lowercase مثل int, return, if, for, while, const, switch)، وتجنّب إعادة استخدام المعرّفات المعرّفة مسبقًا مثل `cout` و `cin`.',
-          'الرموز الخاصة المكونة من حرفين لا يُوضع بينها مسافة أبدًا (`<=` و `!=` و `==` وليس `< =`).',
-          'أمثلة صحيحة: studentAge, _total, score1. أمثلة خاطئة: 2ndPlace, total-cost, my age, int.',
-        ],
-      },
-      {
-        number: '2.2',
-        titleEn: 'Core C++ Data Types & Memory',
-        titleAr: 'أنواع البيانات الأساسية في C++',
-        summaryEn: 'Choose the right data type so memory isn’t wasted and decimals aren’t lost.',
-        summaryAr: 'اختيار النوع الصحيح يمنع ضياع الكسور ويحافظ على دقة البيانات.',
-        keyPointsEn: [
-          'int (4 bytes): whole numbers only (e.g., -5, 0, 42). Stores NO decimal fraction!',
-          'long long (8 bytes): huge whole integers beyond int\'s ~2.1 billion limit (e.g., 12^10 = 61,917,364,224 or factorials!).',
-          'float (4 bytes, 6–7 significant digits) & double (8 bytes, ~15 digits precision): decimals & scientific notation (7.8E3 = 7800).',
-          'char (1 byte): a single character in SINGLE quotes (\'A\', \'5\', \'+\') — stored internally as its ASCII code!',
-          'bool (1 byte): logical true (prints 1) or false (prints 0).',
-          'string (#include <string>): text in DOUBLE quotes ("Cairo", "Pizza"); 0-based indexing ("William Jacob" length 13 → indices 0..12). Never put commas in numbers (1000, not 1,000)!',
-        ],
-        keyPointsAr: [
-          'int (4 بايت): أعداد صحيحة فقط بدون كسور (مثل 42 أو -5).',
-          'long long (8 بايت): أعداد صحيحة ضخمة تتجاوز حد int (~2.1 مليار)، مثل 12^10 = 61,917,364,224 أو المضروب (Factorial).',
-          'float (4 بايت، دقة 6–7 أرقام معنوية) و double (8 بايت، دقة ~15 رقمًا): أعداد عشرية وصيغة علمية مثل 7.8E3 (= 7800).',
-          'char (1 بايت): حرف واحد فقط بين علامتي تنصيص مفردتين \'A\' — يُخزَّن داخليًا كرقم ASCII!',
-          'bool (1 بايت): قيمة منطقية true (تُطبع 1) أو false (تُطبع 0).',
-          'string (تحتاج #include <string>): نص بين علامتي تنصيص مزدوجتين (مثل "Cairo" أو "Pizza") والفهرسة تبدأ من 0 (مثال محاضرة 6: `"William Jacob"` طولها 13 ← خانات `0..12`). لا تكتب فواصل داخل الأرقام (`1000` وليس `1,000`)!',
-        ],
-      },
-      {
-        number: '2.3',
-        titleEn: 'const Named Constants & Uninitialized Garbage Values',
-        titleAr: 'الثوابت (const) وقيم القمامة العشوائية (Garbage Values)',
-        summaryEn: 'Lock values that must never change with const, and ALWAYS initialize variables before reading them.',
-        summaryAr: 'استخدم const لحماية القيم الثابتة من التعديل، وتأكد دائمًا من إعطاء المتغير قيمة ابتدائية قبل استخدامه.',
-        codeSnippet: `const double CM_PER_INCH = 2.54; // Cannot be changed later!
-int count = 0;                   // Safe initialization
-int mystery;                     // Uninitialized -> garbage value in C++!`,
-        keyPointsEn: [
-          'const locks a variable permanently — trying to reassign it later triggers a compiler error.',
-          'Reading an uninitialized variable in real C++ yields a random leftover value from RAM (garbage value).',
-          'Three ways to give a variable a value (Lec 6 p. 6): (1) At declaration (`int feet = 35;`), (2) Assignment statement (`feet = 35;`), (3) Input statement (`cin >> feet;`).',
-          'Best practice: initialize variables at declaration (e.g., double rate = 0.0;).',
-        ],
-        keyPointsAr: [
-          'كلمة const تجعل القيمة ثابتة للأبد — أي محاولة لتغييرها لاحقًا تعطي خطأ كومبايل.',
-          'قراءة متغير لم يُعطَ قيمة ابتدائية في C++ الحقيقي يعطي قيمة عشوائية متبقية في الـ RAM (Garbage Value).',
-          'الطرق الثلاث لإعطاء قيمة لمتغير (محاضرة 6 صـ6): (1) عند التعريف (`int feet = 35;`)، (2) بجملة إسناد (`feet = 35;`)، (3) بقراءة إدخال (`cin >> feet;`).',
-          'عادة ممتازة: أعطِ المتغير قيمة مبدئية عند تعريفه (مثل double rate = 0.0;).',
-        ],
-      },
-    ],
+    sections: CPP2_SECTIONS,
     rules: [
       {
         id: 'r2-types',
@@ -923,55 +773,7 @@ int main() {
     labTitleAr: 'كومبايلر الإدخال والإخراج التفاعلي (cin)',
     labDescEn: 'Type input values inside the cin Input Box (separated by spaces/newlines) and run the program!',
     labDescAr: 'اكتب المدخلات داخل خانة cin (بمسافات أو أسطر جديدة) واضغط Run لتشغيل البرنامج!',
-    sections: [
-      {
-        number: '3.1',
-        titleEn: 'Reading Data with cin >>',
-        titleAr: 'قراءة البيانات باستخدام `cin >>`',
-        summaryEn: 'cin extracts whitespace-separated values typed by the user and stores them into variables.',
-        summaryAr: 'الأمر cin يقرأ ما يكتبه المستخدم (مفصولًا بمسافات أو Enter) ويضعه داخل المتغيرات.',
-        codeSnippet: `int a, b;
-cout << "Enter two numbers: ";
-cin >> a >> b;   // Arrows point FROM cin INTO the variables!
-cout << "Sum = " << a + b << endl;`,
-        keyPointsEn: [
-          'Memory trick: cout << pushes data OUT to the screen (arrows point left toward cout). cin >> pours data INTO a variable (arrows point right into the variable).',
-          'You can chain multiple inputs: cin >> length >> width;',
-          'Always print a clear prompt with cout before cin so the user knows what to type.',
-        ],
-        keyPointsAr: [
-          'طريقة سهلة للحفظ: مع `cout <<` السهم متجه للـ `cout` (إخراج للشاشة). مع `cin >>` السهم متجه للمتغير (إدخال للذاكرة).',
-          'يمكن قراءة أكثر من متغير في سطر واحد: `cin >> length >> width;`',
-          'اكتب دائمًا رسالة توضيحية بـ `cout` قبل `cin`.',
-        ],
-      },
-      {
-        number: '3.2',
-        titleEn: 'Classic Pattern: Swapping Two Variables',
-        titleAr: 'مهارة أساسية: تبديل قيمتي متغيرين (Swap)',
-        summaryEn: 'From Practical 5 Lab & Week 13 — learn both the temp-variable method and the math trick without temp!',
-        summaryAr: 'من لاب 5 العملي والأسبوع 13 — تعلّم الطريقتين: باستخدام متغير مؤقت temp أو بدون متغير ثالث!',
-        codeSnippet: `// Method 1: Using temp variable (classic & safest)
-int temp = a;
-a = b;
-b = temp;
-
-// Method 2: Without temp (Practical 5 Lab!)
-a = a + b;
-b = a - b;
-a = a - b;`,
-        keyPointsEn: [
-          'Writing a = b; b = a; fails because a’s original value is overwritten immediately!',
-          'With a = 5, b = 9: temp=5 → a=9 → b=5.',
-          'Without temp: a = 5+9 = 14 → b = 14-9 = 5 → a = 14-5 = 9.',
-        ],
-        keyPointsAr: [
-          'كتابة a = b; b = a; خطأ! لأن قيمة a الأصلية ضاعت فور تنفيذ أول سطر.',
-          'بطريقة temp: نحفظ a مؤقتًا، ثم نضع b في a، ثم نضع temp في b.',
-          'بطريقة بدون temp (من لاب 5): a = a + b ثم b = a - b ثم a = a - b.',
-        ],
-      },
-    ],
+    sections: CPP3_SECTIONS,
     rules: [
       {
         id: 'r3-io',
@@ -1407,71 +1209,7 @@ int main() {
     labTitleAr: 'مختبر العمليات والأولوية و ++/--',
     labDescEn: 'Experiment with int vs double division, %, and prefix/postfix increments in real time.',
     labDescAr: 'جرّب القسمة الصحيحة والعشرية و % و ++x / x++ وشاهد النتيجة فورًا.',
-    sections: [
-      {
-        number: '4.1',
-        titleEn: 'Arithmetic Operators & Integer Division Trap',
-        titleAr: 'العمليات الحسابية وفخ القسمة الصحيحة',
-        summaryEn: 'In C++, the / operator behaves differently depending on operand types!',
-        summaryAr: 'العامل / في C++ يغيّر سلوكه حسب نوع الرقمين على جانبيه!',
-        keyPointsEn: [
-          'int / int → ALWAYS truncates decimal! 7 / 2 = 3 (NOT 3.5), 6 / 4 = 1, and small-by-large 2 / 3 = 0.',
-          'double / int or int / double → keeps decimals! 7.0 / 2 = 3.5, and 15 / 2.0 * 2 = 15.',
-          'Mixed expression trap (Lec 6): 6 / 4 + 3.9 → first 6 / 4 = 1 (both int!), then 1 + 3.9 = 4.9 (NOT 5.4!). Similarly 5.4 * 2 - 13.6 + 18 / 2 = 6.2.',
-          'Modulo (%) gives the remainder after integer division: 10 % 3 = 1, 10 % 2 = 0. NEVER use % with double/float!',
-        ],
-        keyPointsAr: [
-          'int / int ← يحذف الكسر دائمًا! مثلاً 7 / 2 = 3 وليس 3.5، و 6 / 4 = 1، وقسمة الصغير على الكبير 2 / 3 = 0.',
-          'لو أحد الطرفين عشري (double): 7.0 / 2 = 3.5 يحتفظ بالكسر، و 15 / 2.0 * 2 = 15.',
-          'فخ مشهور في الامتحان: 6 / 4 + 3.9 ← تُحسب 6/4 أولًا = 1، ثم 1 + 3.9 = 4.9 (وليس 5.4!). وكذلك 5.4 * 2 - 13.6 + 18 / 2 = 6.2.',
-          'باقي القسمة % يعمل مع int فقط: 10 % 3 = 1، 10 % 2 = 0 (يعرفك هل الرقم زوجي أم فردي).',
-        ],
-      },
-      {
-        number: '4.2',
-        titleEn: 'Order of Precedence & Compound Assignment',
-        titleAr: 'ترتيب الأولويات والعوامل المركّبة',
-        summaryEn: 'C++ evaluates expressions strictly by precedence, NOT simply left-to-right.',
-        summaryAr: 'لغة C++ لا تنفّذ الحسابات عشوائيًا من اليسار لليمين، بل حسب جدول الأولويات.',
-        keyPointsEn: [
-          '1st: Parentheses ( ) — innermost first.',
-          '2nd: Unary ++, --, !, unary -.',
-          '3rd: Multiplication *, Division /, Modulo % (left-to-right).',
-          '4th: Addition +, Subtraction - (left-to-right).',
-          'Compound assignments: `x += 5` means `x = x + 5`; `x *= 3` means `x = x * 3`. RHS Precedence Trap (Lab 06 C3): `x *= y + 1` evaluates the ENTIRE right-hand side first → `x = x * (y + 1)` (with x=10, y=3 → 40, NOT 31!).',
-        ],
-        keyPointsAr: [
-          '1. الأقواس ( ) أولًا من الداخل للخارج.',
-          '2. المعاملات الأحادية ++, --, !, السالب.',
-          '3. الضرب * والقسمة / وباقي القسمة % (من اليسار لليمين).',
-          '4. الجمع + والطرح - (من اليسار لليمين).',
-          'الاختصارات المركّبة: `x += 5` تعني `x = x + 5`. فخ الأولوية (لاب 06 C3): في `x *= y + 1` يُحسب الطرف الأيمن بالكامل أولًا أي `x = x * (y + 1)` (عند x=10 و y=3 تعطي 40 وليس 31!).',
-        ],
-      },
-      {
-        number: '4.3',
-        titleEn: 'Prefix (++x / --x) vs Postfix (x++ / x--)',
-        titleAr: 'الفرق الدقيق بين Prefix (++x / --x) و Postfix (x++ / x--)',
-        summaryEn: 'Increment (++ adds 1) and Decrement (-- subtracts 1) return DIFFERENT values depending on prefix vs postfix!',
-        summaryAr: 'الزيادة (++ تضيف 1) والإنقاص (-- تطرح 1) تُرجع قيمة مختلفة في نفس السطر حسب مكان العلامة (قبل أم بعد)!',
-        codeSnippet: `int x = 5;
-int a = ++x; // Prefix: increment FIRST (x=6), THEN assign -> a = 6
-int y = 5;
-int b = y--; // Postfix: assign OLD value FIRST (b=5), THEN decrement -> y = 4`,
-        keyPointsEn: [
-          'Prefix (`++x`, `--x`): Change FIRST, then use the NEW value.',
-          'Postfix (`x++`, `x--`): Use the OLD value FIRST, then change.',
-          'When standing alone as a statement (`x++;` or `x--;`), both simply add/subtract 1.',
-          'Anti-pattern Warning (Lec 7 / Lab 07): NEVER write `i = i++;` (undefined/buggy) — simply write `i++;`!',
-        ],
-        keyPointsAr: [
-          'Prefix (`++x` أو `--x`): عدّل القيمة أولًا ثم استخدم القيمة الجديدة.',
-          'Postfix (`x++` أو `x--`): استخدم القيمة القديمة أولًا ثم عدّلها.',
-          'لو كانت لوحدها في سطر (`x++;` أو `x--;`) فالتأثير واحد.',
-          'تحذير مهم (محاضرة 7 ولاب 7): لا تكتب أبدًا `i = i++;` — اكتب ببساطة `i++;`!',
-        ],
-      },
-    ],
+    sections: CPP4_SECTIONS,
     rules: [
       {
         id: 'r4-ops',

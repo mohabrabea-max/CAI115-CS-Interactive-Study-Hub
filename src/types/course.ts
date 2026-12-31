@@ -39,15 +39,60 @@ export interface CalloutBox {
   variant: 'tip' | 'warning' | 'trap' | 'code';
 }
 
+export interface SectionTable {
+  captionEn?: string;
+  captionAr?: string;
+  headersEn: string[];
+  headersAr: string[];
+  rowsEn: string[][];
+  rowsAr: string[][];
+  /** 0-based column indices rendered in monospace LTR (e.g. Binary, Hex, Code, Syntax) */
+  monoCols?: number[];
+}
+
+export interface SectionStep {
+  badge?: string;
+  titleEn: string;
+  titleAr: string;
+  detailEn: string;
+  detailAr: string;
+}
+
+export interface SectionAnalogy {
+  titleEn: string;
+  titleAr: string;
+  textEn: string;
+  textAr: string;
+}
+
+export interface SectionCodeExample {
+  titleEn: string;
+  titleAr: string;
+  code: string;
+  stdin?: string;
+  sampleOutput?: string;
+  noteEn?: string;
+  noteAr?: string;
+  /** Set false for intentionally invalid/non-runnable syntax fragments */
+  runnable?: boolean;
+}
+
 export interface ModuleSection {
   number: string;
   titleEn: string;
   titleAr: string;
+  sourceRef?: string;
   summaryEn: string;
   summaryAr: string;
+  paragraphsEn?: string[];
+  paragraphsAr?: string[];
+  analogy?: SectionAnalogy;
+  steps?: SectionStep[];
+  tables?: SectionTable[];
+  codeSnippet?: string;
+  codeExamples?: SectionCodeExample[];
   keyPointsEn: string[];
   keyPointsAr: string[];
-  codeSnippet?: string;
   callout?: CalloutBox;
   rules?: RuleCard[];
 }

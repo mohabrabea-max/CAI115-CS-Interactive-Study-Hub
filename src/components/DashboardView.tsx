@@ -75,7 +75,17 @@ export const DashboardView: React.FC<Props> = ({
         m.titleAr.toLowerCase().includes(q) ||
         m.overviewEn.toLowerCase().includes(q) ||
         m.overviewAr.toLowerCase().includes(q) ||
-        m.sections.some((s) => s.titleEn.toLowerCase().includes(q) || s.titleAr.toLowerCase().includes(q)) ||
+        m.sections.some(
+          (s) =>
+            s.titleEn.toLowerCase().includes(q) ||
+            s.titleAr.toLowerCase().includes(q) ||
+            s.summaryEn.toLowerCase().includes(q) ||
+            s.summaryAr.toLowerCase().includes(q) ||
+            (s.paragraphsEn ?? []).some((p) => p.toLowerCase().includes(q)) ||
+            (s.paragraphsAr ?? []).some((p) => p.toLowerCase().includes(q)) ||
+            s.keyPointsEn.some((k) => k.toLowerCase().includes(q)) ||
+            s.keyPointsAr.some((k) => k.toLowerCase().includes(q))
+        ) ||
         m.rules.some((r) => r.syntax.toLowerCase().includes(q) || r.titleEn.toLowerCase().includes(q))
     );
   };

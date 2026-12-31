@@ -1,4 +1,5 @@
 import type { StudyModule } from '../types/course';
+import { CPP5_SECTIONS, CPP6_SECTIONS, CPP7_SECTIONS } from './notes/cppNotes5to7';
 
 export const CPP_MODULES_5_TO_7: StudyModule[] = [
   // ===================== MODULE 5 =====================
@@ -23,68 +24,7 @@ export const CPP_MODULES_5_TO_7: StudyModule[] = [
     labTitleAr: 'كومبايلر جمل الشرط وحلول Assignment 6',
     labDescEn: 'Run, modify, and trace all official if/else and switch programs with your own test inputs.',
     labDescAr: 'شغّل وعدّل برامج if/else و switch الرسمية بمدخلاتك الخاصة وتابع مسار التنفيذ.',
-    sections: [
-      {
-        number: '5.1',
-        titleEn: 'Relational & Logical Operators',
-        titleAr: 'عوامل المقارنة والعوامل المنطقية',
-        summaryEn: 'Conditions evaluate to bool (true or false). Never confuse = with ==!',
-        summaryAr: 'الشروط دائمًا تعطي true أو false. إياك أن تخلط بين = و ==!',
-        keyPointsEn: [
-          'Relational: == (equal to!), != (not equal), <, >, <=, >=.',
-          'Logical: && (AND — both true), || (OR — at least one true), ! (NOT — flips true/false).',
-          'Range check trap: write (score >= 0 && score <= 100), NEVER (0 <= score <= 100) in C++!',
-          'Input validation first: check invalid range (score < 0 || score > 100) before grading.',
-          'Stray semicolon trap: if (score >= 60); creates an EMPTY body — the next line ALWAYS executes!',
-          'Dangling else rule: else always pairs with the nearest unmatched if (always use {} braces to stay clear).',
-          "OR literal trap: NEVER write if (c == 'Y' || 'y') — 'y' is non-zero (always true!). Write (c == 'Y' || c == 'y').",
-          'Order matters in else-if chains: checking (s >= 60) before (s >= 90) catches 95 as D!',
-          'ASCII char comparison & Short-Circuit (Lec 7 / Lab 07): characters compare by ASCII code (`\'A\' < \'B\'` is true!). With `&&`, if the left side is false the right side is NOT evaluated; with `||`, if the left side is true the right side is skipped.',
-        ],
-        keyPointsAr: [
-          'المقارنة: == (هل يساوي؟)، != (لا يساوي)، <، >، <=، >=.',
-          'المنطقية: && (و — الشرطان معًا)، || (أو — واحد على الأقل)، ! (عكس الشرط).',
-          'فخ مهم جدًا: لكتابة نطاق نكتب (score >= 0 && score <= 100) وليس (0 <= score <= 100)!',
-          'ابدأ دائمًا بفحص القيم غير الصالحة (Validation) قبل باقي الشروط.',
-          'فخ الفاصلة المنقوطة الشاردة: كتابة if (score >= 60); تنهي الشرط بجسم فارغ، والسطر التالي يُنفَّذ دائمًا!',
-          'قاعدة else المعلقة: ترتبط else بأقرب if غير مرتبطة (استخدم الأقواس {} دائمًا للوضوح).',
-          "فخ الحرف في OR: لا تكتب if (c == 'Y' || 'y') لأن 'y' دائمًا true! الصحيح: (c == 'Y' || c == 'y').",
-          'ترتيب else if مهم جدًا: لو فحصت s >= 60 قبل s >= 90 فستأخذ 95 تقدير D!',
-          'مقارنة الحروف و Short-Circuit (محاضرة 7 ولاب 07): الحروف تُقارن بأرقام ASCII (`\'A\' < \'B\'` صحيحة!). ومع `&&` إذا كان الطرف الأيسر خطأ لا يُحسب الأيمن، ومع `||` إذا كان الأيسر صح يُتجاهل الأيمن.',
-        ],
-      },
-      {
-        number: '5.2',
-        titleEn: 'switch / case / break / default & Fall-Through',
-        titleAr: 'جملة switch و break وأهمية Fall-Through',
-        summaryEn: 'switch checks ONE discrete value (int or char) against constant case labels.',
-        summaryAr: 'تُستخدم switch لمقارنة قيمة واحدة محددة (int أو char) بعدة حالات ثابتة case.',
-        codeSnippet: `switch (c) {
-    case 'R':
-    case 'r':            // Intentional fall-through groups uppercase & lowercase!
-        cout << "Stop" << endl;
-        break;           // Stops execution from falling into next case!
-    default:
-        cout << "Invalid color" << endl;
-}`,
-        keyPointsEn: [
-          'Without break;, execution continues straight into the next case (fall-through).',
-          'Use intentional fall-through to group values cleanly: case 1: case 7: cout << "Weekend"; break;.',
-          'switch ONLY works with integral types (int, char) — NEVER double/float or string ranges!',
-          'switch on char is case-sensitive: \'b\' does NOT match case \'B\': (falls through to default:).',
-          'Range trick (Lec 7 / Lab 07): switch (marks / 10) maps 90–100 → case 9: case 10:, 80–89 → case 8:, etc.!',
-          'if ↔ switch: any switch can become if/else if (using == and ||); if/else if with ranges (> / <) CANNOT become switch.',
-        ],
-        keyPointsAr: [
-          'بدون `break;` يستمر التنفيذ في الـ `case` التالية تلقائيًا (Fall-through).',
-          'نستفيد من Fall-through لتجميع أكثر من حالة بنفس النتيجة مثل `case \'R\': case \'r\':`.',
-          'تعمل `switch` مع `int` و `char` فقط — ولا تعمل مع `double` أو شروط المقارنة مثل `score >= 90`.',
-          'المقارنة مع `char` في `switch` حساسة لحالة الأحرف: `\'b\'` لا يطابق `case \'B\':` ويذهب إلى `default:`.',
-          'حيلة النطاقات (Lec 7 / Lab 07): استخدام `switch (marks / 10)` يحول 90–100 إلى `case 9: case 10:` و80–89 إلى `case 8:`.',
-          'كل `switch` يمكن تحويلها لـ `if/else if` (باستخدام `==` و `||`)، لكن ليست كل `if` يمكن تحويلها لـ `switch`.',
-        ],
-      },
-    ],
+    sections: CPP5_SECTIONS,
     rules: [
       {
         id: 'r5-cond',
@@ -1027,89 +967,7 @@ int main() {
     labTitleAr: 'كومبايلر ومتتبع حلقات التكرار',
     labDescEn: 'Watch iteration counters, accumulators (sum), break, and continue in real time.',
     labDescAr: 'تابع قيم العداد i والمجموع sum لحظة بلحظة داخل الحلقات.',
-    sections: [
-      {
-        number: '6.1',
-        titleEn: 'Choosing the Right Loop: for vs while vs do-while',
-        titleAr: 'متى نستخدم for ومتى while ومتى do-while؟',
-        summaryEn: 'Pick the loop that matches your problem naturally.',
-        summaryAr: 'اختيار الحلقة المناسبة يجعل الكود أوضح وأسهل في التتبع.',
-        keyPointsEn: [
-          'for (init; cond; update): best when you KNOW how many times to repeat (e.g., 1 to 10). Note: a variable declared inside `for (int i = 0; ...)` exists ONLY inside that loop!',
-          'while (cond): checks condition BEFORE running — may run 0 times if condition starts false (great for unknown iteration counts like Collatz!).',
-          'do { ... } while (cond);: runs body FIRST, checks condition AFTER — ALWAYS runs at least 1 time! Ideal for menus & input validation (`do { cin >> n; } while (n < 1 || n > 10);`). Don’t forget `;` at the end!',
-        ],
-        keyPointsAr: [
-          'for (بداية; شرط; تحديث): الأفضل عندما يكون عدد التكرارات معروفًا مسبقًا. لاحظ أن المتغير المعرّف داخل `for (int i = 0; ...)` يقتصر نطاقه على الحلقة فقط!',
-          'while (شرط): تفحص الشرط أولًا — قد لا تُنفَّذ ولا مرة لو الشرط خطأ من البداية (مثالية لعدد تكرارات غير معروف مسبقًا مثل مسألة Collatz).',
-          'do { ... } while (شرط);: تنفّذ الجسم أولًا ثم تفحص الشرط — تعمل مرة واحدة على الأقل! مثالية للقوائم وفحص صحة المدخلات (`do { cin >> n; } while (n < 1 || n > 10);`). لا تنسَ `;` في الآخر!',
-        ],
-      },
-      {
-        number: '6.2',
-        titleEn: 'Controlling Loops: break vs continue',
-        titleAr: 'التحكم داخل الحلقة: break و continue',
-        summaryEn: 'Alter loop flow cleanly without messy nested flags.',
-        summaryAr: 'تحكم في مسار التكرار باستخدام break و continue.',
-        keyPointsEn: [
-          'break: STOPS the entire loop immediately and jumps after the loop.',
-          'continue: SKIPS the rest of the current iteration — in `for`, it jumps to the UPDATE step then checks the condition; in `while`/`do-while`, it jumps DIRECTLY to the condition check (watch out for infinite loops if the update is below `continue;`!).',
-          'Infinite Loop Trap: forgetting to update the loop variable inside while (i <= 5) runs forever!',
-        ],
-        keyPointsAr: [
-          'break: تُنهي الحلقة بالكامل فورًا وتخرج بعدها.',
-          'continue: تتخطى باقي الدورة الحالية فقط — في `for` تقفز إلى خطوة التحديث ثم الشرط، أما في `while`/`do-while` فتقفز للشرط مباشرة (احذر من الحلقة اللانهائية لو كان تحديث العداد أسفل `continue;`!).',
-          'فخ الحلقة اللانهائية: نسيان تحديث العداد (مثل i++;) داخل while يجعل البرنامج يدور للأبد!',
-        ],
-      },
-      {
-        number: '6.3',
-        titleEn: 'Nested for Loops & Patterns (Lab 08 & Quiz 3)',
-        titleAr: 'الحلقات المتداخلة (Nested Loops) وأنماط الطباعة',
-        summaryEn: 'Put one loop inside another to draw 2D shapes, star triangles, and multiplication grids.',
-        summaryAr: 'وضع حلقة داخل أخرى لبناء أشكال ثنائية الأبعاد مثل مثلث النجوم وجدول الضرب.',
-        codeSnippet: `int lines = 4;
-for (int i = 1; i <= lines; i++) {   // Outer loop: rows
-    for (int j = 1; j <= i; j++) {   // Inner loop: columns in row i
-        cout << "*";
-    }
-    cout << endl;                    // Move to next row after inner loop!
-}`,
-        keyPointsEn: [
-          'Outer loop controls the ROWS; inner loop runs completely for EACH row to print columns.',
-          'Dependent inner limit (`j <= i`) draws a growing triangle; countdown outer loop (`i = rows; i >= 1; i--`) draws a shrinking triangle; fixed limit (`j <= cols`) draws an r × c rectangle or n × n multiplication grid.',
-          'Total inner executions = outer runs × inner runs (e.g., 4×5 rectangle runs 20 times).',
-          'Always place `cout << endl;` AFTER the inner loop (inside the outer loop), NOT inside the inner loop!',
-        ],
-        keyPointsAr: [
-          'الحلقة الخارجية تتحكم في الصفوف (Rows)، والداخلية تنفَّذ بالكامل لكل صف لطباعة الأعمدة.',
-          'شرط داخلي معتمد على الخارجي (`j <= i`) يرسم مثلثًا متصاعدًا، والعد التنازلي (`i--`) يرسم مثلثًا مقلوبًا، والشرط الثابت يرسم مستطيلًا أو جدول ضرب `n × n`.',
-          'إجمالي مرات تنفيذ الجسم الداخلي = مرات الخارجي × مرات الداخلي (مثلاً مستطيل 4×5 ينفّذ 20 مرة).',
-          'احرص دائمًا على كتابة `cout << endl;` بعد الحلقة الداخلية وليس بداخلها!',
-        ],
-      },
-      {
-        number: '6.4',
-        titleEn: 'Classic Loop Applications & Converting for ↔ while ↔ do-while',
-        titleAr: 'تطبيقات الحلقات الشهيرة والتحويل بين for و while و do-while',
-        summaryEn: 'Core patterns tested heavily in Lab 07, Lab 08, and Practical Quiz Models O–R.',
-        summaryAr: 'أهم الأنماط التي جاءت في لاب 07 ولاب 08 ونماذج الكويز العملي O–R.',
-        keyPointsEn: [
-          'Factorial: validate negative input first (`0! = 1`), initialize `long long fact = 1;` (NOT 0!) and multiply `fact *= i;` — use `long long` to prevent `int` overflow.',
-          'Average of N items: divide by `double(N)` (e.g., `sum / 5.0` for 5 grades or `sum / 6.0` for 6) — NOT integer `sum / n`!',
-          'Digit extraction (Lab 08): `n % 10` gets the LAST digit, and `n /= 10` removes it. (Use `do-while` to count digits so input `0` gives 1 digit!)',
-          'Conditional counter inside a loop (Quiz 3 Model M Q3 / Lec 7): pair `for` with `if` to count matching items (e.g., hot days `temp > 25`, or separate `sumEven` and `sumOdd`).',
-          'Loop conversion (Practical Quiz O–R): move `for` init before `while`, keep condition inside `while (...)`, and put update at the END of the body.',
-        ],
-        keyPointsAr: [
-          'المضروب (Factorial): تحقق من الأرقام السالبة أولًا (`0! = 1`)، وابدأ بـ `long long fact = 1;` (وليس 0!) لمنع الـ Overflow.',
-          'متوسط N عنصرًا: اقسم على قيمة `double` (مثل `sum / 5.0` لـ 5 درجات أو `(double)sum / n`) — وليس قسمة `int`!',
-          'تفكيك الأرقام (لاب 08): `n % 10` يعطي آخر رقم و `n /= 10` يحذفه (استخدم `do-while` عند عد الأرقام كي يُحسب الصفر رقمًا واحدًا).',
-          'العدّاد الشرطي داخل الحلقة (كويز 3 نموذج M ومحاضرة 7): اجمع `for` مع `if` لعدّ العناصر المطابقة (مثل عدد الأيام الحارة `temp > 25` أو فصل `sumEven` و `sumOdd`).',
-          'التحويل بين الحلقات (الكويز العملي O–R): انقل قيمة البداية قبل `while`، وأبقِ الشرط بداخلها، وانقل التحديث لنهاية جسم الحلقة.',
-        ],
-      },
-    ],
+    sections: CPP6_SECTIONS,
     rules: [
       {
         id: 'r6-loops',
@@ -1894,123 +1752,7 @@ int main() {
     labTitleAr: 'مختبر الدوال والذاكرة (Value مقابل Reference &)',
     labDescEn: 'Step through main() → function() and WATCH the glowing "& → main.x" alias link in Memory Watch!',
     labDescAr: 'نفّذ الكود خطوة بخطوة وشاهد علامة الربط المباشر "& ← main.x" في شاشة الذاكرة!',
-    sections: [
-      {
-        number: '7.1',
-        titleEn: 'Writing & Calling Functions',
-        titleAr: 'كتابة واستدعاء الدوال (Functions)',
-        summaryEn: 'A function bundles a reusable task with a return type, name, parameters, and body.',
-        summaryAr: 'الدالة تجمع مهمة محددة لتستدعيها في أي وقت بدون إعادة كتابة الكود.',
-        codeSnippet: `int sum(int a, int b) {     // Function definition
-    return a + b;
-}
-int main() {
-    int result = sum(5, 8); // Function call -> 13
-    cout << result << endl;
-    return 0;
-}`,
-        keyPointsEn: [
-          'Use a return type (`int`, `double`, `char`, `bool`, `string`) when the function computes and returns a value (e.g., `bool isEven(int n)` or `bool isPrime(int n)` from Lab 09 Group 6).',
-          'Use `void` when the function performs an action (prints or mutates reference params) without returning a value. You MAY use bare `return;` inside a `void` function to exit early, and you CANNOT assign a `void` call to a variable (`int x = printLine(10);` is a compile error!).',
-          'Argument order matters (Lec 8): `raiseToPower(2, 3)` returns `8`, whereas `raiseToPower(3, 2)` returns `9`!',
-          'Define helper functions above main(), or declare a prototype above main().',
-        ],
-        keyPointsAr: [
-          'استخدم نوع إرجاع (`int`, `double`, `char`, `bool`, `string`) إذا كانت الدالة تعيد نتيجة عبر `return` (مثل دوال `bool isEven` و `bool isPrime` في لاب 09).',
-          'استخدم `void` إذا كانت الدالة لا تعيد قيمة؛ ويمكن كتابة `return;` مبكرًا داخل دالة `void` للخروج منها، ولكن ممنوع إسناد استدعاء `void` لمتغير (`int x = printLine(10);` يعطي خطأ كومبايل!).',
-          'ترتيب المعاملات مهم (محاضرة 8): `raiseToPower(2, 3)` يعطي `8` بينما `raiseToPower(3, 2)` يعطي `9`!',
-          'عرّف الدوال المساعدة أعلى main() أو اكتب الـ prototype الخاص بها قبل main().',
-        ],
-      },
-      {
-        number: '7.2',
-        titleEn: 'Call by Value vs Call by Reference (Lec 9 · W13)',
-        titleAr: 'الفرق الحاسم: Call by Value مقابل Call by Reference (محاضرة 9)',
-        summaryEn: 'One single ampersand (&) decides whether the caller’s original variable changes!',
-        summaryAr: 'رمز واحد فقط وهو (&) يقرر هل سيتغير المتغير الأصلي داخل main() أم سيبقى كما هو!',
-        codeSnippet: `void changeValue(int x)  { x = 100; }  // COPY — original unchanged!
-void changeRef(int& x)   { x = 100; }  // ALIAS — original becomes 100!`,
-        keyPointsEn: [
-          'Call by Value — void f(int x): parameter x gets a SEPARATE COPY in memory. Modifying x does NOT change main()\'s variable!',
-          'Call by Reference — void f(int& x): parameter x is an ALIAS (another name) for the ORIGINAL variable. Modifying x UPDATES main()\'s variable directly!',
-          'Classic use case: void swapValues(int& a, int& b) — MUST use & so the swap survives back in main()!',
-          'You CANNOT pass a literal like changeRef(10) to a non-const reference parameter — it needs a real variable!',
-        ],
-        keyPointsAr: [
-          'Call by Value — void f(int x): الدالة تأخذ نسخة مستقلة في مكان آخر بالذاكرة. أي تغيير لـ x لا يؤثر على المتغير الأصلي في main()!',
-          'Call by Reference — void f(int& x): المعامل x مجرد اسم آخر لنفس المتغير الأصلي. أي تعديل على x يغيّر الأصل فورًا!',
-          'مثال عملي شهير: void swapValues(int& a, int& b) — يجب وضع & حتى يظهر التبديل داخل main().',
-          'ممنوع إرسال رقم ثابت مثل changeRef(10) لمعامل مرجعي & — يجب إرسال اسم متغير حقيقي.',
-        ],
-      },
-      {
-        number: '7.3',
-        titleEn: 'Library Functions (<cmath>), Prototypes & Multiple Outputs',
-        titleAr: 'مكتبة الرياضيات (<cmath>)، النماذج الأولية (Prototypes) وإرجاع أكثر من قيمة',
-        summaryEn: 'From Lec 8 & Lab 09 — reuse standard math functions, declare before calling, and return multiple outputs via &.',
-        summaryAr: 'من محاضرة 8 ولاب 09 — استخدم دوال `<cmath>`، وصرّح بالدالة قبل استدعائها، وأعد عدة نتائج عبر `&`.',
-        codeSnippet: `#include <cmath>
-int square(int);  // Prototype (parameter name optional!)
-
-int divide(int n, int d, int& rem) {
-    rem = n % d;  // Extra output via reference (&)
-    return n / d; // Primary return value
-}`,
-        keyPointsEn: [
-          '<cmath> provides: `sqrt(x)`, `pow(x, y)`, `abs(x)`, `floor(x)`, `ceil(x)`.',
-          'Parameter vs Argument: **parameter** is the variable in the function definition; **argument** is the value passed in the call.',
-          'Top-to-bottom compilation: if a function is defined below `main()`, write its prototype above `main()` (e.g., `int square(int);`).',
-          'A function has at most ONE `return` value — use reference parameters (`int&`) to send back multiple outputs (like quotient + remainder; guard against `d == 0` to prevent division by zero!).',
-          'Argument Type Checking & Implicit Conversions (Lec 8 Sec 6): calling `void f(int x)` with `\'a\'` converts it to ASCII `97`, with `2.7` truncates to `2`, while passing `"hello"` is a COMPILE ERROR unless overloaded with `const char*`!',
-        ],
-        keyPointsAr: [
-          'توفر `<cmath>` دوال مثل: `sqrt(x)`، `pow(x, y)`، `abs(x)`، `floor(x)`، `ceil(x)`.',
-          'الفرق: **Parameter** هو المتغير في تعريف الدالة، و **Argument** هو القيمة المرسلة وقت الاستدعاء.',
-          'إذا عرّفت دالة أسفل `main()` فاكتب لها **Prototype** أعلى `main()` مثل `int square(int);`.',
-          'الدالة تُرجع قيمة واحدة فقط عبر `return` — ولإخراج أكثر من نتيجة نستخدم معاملات مرجعية (`&`) مع التحقق من `d != 0` عند القسمة.',
-          'فحص أنواع المعاملات والتحويل الضمني (محاضرة 8 قسم 6): تمرير `\'a\'` لدالة تأخذ `int` يحوّله إلى `97`، وتمرير `2.7` يقصّه إلى `2`، أما تمرير `"hello"` فيعطي خطأ كومبايل ما لم توجد نسخة `const char*`!',
-        ],
-      },
-      {
-        number: '7.4',
-        titleEn: 'Variable Scope (Local vs Global) & Shadowing',
-        titleAr: 'نطاق المتغيرات (Local مقابل Global) والـ Shadowing',
-        summaryEn: 'Where you declare a variable controls who can see and modify it.',
-        summaryAr: 'مكان تعريف المتغير يحدد الأماكن المسموح لها برؤيته وتعديله.',
-        keyPointsEn: [
-          'Local variable: declared inside a function/block — only visible there and destroyed when the block exits.',
-          'Global variable: declared outside all functions — visible in every function defined below it (prefer parameters over globals for clean code!).',
-          'Shadowing: declaring a local `int limit = 5;` inside a function hides global `int limit = 10;` WITHOUT modifying the global!',
-        ],
-        keyPointsAr: [
-          'المتغير المحلي (Local): يُعرَّف داخل دالة أو `{}` ولا يُرى خارجها.',
-          'المتغير العام (Global): يُعرَّف خارج كل الدوال ويُرى في كل دالة مكتوبة أسفله (يفضَّل تمرير المعاملات بدل الاعتماد على globals).',
-          'الـ Shadowing: تعريف متغير محلي بنفس اسم متغير عام يُخفي العام مؤقتًا دون تعديل قيمته الأصلية.',
-        ],
-      },
-      {
-        number: '7.5',
-        titleEn: 'Default Parameters, Overloading & Lec 8 Safe Patterns',
-        titleAr: 'المعاملات الافتراضية، Function Overloading وأهم ملاحظات محاضرة 8',
-        summaryEn: 'C++ lets you omit trailing arguments, reuse function names with different signatures, and write compact conditionals.',
-        summaryAr: 'تسمح C++ بقيم افتراضية في أقصى اليمين، وتكرار اسم الدالة بأنواع أو أعداد معاملات مختلفة.',
-        codeSnippet: `int divide(int a, int b = 2) { return a / b; } // Default rightmost!
-int maxOf(int a, int b) { return (a > b) ? a : b; } // Ternary ?:
-int maxOf(int a, int b, int c) { return maxOf(maxOf(a, b), c); }`,
-        keyPointsEn: [
-          'Default parameters MUST be placed at the rightmost end (`int f(int a, int b = 2)` ✓; `int f(int a = 2, int b)` ✗). Specify the default ONLY ONCE (in prototype if present, else in definition).',
-          'Function Overloading: same name, DIFFERENT parameter count or types. Return type ALONE CANNOT overload!',
-          'Ambiguous overload trap: calling `operate(5.0, 2.0)` (`double` literals) when only `int` and `float` overloads exist fails to compile!',
-          'Safe C++ fixes (Lec 8): use `num % 2 != 0` (NOT `== 1`) because `-3 % 2 == -1`, use `long long` for `12^10`, and use `const char*` for string literal params.',
-        ],
-        keyPointsAr: [
-          'المعاملات الافتراضية يجب أن تكون في أقصى اليمين فقط وتُكتب مرة واحدة (في الـ prototype إن وجد).',
-          'الـ Overloading: نفس الاسم بعدد أو نوع معاملات مختلف — نوع الإرجاع وحده لا يكفي!',
-          'استدعاء `operate(5.0, 2.0)` غامض (Ambiguous) إذا كانت النسخ الموجودة `int` و `float` فقط.',
-          'ملاحظات أمان (Lec 8): استخدم `num % 2 != 0` بدل `== 1` لأن `-3 % 2 == -1`، واستخدم `long long` للقوى الكبيرة مثل `12^10`، واستخدم `const char*` لمعاملات النصوص الثابتة (String Literals).',
-        ],
-      },
-    ],
+    sections: CPP7_SECTIONS,
     rules: [
       {
         id: 'r7-ref',
