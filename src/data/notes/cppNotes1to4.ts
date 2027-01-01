@@ -1,224 +1,248 @@
 import type { ModuleSection } from '../../types/course';
 
 /**
- * Full textbook-grade bilingual Study Notes for Track 1 · C++ Modules 1, 2, 3, and 4.
- * Preserves 100% of official CAI115 Lec 5 (Parts 1 & 5), Lec 6, Lec 7 (Parts 1–3),
- * Lab 05, and Lab 06. Every Arabic code/operator token is wrapped in backticks for strict RTL/Bidi safety.
+ * Visual PDF-slide-style bilingual Study Notes for Track 1 · C++ Modules 1, 2, 3, and 4.
+ * Echoes the exact clean slide layouts of Lec 5, Lec 6, Lab 05 & Lab 06.
+ * Strict RTL/Bidi safety: every C++ operator/statement in Arabic text is wrapped in backticks.
  */
 
 export const CPP1_SECTIONS: ModuleSection[] = [
   {
     number: '1.1',
     titleEn: 'Programming Languages, Syntax, The 3 Generations & Translators',
-    titleAr: 'لغات البرمجة، القواعد (Syntax)، الأجيال الثلاثة، والمترجمات',
+    titleAr: 'لغات البرمجة، القواعد (`Syntax`)، الأجيال الثلاثة، والمترجمات',
     sourceRef: 'Lec 5 (pp. 4–6, 25–26)',
     summaryEn:
-      'Computers natively understand ONLY binary Machine Language (`0`s and `1`s). Programming languages evolved through 3 generations—Machine → Assembly → High-Level (like C++)—requiring an **Assembler** or **Compiler** to translate human code into machine instructions.',
+      'CPUs understand ONLY binary Machine Language (`0`s and `1`s). Languages evolved across **3 generations** (`Machine → Assembly → High-Level C++`), needing an **Assembler** or **Compiler** to translate human code into machine instructions.',
     summaryAr:
-      'الحاسب لا يفهم مباشرةً إلا لغة الآلة الثنائية (`0` و `1`). تطورت لغات البرمجة عبر 3 أجيال — لغة الآلة ← لغة التجميع (`Assembly`) ← اللغات عالية المستوى (مثل C++) — ولذلك نحتاج إلى **مجمّع (`Assembler`)** أو **مترجم (`Compiler`)** لتحويل الكود للغة الآلة.',
-    paragraphsEn: [
-      '**Three Core Definitions (Lec 5 p. 4):**\n• **Programming Language:** A set of rules, symbols, and special words used to write computer programs.\n• **Computer Program:** A sequence of statements whose objective is to accomplish a specific task.\n• **Syntax:** The strict grammatical rules specifying which statements (instructions) are legal. For example, `perimeter = 2 * (length + width)` is **Legal**, whereas `perimeter = 2 * (length + width` (missing `)`) is **Illegal**.',
-      '**Translators (Lec 5 pp. 25–26):** Because a CPU can ONLY execute machine language, every non-machine program must be translated first:\n• **Assembler:** Translates an **Assembly Language** program (human-readable mnemonics like `LOAD`, `MULT`, `STOR`) into Machine Language.\n• **Compiler:** Translates a **High-Level Language** program (such as C++, C, Pascal, FORTRAN) into Machine Language (object code).',
+      'المعالج لا يفهم إلا لغة الآلة الثنائية (`0` و `1`). تطورت اللغات عبر **3 أجيال** (`الآلة ← Assembly ← اللغات عالية المستوى مثل C++`) ولذلك نحتاج إلى **`Assembler`** أو **`Compiler`** للترجمة.',
+    cardGrids: [
+      {
+        titleEn: 'The 3 Basic Definitions (Official Lec 5, p. 4)',
+        titleAr: 'التعريفات الثلاثة الأساسية (المحاضرة 5 — ص 4)',
+        columns: 3,
+        cards: [
+          {
+            badge: '{ }',
+            color: 'cyan',
+            titleEn: 'Programming Language',
+            titleAr: 'لغة البرمجة',
+            bodyEn: 'A set of rules, symbols, and special words used to write computer programs.',
+            bodyAr: 'مجموعة من القواعد والرموز والكلمات الخاصة لكتابة برامج الحاسب.',
+          },
+          {
+            badge: '.cpp',
+            color: 'indigo',
+            titleEn: 'Computer Program',
+            titleAr: 'البرنامج الحاسوبي',
+            bodyEn: 'A sequence of statements whose objective is to accomplish a specific task.',
+            bodyAr: 'سلسلة مرتبة من التعليمات (`Statements`) هدفها إنجاز مهمة محددة.',
+          },
+          {
+            badge: 'Aa',
+            color: 'amber',
+            titleEn: 'Syntax (Grammar Rules)',
+            titleAr: 'قواعد الكتابة (`Syntax`)',
+            bulletsEn: [
+              'Rules defining which statements are legal.',
+              '**Legal:** `perimeter = 2 * (length + width)`',
+              '**Illegal:** `perimeter = 2 * (length + width` (missing `)`).',
+            ],
+            bulletsAr: [
+              'القواعد التي تحدد الجُمل القانونية في اللغة.',
+              '**صحيح:** `perimeter = 2 * (length + width)`',
+              '**خاطئ:** `perimeter = 2 * (length + width` (ناقص قوس `)`).',
+            ],
+          },
+        ],
+      },
     ],
-    paragraphsAr: [
-      '**التعريفات الثلاثة الأساسية (محاضرة 5 ص 4):**\n• **لغة البرمجة (`Programming Language`):** مجموعة من القواعد والرموز والكلمات الخاصة تُستخدم لكتابة برامج الحاسب.\n• **البرنامج (`Computer Program`):** سلسلة متتابعة من التعليمات (Statements) هدفها إنجاز مهمة معينة.\n• **قواعد اللغة (`Syntax`):** القواعد الصارمة التي تحدد أي التعليمات قانوني ومقبول؛ فمثلًا `perimeter = 2 * (length + width)` **صحيح (`Legal`)**، بينما `perimeter = 2 * (length + width` (ناقص قوس إغلاق `)`) **غير قانوني (`Illegal`)**.',
-      '**المترجمات (`Translators` — محاضرة 5 ص 25–26):** لأن المعالج لا ينفّذ إلا لغة الآلة، نحتاج لمترجم:\n• **المجمّع (`Assembler`):** يحوّل برنامج **لغة التجميع (`Assembly`)** (الاختصارات الرمزية مثل `LOAD`, `MULT`, `STOR`) إلى لغة الآلة.\n• **المترجم (`Compiler`):** يحوّل برنامج **اللغة عالية المستوى** (مثل C++) إلى لغة الآلة (`Object Program`).',
+    comparisons: [
+      {
+        captionEn: 'Translators Into Machine Language (Official Lec 5, pp. 25–26)',
+        captionAr: 'المترجمات إلى لغة الآلة (المحاضرة 5 — ص 25–26)',
+        left: {
+          badge: 'GEN 2',
+          accent: 'amber',
+          titleEn: 'Assembler',
+          titleAr: 'المجمّع (`Assembler`)',
+          pointsEn: [
+            'Translates **Assembly Language** → **Machine Language**.',
+            'Converts short mnemonics (`LOAD`, `MULT`, `STOR`, `ADD`, `SUB`) into binary opcodes.',
+          ],
+          pointsAr: [
+            'يحوّل برنامج **لغة التجميع (`Assembly`)** ← **لغة الآلة**.',
+            'يترجم الاختصارات الرمزية (`LOAD`, `MULT`, `STOR`, `ADD`, `SUB`) إلى أكواد ثنائية.',
+          ],
+        },
+        right: {
+          badge: 'GEN 3 ★',
+          accent: 'cyan',
+          titleEn: 'Compiler',
+          titleAr: 'المترجم (`Compiler`)',
+          pointsEn: [
+            'Translates **High-Level Language** (C++, C, Pascal, FORTRAN) → **Machine Language**.',
+            'Checks syntax rules first, then builds `.obj` object code.',
+          ],
+          pointsAr: [
+            'يحوّل برنامج **اللغة عالية المستوى** (مثل C++) ← **لغة الآلة**.',
+            'يفحص قواعد اللغة (`Syntax`) أولًا ثم ينتج ملف الكود الكائني `.obj`.',
+          ],
+        },
+      },
     ],
     tables: [
       {
-        captionEn: 'Evolution of Programming Languages: Same Task `pay = rate × hours` (Lec 5, p. 6)',
-        captionAr: 'تطور لغات البرمجة عبر 3 أجيال لنفس المهمة `pay = rate × hours` (المحاضرة 5 — ص 6)',
-        headersEn: ['Generation', 'Language Level', 'Same Task (`pay = rate × hours`)', 'Translator Needed'],
-        headersAr: ['الجيل', 'مستوى اللغة', 'نفس المهمة (`pay = rate × hours`)', 'المترجم المطلوب'],
-        monoCols: [0, 2],
-        rowsEn: [
-          ['Gen 1', 'Machine Language (Native binary)', '100100 010001 / 100110 010010 / 100010 010011', 'None (CPU runs directly)'],
-          ['Gen 2', 'Assembly Language (Mnemonics)', 'LOAD rate / MULT hours / STOR pay', '**Assembler**'],
-          ['Gen 3', 'High-Level (Basic, FORTRAN, Pascal, C, C++, C#, Java)', 'pay = rate * hours;', '**Compiler** (or Interpreter)'],
-        ],
-        rowsAr: [
-          ['الجيل 1', 'لغة الآلة (Machine Language)', '100100 010001 / 100110 010010 / 100010 010011', 'لا تحتاج (يعمل مباشرة على CPU)'],
-          ['الجيل 2', 'لغة التجميع (Assembly — اختصارات)', 'LOAD rate / MULT hours / STOR pay', '**Assembler (مجمّع)**'],
-          ['الجيل 3', 'لغات عالية المستوى (Basic, FORTRAN, Pascal, C, C++, C#, Java)', 'pay = rate * hours;', '**Compiler (مترجم)**'],
-        ],
-      },
-      {
-        captionEn: 'Official Assembly Mnemonics & Machine Codes (Lec 5, p. 25)',
-        captionAr: 'جدول اختصارات الـ Assembly الرسمية وأكواد الآلة المقابلة (المحاضرة 5 — ص 25)',
-        headersEn: ['Assembly Mnemonic', 'Binary Machine Code', 'Operation Meaning'],
-        headersAr: ['اختصار Assembly', 'كود الآلة الثنائي', 'معنى العملية'],
+        captionEn: 'Evolution Across 3 Generations (`pay = rate × hours`) & Assembly Mnemonics (Lec 5, pp. 6 & 25)',
+        captionAr: 'الأجيال الثلاثة لنفس المهمة (`pay = rate × hours`) واختصارات Assembly الرسمية',
+        headersEn: ['Gen / Mnemonic', 'Level / Binary Code', 'Example / Operation'],
+        headersAr: ['الجيل / الاختصار', 'المستوى / كود الآلة', 'المثال / العملية'],
         monoCols: [0, 1],
         rowsEn: [
-          ['LOAD', '100100', 'Load a value from memory into a CPU register.'],
-          ['STOR', '100010', 'Store a register value back into memory.'],
-          ['MULT', '100110', 'Multiply two values.'],
-          ['ADD', '100101', 'Add two values.'],
-          ['SUB', '100011', 'Subtract two values.'],
+          ['Gen 1 · Machine', 'Binary 0s & 1s', '`100100 010001 / 100110 010010 / 100010 010011`'],
+          ['Gen 2 · Assembly', 'Mnemonics + Assembler', '`LOAD rate / MULT hours / STOR pay`'],
+          ['Gen 3 · High-Level', 'C++, C, Java, C#, Pascal', '`pay = rate * hours;` (uses **Compiler**)'],
+          ['LOAD / STOR', '100100 / 100010', 'Load from memory / Store back to memory'],
+          ['MULT / ADD / SUB', '100110 / 100101 / 100011', 'Multiply / Add / Subtract'],
         ],
         rowsAr: [
-          ['LOAD', '100100', 'تحميل قيمة من الذاكرة إلى مسجل داخل المعالج.'],
-          ['STOR', '100010', 'تخزين قيمة من المسجل إلى الذاكرة.'],
-          ['MULT', '100110', 'ضرب قيمتين.'],
-          ['ADD', '100101', 'جمع قيمتين.'],
-          ['SUB', '100011', 'طرح قيمتين.'],
+          ['الجيل 1 · الآلة', 'ثنائي `0` و `1`', '`100100 010001 / 100110 010010 / 100010 010011`'],
+          ['الجيل 2 · Assembly', 'اختصارات + Assembler', '`LOAD rate / MULT hours / STOR pay`'],
+          ['الجيل 3 · عالية المستوى', 'C++, C, Java, C#, Pascal', '`pay = rate * hours;` (تستخدم **Compiler**)'],
+          ['LOAD / STOR', '100100 / 100010', 'تحميل من الذاكرة / حفظ في الذاكرة'],
+          ['MULT / ADD / SUB', '100110 / 100101 / 100011', 'ضرب / جمع / طرح'],
         ],
       },
     ],
     keyPointsEn: [
-      'C++ is a **Generation 3 High-Level Language** translated into machine code by a **Compiler** (NOT an assembler!).',
-      'Mnemonics (`LOAD`, `STOR`, `MULT`, `ADD`, `SUB`) belong to **Assembly Language (Gen 2)**.',
+      'C++ is **Generation 3 (High-Level)** and uses a **Compiler** (NEVER an Assembler!).',
+      'Mnemonics (`LOAD`, `STOR`, `MULT`, `ADD`, `SUB`) belong to **Assembly (Gen 2)**.',
     ],
     keyPointsAr: [
-      'لغة C++ هي **لغة عالية المستوى (الجيل الثالث)** وتُترجم إلى لغة الآلة بواسطة **Compiler** (وليس Assembler!).',
-      'الاختصارات (`LOAD`, `STOR`, `MULT`, `ADD`, `SUB`) تخص **لغة التجميع Assembly (الجيل الثاني)**.',
+      'لغة C++ من **الجيل الثالث** وتُترجم بواسطة **Compiler** (وليس Assembler!).',
+      'الاختصارات (`LOAD`, `STOR`, `MULT`, `ADD`, `SUB`) تخص **لغة Assembly (الجيل الثاني)**.',
     ],
   },
   {
     number: '1.2',
     titleEn: 'The 6 Steps to Execute a C++ Program & Syntax vs Logic Errors',
-    titleAr: 'الخطوات الـ 6 لتنفيذ برنامج C++ والفرق بين أخطاء الـ Syntax وأخطاء المنطق',
+    titleAr: 'الخطوات الـ 6 لتنفيذ برنامج C++ والفرق بين أخطاء الـ `Syntax` وأخطاء المنطق',
     sourceRef: 'Lec 5 (pp. 28, 35–36) · Lec 6 (p. 10)',
     summaryEn:
-      'Turning your typed `.cpp` source code into a running program follows an exact 6-step pipeline: **Editor → Preprocessor → Compiler → Linker → Loader → Execution**. Remember: the Compiler guarantees legal syntax, NOT logical correctness!',
+      'Every C++ program travels through **6 exact stages** (`Editor → Preprocessor → Compiler → Linker → Loader → Execution`). Passing the Compiler guarantees legal syntax—NOT a logically correct answer!',
     summaryAr:
-      'تحويل ملف الكود `.cpp` إلى برنامج يعمل على جهازك يمر بـ **6 خطوات مرتبة بدقة**: **المحرر (`Editor`) ← المعالج المسبق (`Preprocessor`) ← المترجم (`Compiler`) ← الرابط (`Linker`) ← المحمّل (`Loader`) ← التنفيذ (`Execution`)**. وتذكر: نجاح الترجمة يعني سلامة الـ Syntax فقط، ولا يضمن صحة المنطق!',
-    paragraphsEn: [
-      '**File Transformation Trail (Lec 6 p. 10):** Source program (**`.cpp`**) → compiled to Object program (**`.obj`**) → linked with SDK libraries into Executable program (**`.exe`**) → loaded into Main Memory (**RAM**) → executed by the **CPU**.',
-      '**The Problem Analysis–Coding–Execution Cycle (Lec 5 pp. 35–36):** If the Compiler finds a **Syntax Error** (like a missing `;` or mismatched quotes), compilation stops and sends you straight back to **Step 1 (Editor)** to fix it. Even after a program compiles with zero errors, it can STILL have a **Logic Error** (such as writing `area = length + width;` instead of `length * width;`, or writing `2 + 3 * 5` = `17` when you meant `(2 + 3) * 5` = `25`)—the compiler will NOT warn you!',
-    ],
-    paragraphsAr: [
-      '**رحلة تحوّل الملفات (محاضرة 6 ص 10):** كود مصدري (**`.cpp`**) ← يُترجم إلى كود كائني (**`.obj`**) ← يُربط مع مكتبات الـ SDK إلى ملف تنفيذي (**`.exe`**) ← يُحمّل داخل الذاكرة الرئيسية (**RAM**) ← يُنفّذ بواسطة **CPU**.',
-      '**دورة التحليل والكتابة والتنفيذ (محاضرة 5 ص 35–36):** إذا اكتشف المترجم **خطأ لغويًا (`Syntax Error`)** (مثل نسيان `;`) تتوقف العملية وتعود فورًا للخطوة 1 (`Editor`) لتصليحه. أما لو كُتب الكود بقواعد صحيحة لكن بمعادلة خاطئة مثل `area = length + width;` بدل `length * width;` أو `2 + 3 * 5` (`17`) بدل `(2 + 3) * 5` (`25`)، فهذا **خطأ منطقي (`Logic Error`)** يمر من المترجم بدون أي رسالة خطأ!',
-    ],
-    steps: [
+      'يمر أي برنامج C++ بـ **6 خطوات مرتبة بدقة** (`Editor ← Preprocessor ← Compiler ← Linker ← Loader ← Execution`). وتذكر: نجاح الترجمة يضمن سلامة الـ `Syntax` فقط، ولا يضمن صحة المنطق!',
+    flows: [
       {
-        badge: '01',
-        titleEn: 'Editor (`.cpp` Source Program)',
-        titleAr: '1. المحرر (Editor — ملف `.cpp`)',
-        detailEn: 'You write and save your C++ source code in a text editor or IDE (e.g., `hello.cpp`).',
-        detailAr: 'كتابة وحفظ الكود المصدري بلغة C++ داخل المحرر أو بيئة التطوير (مثل `hello.cpp`).',
-      },
-      {
-        badge: '02',
-        titleEn: 'Preprocessor (`#` Directives)',
-        titleAr: '2. المعالج المسبق (Preprocessor — أوامر `#`)',
-        detailEn: 'Processes all preprocessor directives starting with `#` (such as `#include <iostream>`) BEFORE the compiler runs.',
-        detailAr: 'يعالج جميع الأوامر التي تبدأ بعلامة `#` (مثل `#include <iostream>`) قبل دخول الكود للمترجم.',
-      },
-      {
-        badge: '03',
-        titleEn: 'Compiler (`.obj` Object Program)',
-        titleAr: '3. المترجم (Compiler — ملف `.obj`)',
-        detailEn: 'Verifies syntax rules. If any syntax error exists → returns you to Step 1 (Editor). If clean → translates C++ into machine-language **Object Code** (`.obj`).',
-        detailAr: 'يفحص قواعد اللغة (Syntax)؛ لو وجد خطأ يُرجعك للخطوة 1، ولو سليم يترجم الكود إلى لغة الآلة (**Object Program** `.obj`).',
-      },
-      {
-        badge: '04',
-        titleEn: 'Linker (`.exe` Executable Code)',
-        titleAr: '4. الرابط (Linker — ملف `.exe`)',
-        detailEn: 'Combines your `.obj` object program with precompiled library programs from the **SDK** (Software Development Kit) to build the final `.exe` executable.',
-        detailAr: 'يربط ملف `.obj` الخاص بك مع ملفات المكتبات الجاهزة من الـ **SDK** لإنتاج الملف التنفيذي النهائي `.exe`.',
-      },
-      {
-        badge: '05',
-        titleEn: 'Loader (Into Main Memory / RAM)',
-        titleAr: '5. المحمّل (Loader — التحميل للـ RAM)',
-        detailEn: 'Loads the executable program from secondary storage into **Main Memory (RAM)** so the CPU can access it.',
-        detailAr: 'ينقل البرنامج التنفيذي من القرص الصلب إلى **الذاكرة الرئيسية (`RAM`)** ليتمكن المعالج من قراءته.',
-      },
-      {
-        badge: '06',
-        titleEn: 'Execution (Running on CPU)',
-        titleAr: '6. التنفيذ (Execution — التشغيل على المعالج)',
-        detailEn: 'The CPU fetches and runs your instructions starting from `main()` and produces the program\'s output.',
-        detailAr: 'يبدأ المعالج تنفيذ تعليمات البرنامج بدءًا من دالة `main()` وتظهر المخرجات للمستخدم.',
-      },
-    ],
-    tables: [
-      {
-        captionEn: 'Syntax Error vs Logic Error (Lec 5 p. 36 & Lec 6 p. 10)',
-        captionAr: 'مقارنة الخطأ اللغوي (Syntax Error) ضد الخطأ المنطقي (Logic Error)',
-        headersEn: ['Feature', 'Syntax Error', 'Logic Error'],
-        headersAr: ['وجه المقارنة', 'الخطأ اللغوي (Syntax Error)', 'الخطأ المنطقي (Logic Error)'],
-        rowsEn: [
-          ['What broke?', 'Grammar/spelling rules of C++.', 'Your math, formula, or algorithm design.'],
-          ['Caught by Compiler?', '**YES** — program refuses to compile.', '**NO** — compiles & runs, but prints a **wrong answer**.'],
-          ['Official Examples', 'Missing `;`, `cin << x;`, unclosed quote `"`, misspelled `cout`.', '`area = length + width;` instead of `*`; `2 + 3 * 5` instead of `(2 + 3) * 5`.'],
+        titleEn: 'Six Steps to Execute a C++ Program (`.cpp → .obj → .exe → RAM` — Lec 5 p. 28)',
+        titleAr: 'رحلة الخطوات الـ 6 لتنفيذ برنامج C++ (`.cpp ← .obj ← .exe ← RAM`)',
+        nodes: [
+          { badge: '01', color: 'cyan', titleEn: 'Editor', titleAr: 'المحرر (Editor)', subEn: 'Write source code (`.cpp`).', subAr: 'كتابة الكود المصدري (`.cpp`).' },
+          { badge: '02', color: 'indigo', titleEn: 'Preprocessor', titleAr: 'المعالج المسبق', subEn: 'Handles `#` directives (`#include`).', subAr: 'يعالج أوامر `#` مثل `#include`.' },
+          { badge: '03', color: 'amber', titleEn: 'Compiler', titleAr: 'المترجم (Compiler)', subEn: 'Checks syntax (error → Step 1!) → `.obj`.', subAr: 'يفحص الـ Syntax (خطأ ← خطوة 1!) ← `.obj`.' },
+          { badge: '04', color: 'violet', titleEn: 'Linker', titleAr: 'الرابط (Linker)', subEn: 'Joins `.obj` + SDK libraries → `.exe`.', subAr: 'يربط `.obj` + مكتبات الـ SDK ← `.exe`.' },
+          { badge: '05', color: 'emerald', titleEn: 'Loader', titleAr: 'المحمّل (Loader)', subEn: 'Loads `.exe` into Main Memory (`RAM`).', subAr: 'يحمّل `.exe` داخل الـ `RAM`.' },
+          { badge: '06', color: 'rose', titleEn: 'Execution', titleAr: 'التنفيذ (Execution)', subEn: 'CPU runs instructions from `main()`.', subAr: 'ينفّذ المعالج الكود من `main()`.' },
         ],
-        rowsAr: [
-          ['أين المشكلة؟', 'مخالفة قواعد كتابة لغة C++.', 'خطأ في المعادلة أو الفكرة أو ترتيب العمليات.'],
-          ['هل يكتشفه المترجم؟', '**نعم** — يرفض الترجمة ويظهر رسالة خطأ.', '**لا** — يُترجم ويعمل لكنه يطبع **نتيجة خاطئة**.'],
-          ['أمثلة رسمية', 'نسيان `;`، كتابة `cin << x;`، نسيان علامة تنصيص `"`.', '`area = length + width;` بدل `*`؛ أو `2 + 3 * 5` بدل `(2 + 3) * 5`.'],
-        ],
+      },
+    ],
+    comparisons: [
+      {
+        captionEn: 'Syntax Error vs Logic Error (Official Lec 5 p. 36 & Lec 6 p. 10)',
+        captionAr: 'الخطأ اللغوي (`Syntax Error`) ضد الخطأ المنطقي (`Logic Error`)',
+        left: {
+          badge: 'CAUGHT BY COMPILER',
+          accent: 'rose',
+          titleEn: 'Syntax Error',
+          titleAr: 'الخطأ اللغوي (Syntax Error)',
+          pointsEn: [
+            'Breaks C++ grammar/punctuation rules.',
+            'Compiler **STOPS** and sends you back to **Step 1 (Editor)**.',
+            'Examples: missing `;`, `cin << x;`, unclosed `"`, typo `Cout`.',
+          ],
+          pointsAr: [
+            'مخالفة قواعد كتابة لغة C++.',
+            'المترجم **يوقف البناء** ويعيدك للخطوة 1 (`Editor`).',
+            'أمثلة: نسيان `;`، كتابة `cin << x;`، نسيان `"`، أو خطأ إملائي.',
+          ],
+        },
+        right: {
+          badge: 'SILENT BUG!',
+          accent: 'amber',
+          titleEn: 'Logic Error',
+          titleAr: 'الخطأ المنطقي (Logic Error)',
+          pointsEn: [
+            '100% legal syntax, but **wrong math or algorithm**.',
+            'Compiler gives **ZERO errors**—program runs and prints the **wrong result**!',
+            'Examples: `area = length + width;` instead of `*`; `2 + 3 * 5` (`17`) instead of `(2 + 3) * 5` (`25`).',
+          ],
+          pointsAr: [
+            'قواعد كتابة صحيحة 100% لكن **المعادلة أو الفكرة خاطئة**.',
+            'المترجم لا يظهر أي خطأ — يعمل البرنامج ويطبع **نتيجة خاطئة**!',
+            'أمثلة: `area = length + width;` بدل `*`؛ أو `2 + 3 * 5` (`17`) بدل `(2 + 3) * 5` (`25`).',
+          ],
+        },
       },
     ],
     keyPointsEn: [
-      'Exam favorite: **Preprocessor** handles `#` lines; **Compiler** checks syntax & makes `.obj`; **Linker** adds SDK libraries to make `.exe`; **Loader** puts `.exe` into **RAM**.',
-      'A program that compiles with 0 errors can STILL produce wrong results due to a **Logic Error**!',
+      '**Preprocessor** = `#` lines · **Compiler** = syntax & `.obj` · **Linker** = SDK libs → `.exe` · **Loader** = into `RAM`.',
+      'Always test output by hand—compiling cleanly does NOT guarantee logic correctness!',
     ],
     keyPointsAr: [
-      'سؤال امتحان ثابت: **Preprocessor** لأوامر `#`، **Compiler** يفحص الـ Syntax ويصنع `.obj`، **Linker** يربط مكتبات الـ SDK ويصنع `.exe`، **Loader** يضع البرنامج في **RAM**.',
-      'نجاح الترجمة بدون أخطاء **لا يعني** أن البرنامج صحيح — قد يحتوي على **Logic Error**!',
+      '**Preprocessor** لأوامر `#` · **Compiler** للـ Syntax و `.obj` · **Linker** لمكتبات SDK ← `.exe` · **Loader** للـ `RAM`.',
+      'اختبر مخرجات برنامجك يدويًا دائمًا — نجاح الترجمة لا يعني عدم وجود **Logic Error**!',
     ],
   },
   {
     number: '1.3',
     titleEn: 'Anatomy of Your First C++ Program, Comments & Escape Sequences',
-    titleAr: 'تشريح أول برنامج C++، التعليقات، ورموز الهروب (Escape Sequences)',
+    titleAr: 'تشريح أول برنامج C++، التعليقات، ورموز الهروب (`Escape Sequences`)',
     sourceRef: 'Lec 5 (pp. 30–31) · Lab 05',
     summaryEn:
-      'Every C++ program starts executing inside `int main()`, uses `#include <iostream>` to access console output `cout <<`, ends every statement with a semicolon `;`, ignores comments (`//` and `/* */`), and prints special characters using backslash escape sequences (`\"`, `\n`, `\t`, `\\`).',
+      'Every C++ program starts in `int main()`, includes `<iostream>` for `cout <<`, ends every statement with `;`, ignores comments (`//`, `/* */`), and prints special symbols with backslash escape sequences (`\\"`, `\\n`, `\\t`, `\\\\`).',
     summaryAr:
-      'أي برنامج C++ يبدأ تنفيذه من داخل `int main()`، ويستخدم `#include <iostream>` لإتاحة الطباعة عبر `cout <<`، وتنتهي كل جملة برمجية بفاصلة منقوطة `;`، ويتجاهل المترجم التعليقات (`//` و `/* */`)، بينما نطبع الرموز الخاصة باستخدام **رموز الهروب (`Escape Sequences`)** مثل `\"` و `\n` و `\t` و `\\`.',
-    paragraphsEn: [
-      'Why do we need **Escape Sequences** (Lec 5 p. 31)? Inside a C++ string literal, a double quote `"` normally signals the *end* of the string. So if you want to print literal quotation marks around the word `"program"`, you MUST write `\"` to tell the compiler: *"treat this quote as a printable character, NOT the end of the string!"*',
-    ],
-    paragraphsAr: [
-      'ليه بنحتاج **رموز الهروب (`Escape Sequences` — محاضرة 5 ص 31)**؟ لأن علامة التنصيص `"` داخل النص بتُنهي النص عند المترجم. فلو عايز تطبع كلمة `"program"` محاطة بعلامتي تنصيص فعليًا على الشاشة، لازم تكتب `\"` عشان تفهّم المترجم إن دي علامة تنصيص للطباعة مش لنهاية النص!',
-    ],
+      'يبدأ كل برنامج C++ من `int main()`، ويضمّن `<iostream>` للطباعة عبر `cout <<`، وتنتهي كل جملة بـ `;`، وتُطبع الرموز الخاصة بـ **رموز الهروب** (`\\"`, `\\n`, `\\t`, `\\\\`).',
     tables: [
       {
         captionEn: 'Line-by-Line Anatomy of a C++ Program (Lec 5, p. 30)',
-        captionAr: 'شرح سطر بسطر لبنية أول برنامج C++ (المحاضرة 5 — ص 30)',
+        captionAr: 'شرح سطر بسطر لأول برنامج C++ (المحاضرة 5 — ص 30)',
         headersEn: ['Code Element', 'Exact Purpose'],
-        headersAr: ['السطر / العنصر', 'الوظيفة الدقيقة'],
+        headersAr: ['العنصر / السطر', 'الوظيفة الدقيقة'],
         monoCols: [0],
         rowsEn: [
-          ['#include <iostream>', 'Preprocessor directive that loads the standard Input/Output stream library (`cout`, `cin`, `endl`).'],
-          ['using namespace std;', 'Lets us write `cout` and `cin` directly instead of `std::cout` and `std::cin`.'],
-          ['int main() { ... }', 'Mandatory entry point—execution ALWAYS starts here. Curly braces `{ }` group the function body.'],
-          ['// comment', 'Single-line comment: completely ignored by the compiler; explains code to humans.'],
-          ['/* ... */', 'Multi-line comment: can span several lines; ignored by the compiler.'],
-          ['cout << "..." << endl;', 'Prints output to screen; `endl` moves cursor to a new line. Must end with `;`.'],
-          ['return 0;', 'Terminates `main()` and signals to the OS that the program finished successfully (0 errors).'],
+          ['#include <iostream>', 'Preprocessor directive loading console I/O (`cout`, `cin`, `endl`).'],
+          ['using namespace std;', 'Lets us write `cout` instead of `std::cout`.'],
+          ['int main() { ... }', 'Mandatory starting point; `{ }` group the body statements.'],
+          ['// ...  or  /* ... */', 'Single-line / multi-line comments (ignored by compiler).'],
+          ['cout << "..." << endl;', 'Prints output & moves to a new line. Ends with `;`.'],
+          ['return 0;', 'Ends `main()` and tells the OS the program succeeded.'],
         ],
         rowsAr: [
-          ['#include <iostream>', 'أمر معالج مسبق يضمّن مكتبة الإدخال والإخراج القياسية (`cout`, `cin`, `endl`).'],
-          ['using namespace std;', 'تسمح بكتابة `cout` و `cin` مباشرة بدل `std::cout` و `std::cin`.'],
-          ['int main() { ... }', 'نقطة البداية الإلزامية لأي برنامج C++، والأقواس `{ }` تحصر جسم الدالة.'],
-          ['// تعليق', 'تعليق من سطر واحد — يتجاهله المترجم تمامًا ويُكتب لتوضيح الكود للبشر.'],
-          ['/* ... */', 'تعليق متعدد الأسطر — يتجاهله المترجم تمامًا.'],
-          ['cout << "..." << endl;', 'أمر طباعة على الشاشة، و `endl` ينزل لسطر جديد، وتنتهي الجملة دائمًا بـ `;`.'],
-          ['return 0;', 'يُنهي دالة `main()` ويُبلغ نظام التشغيل أن البرنامج انتهى بنجاح بدون أخطاء.'],
+          ['#include <iostream>', 'أمر معالج مسبق يضمّن مكتبة الإدخال والإخراج (`cout`, `cin`, `endl`).'],
+          ['using namespace std;', 'يسمح بكتابة `cout` مباشرةً بدل `std::cout`.'],
+          ['int main() { ... }', 'نقطة البداية الإلزامية، والأقواس `{ }` تحصر جسم الدالة.'],
+          ['// ...  أو  /* ... */', 'تعليقات (سطر واحد أو عدة أسطر) يتجاهلها المترجم تمامًا.'],
+          ['cout << "..." << endl;', 'أمر الطباعة والانتقال لسطر جديد، وينتهي دائمًا بـ `;`.'],
+          ['return 0;', 'يُنهي `main()` ويُبلغ النظام بنجاح التشغيل.'],
         ],
       },
       {
-        captionEn: 'Common C++ Escape Sequences (Official Lec 5, p. 31)',
+        captionEn: 'Common Escape Sequences (Official Lec 5, p. 31 — Why `\\"`?)',
         captionAr: 'أشهر رموز الهروب في C++ (المحاضرة 5 — ص 31)',
-        headersEn: ['Escape Sequence', 'Prints / Action', 'Example String'],
-        headersAr: ['رمز الهروب', 'النتيجة / التأثير', 'مثال'],
+        headersEn: ['Sequence', 'Effect / Prints', 'Example'],
+        headersAr: ['الرمز', 'النتيجة / التأثير', 'مثال'],
         monoCols: [0, 2],
         rowsEn: [
-          ['\\"', 'Literal double quote (`"`) inside a string.', '"My first C++ \\"program\\"."'],
-          ['\\n', 'New line (moves cursor to next line).', '"Line 1\\nLine 2"'],
-          ['\\t', 'Horizontal tab (indents/aligns columns).', '"Name:\\tAli"'],
-          ['\\\\', 'Literal single backslash (`\\`).', '"C:\\\\CAI115"'],
+          ['\\"', 'Literal double quote `"` (without ending string!)', '"My first C++ \\"program\\"."'],
+          ['\\n', 'New line', '"Line 1\\nLine 2"'],
+          ['\\t', 'Horizontal tab', '"Name:\\tAli"'],
+          ['\\\\', 'Literal single backslash `\\`', '"C:\\\\CAI115"'],
         ],
         rowsAr: [
-          ['\\"', 'طباعة علامة تنصيص مزدوجة (`"`) داخل النص.', '"My first C++ \\"program\\"."'],
-          ['\\n', 'النزول إلى سطر جديد (New line).', '"Line 1\\nLine 2"'],
-          ['\\t', 'مسافة جدولة أفقية (Tab) لتنسيق الأعمدة.', '"Name:\\tAli"'],
-          ['\\\\', 'طباعة شرطة مائلة عكسية واحدة (`\\`).', '"C:\\\\CAI115"'],
+          ['\\"', 'طباعة علامة تنصيص `"` حرفيًا بدون إنهاء النص!', '"My first C++ \\"program\\"."'],
+          ['\\n', 'سطر جديد', '"Line 1\\nLine 2"'],
+          ['\\t', 'مسافة جدولة (Tab)', '"Name:\\tAli"'],
+          ['\\\\', 'طباعة شرطة مائلة عكسية واحدة `\\`', '"C:\\\\CAI115"'],
         ],
       },
     ],
@@ -236,17 +260,17 @@ int main() {
     return 0;
 }`,
         sampleOutput: `My first C++ program.\nMy first C++ "program".`,
-        noteEn: 'Notice how `\\"` prints a real `"` without ending the string, and `//` is completely ignored.',
-        noteAr: 'لاحظ كيف طبعت `\\"` علامة التنصيص `"` فعليًا بدون إنهاء النص، وتم تجاهل سطر التعليق `//` تمامًا.',
+        noteEn: '`\\"` tells the compiler to print a real `"` instead of closing the string!',
+        noteAr: 'الرمز `\\"` يخبر المترجم أن يطبع علامة التنصيص `"` نفسها بدل إغلاق النص!',
       },
     ],
     keyPointsEn: [
-      'C++ is **case-sensitive**: `cout` and `int main()` must be lowercase (`Cout` or `Main()` causes a compile error!).',
-      'Notice the arrow direction for output: **`cout <<`** (two less-than arrows pointing *out* toward `cout`).',
+      'C++ is **case-sensitive**: `cout` and `int main()` must be lowercase (`Cout` fails to compile!).',
+      'Output arrows point left toward `cout`: **`cout <<`**.',
     ],
     keyPointsAr: [
-      'لغة C++ **حسّاسة لحالة الأحرف (Case-Sensitive)**: يجب كتابة `cout` و `int main()` بحروف صغيرة (`Cout` أو `Main()` خطأ!).',
-      'اتجاه أسهم الطباعة دائمًا **`cout <<`** (تشير نحو `cout` لإخراج البيانات للشاشة).',
+      'لغة C++ **حسّاسة لحالة الحرف**: يجب كتابة `cout` و `int main()` بحروف صغيرة (`Cout` خطأ!).',
+      'أسهم الطباعة تشير دائمًا نحو `cout`: **`cout <<`**.',
     ],
   },
 ];
@@ -255,100 +279,123 @@ export const CPP2_SECTIONS: ModuleSection[] = [
   {
     number: '2.1',
     titleEn: 'Reserved Words (Keywords), Special Symbols & Identifier Rules',
-    titleAr: 'الكلمات المحجوزة، الرموز الخاصة، وقواعد تسمية المعرّفات (Identifiers)',
+    titleAr: 'الكلمات المحجوزة، الرموز الخاصة، وقواعد تسمية المعرّفات (`Identifiers`)',
     sourceRef: 'Lec 6 (p. 2)',
     summaryEn:
-      'C++ programs are built from three lexical ingredients: **Reserved Words** (owned by C++, always lowercase), **Special Symbols** (no spaces inside 2-character operators like `<=` or `==`), and **Identifiers** (names you invent following strict rules).',
+      'Reserved words belong to C++ (always lowercase, never usable as names), 2-character symbols allow **no space inside** (`<=`, not `< =`), and Identifiers follow **4 strict naming rules**.',
     summaryAr:
-      'أي كود C++ بيتكوّن من 3 عناصر لغوية: **الكلمات المحجوزة (`Reserved Words`)** وهي ملك للغة وحروفها صغيرة دائمًا، و**الرموز الخاصة** (ممنوع ترك مسافة داخل رمز من حرفين مثل `<=` أو `==`)، و**المعرّفات (`Identifiers`)** وهي الأسماء التي تختارها لمتغيراتك ودوالك وفق 4 قواعد صارمة.',
-    paragraphsEn: [
-      '**Reserved Words (Keywords):** Words owned by the C++ language (`int`, `double`, `char`, `bool`, `const`, `void`, `return`, `if`, `else`, `switch`, `while`, `for`). They are **ALWAYS lowercase** and can **NEVER** be used as variable or function names.',
-      '**Special Symbols:** Single characters (`+`, `-`, `*`, `/`, `;`, `,`, `<`, `>`) and two-character tokens (`<=`, `>=`, `==`, `!=`). Putting a space inside a two-character symbol (writing `< =` instead of `<=`) is a **syntax error**!',
-      '**The 4 Golden Rules of Identifiers (Lec 6 p. 2):**\n1. May contain **ONLY** letters (`A–Z`, `a–z`), digits (`0–9`), and underscore (`_`).\n2. **MUST start with a letter or `_`** — NEVER a digit!\n3. **NO spaces** and **NO special symbols** (`+`, `-`, `@`, `$`, `#`, `.`).\n4. Cannot be a C++ keyword, and names are **case-sensitive** (`number`, `Number`, and `NUMBER` are three completely different identifiers!).',
+      'الكلمات المحجوزة ملك للغة (حروف صغيرة دائمًا)، والرموز الثنائية **ممنوع فصلها بمسافة** (`<=` وليست `< =`)، وتسمية المعرّفات (`Identifiers`) تخضع لـ **4 قواعد صارمة**.',
+    syntaxBoxes: [
+      {
+        color: 'indigo',
+        labelEn: 'Reserved Words (Always Lowercase · Never Variable Names)',
+        labelAr: 'الكلمات المحجوزة (حروف صغيرة دائمًا · ممنوع استخدامها كأسماء)',
+        chips: ['int', 'double', 'char', 'bool', 'const', 'void', 'return', 'if', 'else', 'switch', 'while', 'for'],
+      },
+      {
+        color: 'cyan',
+        labelEn: 'Special Symbols (NO Space Inside 2-Char Symbols!)',
+        labelAr: 'الرموز الخاصة (ممنوع ترك مسافة داخل رمز من حرفين!)',
+        chips: ['+', '-', '*', '/', ';', ',', '<=', '>=', '==', '!='],
+        noteEn: 'Write `<=`, NEVER `< =`!',
+        noteAr: 'اكتب `<=` وليس `< =` أبدًا!',
+      },
     ],
-    paragraphsAr: [
-      '**الكلمات المحجوزة (`Keywords`):** كلمات مملوكة للغة C++ مثل `int`, `double`, `char`, `bool`, `const`, `void`, `return`, `if`, `else`, `switch`, `while`, `for`. تُكتب **بحروف صغيرة دائمًا** ولا يجوز أبدًا استخدامها كأسماء متغيرات.',
-      '**الرموز الخاصة (`Special Symbols`):** رموز أحادية (`+`, `-`, `*`, `/`, `;`, `,`) وثنائية (`<=`, `>=`, `==`, `!=`). **ممنوع ترك مسافة** داخل رمز ثنائي (كتابة `< =` بدل `<=` تسبب خطأ ترجمة!).',
-      '**القواعد الـ 4 لتسمية المعرّفات (`Identifiers` — محاضرة 6 ص 2):**\n1. تحتوي **فقط** على حروف (`A–Z`, `a–z`) وأرقام (`0–9`) والشرطة السفلية (`_`).\n2. **يجب أن تبدأ بحرف أو `_`** — ممنوع تبدأ برقم!\n3. **ممنوع المسافات** و**ممنوع الرموز الخاصة** (`+`, `-`, `$`, `@`).\n4. ليست كلمة محجوزة، واللغة **حسّاسة لحالة الحرف** (`number` و `Number` و `NUMBER` ثلاثة متغيرات مختلفة تمامًا!).',
+    cardGrids: [
+      {
+        titleEn: 'The 4 Rules of Choosing Legal Identifiers (Matching Lec 6, p. 2)',
+        titleAr: 'القواعد الـ 4 لتسمية المعرّفات (`Identifiers`)',
+        columns: 2,
+        cards: [
+          { badge: 'Rule 1', color: 'cyan', titleEn: 'Allowed Characters ONLY', titleAr: 'الرموز المسموحة فقط', bodyEn: 'Letters (`A–Z`, `a–z`), digits (`0–9`), and underscore (`_`) ONLY.', bodyAr: 'حروف (`A–Z`, `a–z`) وأرقام (`0–9`) والشرطة السفلية (`_`) فقط.' },
+          { badge: 'Rule 2', color: 'emerald', titleEn: 'Must Start with Letter or `_`', titleAr: 'البداية بحرف أو `_`', bodyEn: 'NEVER start with a digit (`2nd` is ILLEGAL; `_count` is LEGAL!).', bodyAr: 'ممنوع البداية برقم (`2nd` خاطئ؛ `_count` صحيح!).' },
+          { badge: 'Rule 3', color: 'amber', titleEn: 'No Spaces or Symbols', titleAr: 'ممنوع المسافات والرموز', bodyEn: 'No spaces (`pay rate`), no `+`, `-`, `$`, `@` (`total-2` is ILLEGAL!).', bodyAr: 'ممنوع المسافات (`pay rate`) وممنوع `+`, `-`, `@` (`total-2` خاطئ!).' },
+          { badge: 'Rule 4', color: 'violet', titleEn: 'Case-Sensitive & Non-Keyword', titleAr: 'حساس لحالة الحرف وليس محجوزًا', bodyEn: '`number ≠ Number ≠ NUMBER` (three different variables!); keywords forbidden.', bodyAr: '`number` غير `Number` غير `NUMBER`؛ وممنوع استخدام كلمة محجوزة.' },
+        ],
+      },
     ],
     tables: [
       {
         captionEn: 'Legal vs Illegal C++ Identifiers (Official Lec 6, p. 2)',
-        captionAr: 'جدول المعرّفات القانونية ضد غير القانونية (المحاضرة 6 — ص 2)',
-        headersEn: ['Legal Identifier ✓', 'Why Valid', 'Illegal Identifier ✗', 'Why Illegal'],
-        headersAr: ['معرّف صحيح ✓', 'سبب الصحة', 'معرّف خاطئ ✗', 'سبب الخطأ'],
+        captionAr: 'أمثلة المعرّفات الصحيحة ضد الخاطئة (المحاضرة 6 — ص 2)',
+        headersEn: ['Legal ✓', 'Why Valid', 'Illegal ✗', 'Why Illegal'],
+        headersAr: ['صحيح ✓', 'سبب الصحة', 'خاطئ ✗', 'سبب الخطأ'],
         monoCols: [0, 2],
         rowsEn: [
-          ['payRate', 'Letters only (camelCase).', 'pay rate', 'Contains a **space**.'],
-          ['_count', 'Starts with underscore `_`.', '2nd', 'Starts with a **digit** (`2`).'],
-          ['total2', 'Digit allowed after first character.', 'one+two', 'Contains illegal symbol (`+`).'],
-          ['MAX_SIZE', 'Letters + underscore.', 'total-2', 'Hyphen `-` is subtraction, not `_`!'],
-          ['Number', 'Capitalized, so not a keyword.', 'double', 'Reserved C++ **keyword**!'],
+          ['payRate', 'Letters only', 'pay rate', 'Contains a **space**'],
+          ['_count', 'Starts with `_`', '2nd', 'Starts with a **digit**'],
+          ['total2', 'Digit after first char', 'one+two', 'Illegal `+` symbol'],
+          ['total_2', 'Underscore `_` allowed', 'total-2', 'Hyphen `-` is minus!'],
+          ['Number', 'Not lowercase keyword', 'double', 'Reserved **keyword**!'],
         ],
         rowsAr: [
-          ['payRate', 'حروف فقط (صيغة camelCase).', 'pay rate', 'يحتوي على **مسافة**.'],
-          ['_count', 'يبدأ بشرطة سفلية `_` (مسموح).', '2nd', 'يبدأ بـ **رقم** (`2`) — ممنوع!'],
-          ['total2', 'الأرقام مسموحة بعد الحرف الأول.', 'one+two', 'يحتوي على رمز خاص (`+`).'],
-          ['MAX_SIZE', 'حروف وشرطة سفلية `_`.', 'total-2', 'الشرطة `-` علامة طرح وليست `_`!'],
-          ['Number', 'مختلف عن أي كلمة محجوزة.', 'double', '**كلمة محجوزة** في C++!'],
+          ['payRate', 'حروف فقط', 'pay rate', 'يحتوي على **مسافة**'],
+          ['_count', 'يبدأ بـ `_`', '2nd', 'يبدأ بـ **رقم**'],
+          ['total2', 'رقم بعد أول حرف', 'one+two', 'يحتوي رمز `+` ممنوع'],
+          ['total_2', 'شرطة سفلية `_` مسموحة', 'total-2', 'علامة `-` طرح وليست `_`!'],
+          ['Number', 'ليس كلمة محجوزة', 'double', '**كلمة محجوزة**!'],
         ],
       },
     ],
     keyPointsEn: [
-      'Watch the `-` vs `_` exam trap: `total_2` is **LEGAL**, `total-2` is **ILLEGAL**!',
-      'Identifiers are **case-sensitive**: `int age = 18;` and `int Age = 20;` are two separate variables.',
+      'Exam trap: `total_2` is **LEGAL**; `total-2` is **ILLEGAL**!',
+      'Identifiers are **case-sensitive**: `age` and `Age` are two separate variables.',
     ],
     keyPointsAr: [
-      'فخ امتحان شهير: `total_2` **صحيح** (شرطة سفلية)، بينما `total-2` **خاطئ** (علامة ناقص)!',
-      'المعرّفات **حسّاسة لحالة الحرف**: `age` غير `Age` تمامًا.',
+      'فخ امتحان شهير: `total_2` **صحيح**، بينما `total-2` **خاطئ**!',
+      'المعرّفات **حسّاسة لحالة الحرف**: `age` متغير مختلف تمامًا عن `Age`.',
     ],
   },
   {
     number: '2.2',
     titleEn: 'Core C++ Data Types, Sizes, Scientific Notation & 0-Based Strings',
-    titleAr: 'أنواع البيانات الأساسية في C++، أحجامها، الصيغة العلمية، والنصوص (Strings)',
+    titleAr: 'أنواع البيانات الأساسية في C++، الأحجام، الصيغة العلمية، والنصوص',
     sourceRef: 'Lec 6 (p. 3)',
     summaryEn:
-      'Every variable in C++ must declare a **Data Type** specifying how many bytes it reserves in RAM and what operations are allowed: `int` (4B), `double` (8B, ~15 digits), `float` (4B, 6–7 digits), `char` (1B, single quotes), `bool` (1B, `true`/`false`), and `string` (double quotes, `#include <string>`).',
+      'Every C++ variable declares a **Data Type** fixing its RAM size and operations: `int` (4B), `double` (8B, ~15 digits), `float` (4B, 6–7 digits), `char` (1B, single quotes), `bool` (1B), and `string` (`#include <string>`).',
     summaryAr:
-      'كل متغير في C++ لازم نحدد له **نوع بيانات (`Data Type`)** يحدد عدد البايتات المحجوزة له في الرام والعمليات المسموحة عليه: `int` (4 بايت)، `double` (8 بايت، ~15 رقم دقة)، `float` (4 بايت، 6–7 أرقام)، `char` (1 بايت بعلامة تنصيص مفردة)، `bool` (1 بايت)، و `string` (علامتي تنصيص مزدوجة مع `#include <string>`).',
-    paragraphsEn: [
-      '**Numeric Literal Rules (Lec 6 p. 3):** NEVER write commas inside C++ numbers—write `1000`, NEVER `1,000`! Real numbers can also use **Scientific (`E`) Notation**: `7.8E3` means **`7.8 × 10³ = 7800.0`**, and `2.5E-2` means `0.025`. Prefer `double` over `float` for scientific/measurement calculations because `double` gives **~15 significant digits** instead of only 6–7.',
-      '**`char` vs `string` & 0-Based Indexing (Lec 6 p. 3):** A `char` stores **one single character** inside **single quotes** (`\'A\'`, `\'0\'`, `\' \'`). A `string` stores text of any length inside **double quotes** (`"William Jacob"`) and requires `#include <string>`. Crucially, **string character positions ALWAYS start at `0`**: `"William Jacob"` has length **`13`** (including the space!), occupying positions **`0` through `12`**!',
-    ],
-    paragraphsAr: [
-      '**قواعد كتابة الأرقام (محاضرة 6 ص 3):** ممنوع تمامًا كتابة فواصل داخل الأرقام — اكتب `1000` وليس `1,000`! ويمكن كتابة الأعداد العشرية بـ **الصيغة العلمية (`E`)**: فمثلًا `7.8E3` تعني **`7.8 × 10³ = 7800.0`**. ونفضّل `double` على `float` في الحسابات لأن دقته **~15 رقمًا معنويًا** بدل 6–7 فقط.',
-      '**الفرق بين `char` و `string` والفهرسة الصفرية (محاضرة 6 ص 3):** النوع `char` يخزّن **حرفًا واحدًا فقط** داخل **علامتي تنصيص مفردتين** (`\'A\'`, `\'0\'`, `\' \'`). أما `string` فيخزّن نصًا كاملًا داخل **علامتي تنصيص مزدوجتين** (`"William Jacob"`) ويتطلب `#include <string>`. وتذكر دائمًا: **ترقيم حروف النص يبدأ من الصفر (`0`)**، فنص `"William Jacob"` طوله **`13`** (المسافة تُحسب حرفًا!) ومواقع حروفه من **`0` إلى `12`**!',
-    ],
+      'كل متغير في C++ له **نوع بيانات (`Data Type`)** يحدد حجمه في الرام: `int` (4 بايت)، `double` (8 بايت ~15 رقم دقة)، `float` (4 بايت 6–7 أرقام)، `char` (1 بايت)، `bool` (1 بايت)، و `string` (`#include <string>`).',
     tables: [
       {
         captionEn: 'The 6 Core C++ Data Types (Official Lec 6, p. 3)',
-        captionAr: 'جدول أنواع البيانات الستة الأساسية في C++ (المحاضرة 6 — ص 3)',
-        headersEn: ['Type', 'What It Holds', 'Examples', 'Typical Size / Requirement'],
-        headersAr: ['النوع', 'ماذا يخزّن؟', 'أمثلة', 'الحجم المعتاد / الشرط'],
+        captionAr: 'جدول أنواع البيانات الستة الأساسية (المحاضرة 6 — ص 3)',
+        headersEn: ['Type', 'Holds', 'Examples', 'Size / Header'],
+        headersAr: ['النوع', 'ماذا يخزّن؟', 'أمثلة', 'الحجم / المكتبة'],
         monoCols: [0, 2, 3],
         rowsEn: [
-          ['int', 'Whole numbers (positive, negative, zero — no decimals).', '-6728, 0, 78', '4 bytes'],
-          ['double', 'Real numbers with decimals (~15 significant digits).', '2.54, 7.8E3', '8 bytes'],
-          ['float', 'Real numbers with lower precision (6–7 significant digits).', '3.14f, 2.5f', '4 bytes'],
-          ['char', 'Exactly ONE character enclosed in single quotes.', '\'A\', \'0\', \' \'', '1 byte'],
-          ['bool', 'Logical truth value (`true` = 1, `false` = 0).', 'true, false', '1 byte'],
-          ['string', 'Sequence of characters in double quotes (0-based positions).', '"William Jacob"', 'Needs #include <string>'],
+          ['int', 'Whole numbers (no fraction)', '-6728, 0, 78', '4 bytes'],
+          ['double', 'Real numbers (~15 sig. digits)', '2.54, 7.8E3', '8 bytes'],
+          ['float', 'Real numbers (6–7 sig. digits)', '3.14f, 2.5f', '4 bytes'],
+          ['char', 'One character in single quotes', '\'A\', \'0\', \' \'', '1 byte'],
+          ['bool', 'Logical truth (`true` = 1, `false` = 0)', 'true, false', '1 byte'],
+          ['string', 'Text in double quotes', '"William Jacob"', '#include <string>'],
         ],
         rowsAr: [
-          ['int', 'الأعداد الصحيحة (موجب، سالب، صفر — بدون كسور).', '-6728, 0, 78', '4 bytes'],
-          ['double', 'الأعداد الحقيقية بكسور (دقة ~15 رقمًا معنويًا).', '2.54, 7.8E3', '8 bytes'],
-          ['float', 'أعداد حقيقية بدقة أقل (6–7 أرقام معنوية).', '3.14f, 2.5f', '4 bytes'],
-          ['char', 'حرف واحد فقط داخل علامتي تنصيص مفردتين.', '\'A\', \'0\', \' \'', '1 byte'],
-          ['bool', 'قيمة منطقية (`true` = 1 أو `false` = 0).', 'true, false', '1 byte'],
-          ['string', 'سلسلة نصوص داخل علامتي تنصيص مزدوجتين (تبدأ من فهرس 0).', '"William Jacob"', 'يتطلب #include <string>'],
+          ['int', 'أعداد صحيحة بدون كسور', '-6728, 0, 78', '4 bytes'],
+          ['double', 'أعداد حقيقية (~15 رقم دقة)', '2.54, 7.8E3', '8 bytes'],
+          ['float', 'أعداد حقيقية (6–7 أرقام دقة)', '3.14f, 2.5f', '4 bytes'],
+          ['char', 'حرف واحد بعلامتي تنصيص مفردتين', '\'A\', \'0\', \' \'', '1 byte'],
+          ['bool', 'قيمة منطقية (`true` = 1، `false` = 0)', 'true, false', '1 byte'],
+          ['string', 'نص بعلامتي تنصيص مزدوجتين', '"William Jacob"', '#include <string>'],
+        ],
+      },
+    ],
+    cardGrids: [
+      {
+        titleEn: '3 Essential Rules Below the Lec 6 Table (p. 3)',
+        titleAr: '3 قواعد مهمة جدًا من أسفل جدول المحاضرة 6 (ص 3)',
+        columns: 3,
+        cards: [
+          { badge: 'Numbers', color: 'cyan', titleEn: 'No Commas & `E` Notation', titleAr: 'ممنوع الفواصل والصيغة العلمية', bodyEn: 'Write `1000`, NEVER `1,000`! Scientific `7.8E3` means **`7.8 × 10³ = 7800.0`**.', bodyAr: 'اكتب `1000` وليس `1,000`! والصيغة `7.8E3` تعني **`7.8 × 10³ = 7800.0`**.' },
+          { badge: 'Quotes', color: 'amber', titleEn: '`\'A\'` (`char`) vs `"A"` (`string`)', titleAr: 'الفرق بين `\'A\'` و `"A"`', bodyEn: 'Single quotes = `char` (1 byte); double quotes = `string`. And `\'0\'` (ASCII 48) ≠ integer `0`!', bodyAr: 'المفردة للـ `char` والمزدوجة للـ `string`. والحرف `\'0\'` (كوده 48) ليس الرقم `0`!' },
+          { badge: '0-Based', color: 'emerald', titleEn: 'String Positions Start at `0`', titleAr: 'فهرسة النصوص تبدأ من `0`', bodyEn: '`"William Jacob"` has length **`13`** (space counts!) at positions **`0` to `12`**.', bodyAr: 'النص `"William Jacob"` طوله **`13`** (المسافة تُحسب!) ومواقعه من **`0` إلى `12`**.' },
         ],
       },
     ],
     codeExamples: [
       {
-        titleEn: 'Declaring & Printing All 6 Core Data Types',
-        titleAr: 'تعريف وطباعة أنواع البيانات الستة الأساسية',
+        titleEn: 'Declaring & Printing All Core Data Types',
+        titleAr: 'تعريف وطباعة الأنواع الأساسية',
         code: `#include <iostream>
 #include <string>
 using namespace std;
@@ -364,75 +411,117 @@ int main() {
     return 0;
 }`,
         sampleOutput: `William Jacob | Grade: A | Passed: 1\nStudents: 20 | Pi: 3.14159`,
-        noteEn: 'Notice `cout` prints `bool` values as `1` (`true`) or `0` (`false`) by default.',
-        noteAr: 'لاحظ أن `cout` يطبع القيمة المنطقية `bool` افتراضيًا كـ `1` (`true`) أو `0` (`false`).',
+        noteEn: 'By default, `cout` prints `true` as `1` and `false` as `0`.',
+        noteAr: 'يطبع `cout` القيمة `true` افتراضيًا كـ `1` والقيمة `false` كـ `0`.',
       },
     ],
     keyPointsEn: [
-      'Watch the quote trap: `\'A\'` is a `char` (1 byte); `"A"` is a `string`! And `\'0\'` (ASCII 48) is NOT the integer `0`!',
-      '`int` for counts/whole numbers; `double` for measurements/averages with decimals.',
+      'Use `int` for whole counts and `double` (15-digit precision) for decimals and averages.',
+      'Never put commas inside numeric literals (`1000`, NOT `1,000`).',
     ],
     keyPointsAr: [
-      'انتبه لفخ التنصيص: `\'A\'` نوعه `char`، بينما `"A"` نوعه `string`! والحرف `\'0\'` (كوده 48) ليس الرقم `0`!',
-      'استخدم `int` للأعداد الصحيحة والعدادات، و `double` للقياسات والمتوسطات والكسور.',
+      'استخدم `int` للأعداد الصحيحة و `double` (دقة ~15 رقمًا) للكسور والمتوسطات.',
+      'ممنوع تمامًا وضع فواصل داخل الأرقام (`1000` وليس `1,000`).',
     ],
   },
   {
     number: '2.3',
-    titleEn: 'Named Constants (const), Variables, 3 Ways to Initialize & Tracing Assignments',
-    titleAr: 'الثوابت المسمّاة (`const`)، المتغيرات، طرق الإسناد الـ 3، وتتبع التعيينات',
+    titleEn: 'Named Constants (const), Variables, 3 Ways to Initialize & Tracing',
+    titleAr: 'الثوابت (`const`)، المتغيرات، طرق الإسناد الـ 3، وتتبع التعيينات',
     sourceRef: 'Lec 6 (pp. 6–7)',
     summaryEn:
-      'A **Variable** can change its value during execution, while a **Named Constant (`const`)** is locked forever at declaration. Every variable MUST receive a value in one of 3 ways before being read—otherwise it holds an unpredictable **Garbage Value**!',
+      'A **Named Constant (`const`)** never changes after declaration, while a **Variable** can change anytime. Always give every variable a value in one of **3 ways** before using it—otherwise it holds a **Garbage Value**!',
     summaryAr:
-      '**المتغير (`Variable`)** تتغير قيمته أثناء تشغيل البرنامج، بينما **الثابت المسمّى (`const`)** تُثبّت قيمته لحظة تعريفه ولا تتغير أبدًا. ويجب إعطاء كل متغير قيمة بإحدى الطرق الـ 3 قبل قراءته — وإلا سيحتوي على **قيمة عشوائية (`Garbage Value`)**!',
-    paragraphsEn: [
-      '**Named Constants (`const`):** Syntax: `const dataType IDENTIFIER = value;` (e.g., `const double CONVERSION = 2.54;`, `const int NO_OF_STUDENTS = 20;`). By convention, constant names use `UPPER_SNAKE_CASE`. Any later attempt to modify a `const` (like `CONVERSION = 3.0;`) causes an immediate **compile error**.',
-      '**Three Ways to Give a Variable a Value (Lec 6 p. 6):**\n1. **At Declaration (Initialization):** `int feet = 35;`\n2. **Assignment Statement (`=`):** `feet = 35;`\n3. **User Input (`cin >>`):** `cin >> feet;`',
-      '**How Assignment (`=`) Actually Works (Lec 6 p. 7):** In C++, `=` is **NOT** mathematical equality—it means **"evaluate the ENTIRE right-hand side first, then store that result into the variable on the left"**. That\'s why `num1 = num1 + 27;` is 100% legal: it reads the old `num1`, adds `27`, and overwrites `num1` with the new sum!',
+      '**الثابت (`const`)** تُقفل قيمته للأبد عند تعريفه، بينما **المتغير** تتغير قيمته. يجب إعطاء كل متغير قيمة بإحدى **الطرق الـ 3** قبل قراءته وإلا سيحتوي **قيمة عشوائية (`Garbage Value`)**!',
+    comparisons: [
+      {
+        captionEn: 'Named Constant vs Variable (Matching Lec 6, p. 6)',
+        captionAr: 'الثابت المسمّى (`const`) ضد المتغير (المحاضرة 6 — ص 6)',
+        left: {
+          badge: 'NEVER CHANGES',
+          accent: 'indigo',
+          titleEn: 'Named Constant (`const`)',
+          titleAr: 'الثابت المسمّى (`const`)',
+          pointsEn: [
+            'Syntax: `const dataType IDENT = value;`',
+            'Must be initialized at declaration; modifying later = **compile error**.',
+            'Convention: `UPPER_SNAKE_CASE`.',
+          ],
+          pointsAr: [
+            'الصيغة: `const dataType IDENT = value;`',
+            'يجب إعطاؤه قيمة فور تعريفه، وأي تعديل لاحق = **خطأ ترجمة**.',
+            'يُكتب عادةً بحروف كبيرة (`UPPER_SNAKE_CASE`).',
+          ],
+          code: `const double CONVERSION = 2.54;\nconst int NO_OF_STUDENTS = 20;`,
+        },
+        right: {
+          badge: 'CAN CHANGE',
+          accent: 'cyan',
+          titleEn: 'Variable',
+          titleAr: 'المتغير (`Variable`)',
+          pointsEn: [
+            'Syntax: `dataType ident1, ident2, ...;`',
+            'Value can be reassigned as many times as needed.',
+            'Assignment `=` evaluates the **entire RHS first**, then stores into LHS.',
+          ],
+          pointsAr: [
+            'الصيغة: `dataType ident1, ident2, ...;`',
+            'تتغير قيمته بحرية طوال تشغيل البرنامج.',
+            'علامة `=` تحسب **الطرف الأيمن كاملًا أولًا** ثم تخزّن الناتج في اليسار.',
+          ],
+          code: `double amountDue;\nint x, y;`,
+        },
+      },
     ],
-    paragraphsAr: [
-      '**الثوابت المسمّاة (`const`):** الصيغة: `const dataType IDENTIFIER = value;` (مثل `const double CONVERSION = 2.54;` و `const int NO_OF_STUDENTS = 20;`). يُفضل كتابة أسماء الثوابت بحروف كبيرة (`UPPER_SNAKE_CASE`). وأي محاولة لتغيير قيمة ثابت لاحقًا تُعطي **خطأ ترجمة فوريًا**.',
-      '**الطرق الثلاث لإعطاء المتغير قيمة (محاضرة 6 ص 6):**\n1. **عند التعريف (التهيئة):** `int feet = 35;`\n2. **جملة الإسناد (`=`):** `feet = 35;`\n3. **الإدخال من المستخدم (`cin >>`):** `cin >> feet;`',
-      '**كيف تعمل علامة الإسناد `=` (محاضرة 6 ص 7):** علامة `=` في C++ ليست مساواة رياضية؛ معناها **"احسب الطرف الأيمن بالكامل أولًا، ثم خزّن الناتج في المتغير على اليسار"**. لذلك جملة `num1 = num1 + 27;` صحيحة تمامًا لأنها تقرأ قيمة `num1` القديمة وتضيف 27 ثم تحفظ الناتج الجديد في `num1`!',
+    cardGrids: [
+      {
+        titleEn: 'Three Ways to Give a Variable a Value (Matching Lec 6, p. 6)',
+        titleAr: 'الطرق الثلاث لإعطاء المتغير قيمة (مطابق للمحاضرة 6 — ص 6)',
+        columns: 3,
+        cards: [
+          { badge: '1 · AT DECLARATION', color: 'cyan', titleEn: 'Initialization', titleAr: 'عند التعريف', code: 'int feet = 35;' },
+          { badge: '2 · ASSIGNMENT', color: 'indigo', titleEn: 'Assignment (`=`)', titleAr: 'جملة إسناد (`=`)', code: 'feet = 35;' },
+          { badge: '3 · INPUT', color: 'emerald', titleEn: 'User Input (`cin >>`)', titleAr: 'إدخال من المستخدم', code: 'cin >> feet;' },
+        ],
+      },
     ],
     analogy: {
-      titleEn: 'Boxes with Labels Analogy',
-      titleAr: 'تشبيه الصناديق المُلصق عليها أسماء',
+      titleEn: 'Labeled Boxes in RAM Analogy',
+      titleAr: 'تشبيه الصناديق المُلصق عليها أسماء في الرام',
       textEn:
-        'A **variable** is a labeled box in RAM whose contents you can swap anytime (`x = 5; x = 9;`). A **`const`** is a labeled glass box locked with a padlock—everyone can read it, nobody can change it. An **uninitialized variable** is a used box that still has random leftover trash (**garbage value**) from whoever used that RAM cell before!',
+        'A **variable** is an open labeled box whose contents you can swap anytime. A **`const`** is locked with a padlock. An **uninitialized variable** still contains random leftover trash (**garbage value**) from previous programs!',
       textAr:
-        '**المتغير** مثل صندوق في الرام عليه اسم ويمكنك تغيير ما بداخله في أي وقت (`x = 5; x = 9;`). أما **`const`** فصندوق زجاجي مقفول بقفل — الكل يقرأ ما فيه ولا أحد يغيره. أما **المتغير غير المُهيأ** فصندوق مستعمل ما زال فيه بقايا عشوائية (**Garbage Value**) من برامج سابقة!',
+        '**المتغير** صندوق مفتوح تغيّر ما بداخله وقتما تشاء. أما **`const`** فصندوق مقفول بقفل. أما **المتغير غير المُهيّأ** فصندوق مستعمل ما زالت به بقايا عشوائية (**Garbage Value**)!',
     },
     tables: [
       {
-        captionEn: 'Official Assignment Trace Table from Lec 6 (p. 7)',
-        captionAr: 'جدول تتبع الإسنادات الرسمي من المحاضرة 6 (ص 7)',
-        headersEn: ['Statement Executed', 'num1', 'num2', 'num3', 'Why?'],
-        headersAr: ['الجملة المنفّذة', 'num1', 'num2', 'num3', 'التفسير'],
+        captionEn: 'Official Assignment Trace Table (Lec 6, p. 7)',
+        captionAr: 'جدول تتبع الإسنادات الرسمي (المحاضرة 6 — ص 7)',
+        headersEn: ['Statement', 'num1', 'num2', 'num3', 'What Happened'],
+        headersAr: ['الجملة', 'num1', 'num2', 'num3', 'ماذا حدث؟'],
         monoCols: [0, 1, 2, 3],
         rowsEn: [
-          ['int num1, num2, num3;', '?', '?', '?', 'Declared only — hold garbage values!'],
-          ['num1 = 18;', '18', '?', '?', 'Stores `18` into `num1`.'],
-          ['num1 = num1 + 27;', '45', '?', '?', 'RHS `18 + 27 = 45` overwrites `num1`.'],
-          ['num2 = num1;', '45', '45', '?', 'Copies `45` into `num2` (`num1` stays `45`).'],
-          ['num3 = num2 / 5;', '45', '45', '9', 'Integer division `45 / 5 = 9`.'],
-          ['num3 = num3 / 4;', '45', '45', '2', 'Integer division `9 / 4 = 2` (fraction `.25` dropped!).'],
+          ['int num1, num2, num3;', '?', '?', '?', 'Uninitialized (garbage!)'],
+          ['num1 = 18;', '18', '?', '?', 'Stores `18` in `num1`'],
+          ['num1 = num1 + 27;', '45', '?', '?', '`18 + 27 = 45` overwrites `num1`'],
+          ['num2 = num1;', '45', '45', '?', 'Copies `45` into `num2`'],
+          ['num3 = num2 / 5;', '45', '45', '9', '`45 / 5 = 9`'],
+          ['num3 = num3 / 4;', '45', '45', '2', 'Integer division `9 / 4 = 2`!'],
         ],
         rowsAr: [
-          ['int num1, num2, num3;', '?', '?', '?', 'تُعرف فقط — تحتوي قيمًا عشوائية (Garbage)!'],
-          ['num1 = 18;', '18', '?', '?', 'تخزين `18` في `num1`.'],
-          ['num1 = num1 + 27;', '45', '?', '?', 'حساب الطرف الأيمن `18 + 27 = 45` وحفظه في `num1`.'],
-          ['num2 = num1;', '45', '45', '?', 'نسخ `45` إلى `num2` (تظل `num1 = 45`).'],
-          ['num3 = num2 / 5;', '45', '45', '9', 'قسمة صحيحة `45 / 5 = 9`.'],
-          ['num3 = num3 / 4;', '45', '45', '2', 'قسمة صحيحة `9 / 4 = 2` (يُحذف الكسر `.25`!).'],
+          ['int num1, num2, num3;', '?', '?', '?', 'غير مُهيّأة (قيم عشوائية!)'],
+          ['num1 = 18;', '18', '?', '?', 'تخزين `18` في `num1`'],
+          ['num1 = num1 + 27;', '45', '?', '?', '`18 + 27 = 45` تُحفظ في `num1`'],
+          ['num2 = num1;', '45', '45', '?', 'نسخ `45` إلى `num2`'],
+          ['num3 = num2 / 5;', '45', '45', '9', '`45 / 5 = 9`'],
+          ['num3 = num3 / 4;', '45', '45', '2', 'قسمة صحيحة `9 / 4 = 2`!'],
         ],
       },
     ],
     codeExamples: [
       {
-        titleEn: 'Official Lec 6 Assignment Tracing Program',
-        titleAr: 'برنامج تتبع التعيينات الرسمي من محاضرة 6',
+        titleEn: 'Official Lec 6 Assignment Trace Program',
+        titleAr: 'برنامج تتبع التعيينات الرسمي (محاضرة 6)',
         code: `#include <iostream>
 using namespace std;
 
@@ -447,17 +536,15 @@ int main() {
     return 0;
 }`,
         sampleOutput: `45 45 2`,
-        noteEn: 'Run this in the compiler and verify every row matches the trace table above!',
-        noteAr: 'جرّب تشغيله في الكومبايلر وتأكد من تطابق كل خطوة مع جدول التتبع أعلاه!',
       },
     ],
     keyPointsEn: [
-      'A `const` MUST be initialized at declaration (`const double PI = 3.14;`) and can never appear on the left of `=` again.',
-      'Never read a local variable before assigning or inputting a value—uninitialized local variables hold **garbage values**.',
+      'A `const` MUST be initialized when declared and can NEVER be assigned to again.',
+      'Never read an uninitialized local variable—it holds an unpredictable **garbage value**.',
     ],
     keyPointsAr: [
-      'الثابت `const` يجب إعطاؤه قيمة فور تعريفه (`const double PI = 3.14;`) ولا يمكن تعديله لاحقًا.',
-      'لا تستخدم أي متغير محلي قبل إسناد أو إدخال قيمة له — وإلا سيحتوي **قيمة عشوائية (Garbage Value)**.',
+      'الثابت `const` يُعطى قيمة لحظة تعريفه ولا يُسمح بتعديله لاحقًا أبدًا.',
+      'ممنوع قراءة متغير محلي قبل تهيئته وإلا حصلت على **Garbage Value**.',
     ],
   },
 ];
@@ -469,23 +556,31 @@ export const CPP3_SECTIONS: ModuleSection[] = [
     titleAr: 'الإدخال (`cin >>`) والإخراج (`cout <<`) وتدفق البيانات',
     sourceRef: 'Lec 6 (p. 9)',
     summaryEn:
-      'In C++, `cin >>` extracts typed values from the keyboard into variables (skipping spaces and newlines automatically), while `cout <<` inserts text, variables, and expressions onto the console screen.',
+      '`cin >>` reads typed values from the keyboard into variables (skipping whitespace automatically), while `cout <<` prints text and expression values to the screen.',
     summaryAr:
-      'في C++، الأمر `cin >>` يستقبل القيم التي يكتبها المستخدم من الكيبورد ويخزنها في المتغيرات (ويتخطى المسافات والأسطر الفارغة تلقائيًا)، بينما `cout <<` يطبع النصوص وقيم المتغيرات والتعبيرات على الشاشة.',
-    paragraphsEn: [
-      '**The Arrow-Direction Memory Trick:** Look at which way the chevrons point!\n• **`cout << value;`** — arrows point **LEFT toward `cout` (screen)** → sending data **OUT** to the display.\n• **`cin >> variable;`** — arrows point **RIGHT toward `variable`** → pulling data **IN** from the keyboard into memory! Writing `cin << feet;` or `cin >> a, b;` is a classic **syntax/logic bug** (Lec 6 & Lab 06).',
-      '**Chaining & Whitespace:** You can chain multiple inputs in one statement: `cin >> feet >> inches;`. When the user types `23 7` (separated by a space OR Enter), `cin` automatically skips whitespace and puts `23` into `feet` and `7` into `inches`. Always print a friendly **prompt** (`cout << "Enter ...";`) BEFORE `cin >>` so the user knows what to type!',
-      '**Line Breaks & Formatting:** Both `endl` and `"\\n"` move output to a new line (`endl` also flushes the output buffer), while `"\\t"` inserts a horizontal tab.',
-    ],
-    paragraphsAr: [
-      '**خدعة لا تُنسى لاتجاه الأسهم:** انظر لاتجاه الأسهم كأنها اتجاه سريان البيانات!\n• **`cout << value;`** — الأسهم تتجه **نحو `cout` (الشاشة)** ← إخراج البيانات للشاشة.\n• **`cin >> variable;`** — الأسهم تتجه **نحو المتغير** ← إدخال البيانات من الكيبورد للمتغير! كتابة `cin << feet;` أو `cin >> a, b;` من أشهر أخطاء الامتحانات (محاضرة 6 و Lab 06).',
-      '**الإدخال المتسلسل (`Chaining`):** يمكنك قراءة أكثر من متغير في سطر واحد: `cin >> feet >> inches;`. عندما يكتب المستخدم `23 7` (بينهم مسافة أو Enter)، يتخطى `cin` المسافات تلقائيًا ويضع `23` في `feet` و `7` في `inches`. ودائمًا اطبع رسالة إرشادية (`Prompt`) بـ `cout <<` قبل `cin >>`!',
-      '**الأسطر الجديدة والتنسيق:** كل من `endl` و `"\\n"` ينقل المؤشر لسطر جديد (مع ميزة `endl` في تفريغ المخزن المؤقت)، و `"\\t"` يضيف مسافة جدولة (Tab).',
+      'الأمر `cin >>` يقرأ القيم من الكيبورد ويخزنها في المتغيرات (مع تخطي المسافات تلقائيًا)، بينما `cout <<` يطبع النصوص وقيم التعبيرات على الشاشة.',
+    syntaxBoxes: [
+      {
+        color: 'emerald',
+        labelEn: 'Input Stream (`cin >>` — Arrows Point IN to Variable)',
+        labelAr: 'الإدخال (`cin >>` — الأسهم تتجه نحو المتغير)',
+        syntax: 'cin >> variable1 >> variable2;',
+        noteEn: 'Reads typed values in order, skipping spaces/newlines. NEVER write `cin << x;` or `cin >> a, b;`!',
+        noteAr: 'يقرأ القيم بالترتيب متخطيًا المسافات. ممنوع `cin << x;` وممنوع `cin >> a, b;`!',
+      },
+      {
+        color: 'cyan',
+        labelEn: 'Output Stream (`cout <<` — Arrows Point OUT to Screen)',
+        labelAr: 'الإخراج (`cout <<` — الأسهم تتجه نحو الشاشة)',
+        syntax: 'cout << expression << endl;',
+        noteEn: 'Text in `"..."` prints literally; without quotes prints variable value. `endl` or `"\\n"` = new line; `"\\t"` = tab.',
+        noteAr: 'ما داخل `"..."` يُطبع حرفيًا؛ وبدون تنصيص تُطبع قيمة المتغير. `endl` أو `"\\n"` سطر جديد، و `"\\t"` مسافة جدولة.',
+      },
     ],
     codeExamples: [
       {
-        titleEn: 'Official Lec 6 Sample: Reading & Printing Feet and Inches',
-        titleAr: 'مثال المحاضرة 6 الرسمي: قراءة وطباعة القدم والبوصة',
+        titleEn: 'Official Lec 6 Sample: Input & Output of Feet and Inches (p. 9)',
+        titleAr: 'مثال المحاضرة 6 الرسمي: قراءة وطباعة القدم والبوصة (ص 9)',
         code: `#include <iostream>
 using namespace std;
 
@@ -499,61 +594,65 @@ int main() {
 }`,
         stdin: '23 7',
         sampleOutput: `Enter feet and inches: Feet = 23\nInches = 7`,
-        noteEn: 'Because `cin >>` skips spaces and newlines, typing `23 7` on one line or two separate lines gives the exact same result.',
-        noteAr: 'بما أن `cin >>` يتخطى المسافات والأسطر، إدخال `23 7` في سطر واحد أو سطرين يعطي نفس النتيجة تمامًا.',
+        noteEn: 'Typing `23 7` separated by a space OR pressing Enter between them works identically!',
+        noteAr: 'إدخال `23 7` بمسافة بينهما أو على سطرين يعطي نفس النتيجة تمامًا!',
       },
     ],
     keyPointsEn: [
-      'Always use `cin >> a >> b;` (NEVER `cin >> a, b;` and NEVER `cin << a;`).',
-      'Anything inside quotes (`"feet"`) prints literally as text; without quotes (`feet`) prints the variable\'s **stored value**!',
+      'Always chain reads with `>>`: **`cin >> a >> b;`** (NEVER `cin >> a, b;` or `cin << a;`).',
+      'Print a clear prompt (`cout << "Enter ...";`) BEFORE every `cin >>`.',
     ],
     keyPointsAr: [
-      'اكتب دائمًا `cin >> a >> b;` (ممنوع `cin >> a, b;` وممنوع `cin << a;`).',
-      'أي شيء داخل علامتي تنصيص (`"feet"`) يُطبع كنص حرفي، وبدون تنصيص (`feet`) تُطبع **قيمة المتغير**!',
+      'اربط المتغيرات دائمًا بـ `>>`: **`cin >> a >> b;`** (ممنوع `cin >> a, b;` وممنوع `cin << a;`).',
+      'اطبع رسالة إرشادية بـ `cout <<` قبل `cin >>` ليعرف المستخدم ماذا يدخل.',
     ],
   },
   {
     number: '3.2',
-    titleEn: 'From Algorithm to Complete IPO Program (Feet & Inches → cm + Lab 06)',
-    titleAr: 'من الخوارزمية إلى برنامج IPO كامل (تحويل القدم والبوصة لسم + تطبيقات Lab 06)',
+    titleEn: 'From Algorithm to Complete IPO Program (Convert Length + Lab 06)',
+    titleAr: 'من الخوارزمية إلى برنامج IPO كامل (تحويل الطول + تطبيقات Lab 06)',
     sourceRef: 'Lec 6 (pp. 11–12) · Lab 06',
     summaryEn:
-      'Every introductory C++ program follows the **IPO (Input → Process → Output)** pattern: solve a sample case by hand first, declare named constants for fixed conversion factors, read inputs, compute step-by-step, and print clear results.',
+      'Solve real problems using **IPO (Input → Process → Output)**: test a sample by hand first, lock conversion constants with `const`, then translate each algorithm step cleanly into C++.',
     summaryAr:
-      'أي برنامج C++ عملي يتبع نمط **IPO (إدخال ← معالجة ← إخراج)**: احل مثالًا يدويًا أولًا، عرّف الثوابت (`const`) لعوامل التحويل، اقرأ المدخلات، احسب الناتج، ثم اطبع المخرجات بوضوح.',
-    paragraphsEn: [
-      '**Official Lec 6 Worked Example — Convert Length (Feet & Inches → Centimeters):**\n• **Input:** `feet` and `inches` (whole `int` numbers).\n• **Output:** Length in `centimeters` (`double`).\n• **Known Facts (Named Constants):** `INCHES_PER_FOOT = 12` (`const int`) and `CENTIMETERS_PER_INCH = 2.54` (`const double`).\n• **Hand Verification (`15 ft 7 in`):** `totalInches = 12 × 15 + 7 = 187`, then `centimeters = 2.54 × 187 = 474.98 cm`!',
-      '**Two Classic Lab 06 IPO Patterns:**\n1. **Average of 3 Marks:** Store average in a `double` and divide by **`3.0`** (NOT `3`!): `double avg = (a + b + c) / 3.0;` so integer division doesn\'t throw away the decimals.\n2. **Minutes to Hours & Remaining Minutes:** Use `/` for whole hours (`135 / 60 = 2`) and `%` for leftover minutes (`135 % 60 = 15`)!',
-    ],
-    paragraphsAr: [
-      '**مثال المحاضرة 6 الكامل — تحويل الطول من قدم وبوصة إلى سنتيمتر:**\n• **المدخلات:** `feet` و `inches` (أعداد صحيحة `int`).\n• **المخرجات:** الطول بالسنتيمتر `centimeters` (`double`).\n• **الثوابت المسمّاة (`const`):** `INCHES_PER_FOOT = 12` و `CENTIMETERS_PER_INCH = 2.54`.\n• **التحقق اليدوي (`15 ft 7 in`):** `totalInches = 12 × 15 + 7 = 187`، ثم `centimeters = 2.54 × 187 = 474.98 cm`!',
-      '**تطبيقان أساسيان من Lab 06:**\n1. **متوسط 3 درجات:** خزّن المتوسط في `double` واقسم على **`3.0`** (وليس `3`!): `double avg = (a + b + c) / 3.0;` لمنع حذف الكسور.\n2. **تحويل الدقائق إلى ساعات ودقائق متبقية:** نستخدم `/` للساعات الكاملة (`135 / 60 = 2`) و `%` للدقائق المتبقية (`135 % 60 = 15`)!',
+      'صمّم برامجك بمنهجية **IPO (إدخال ← معالجة ← إخراج)**: احسب مثالًا يدويًا أولًا، عرّف الثوابت بـ `const`، ثم حوّل كل خطوة في الخوارزمية إلى سطر C++.',
+    cardGrids: [
+      {
+        titleEn: 'Official Lec 6 Worked Example Blueprint: Feet & Inches → cm (Matching p. 12)',
+        titleAr: 'خطة مثال المحاضرة 6 الرسمي: تحويل القدم والبوصة لسم (مطابق لـ ص 12)',
+        columns: 3,
+        cards: [
+          { badge: 'INPUT', color: 'cyan', titleEn: 'Whole Numbers', titleAr: 'المدخلات', bodyEn: '`feet` and `inches` (`int`).', bodyAr: '`feet` و `inches` (`int`).' },
+          { badge: 'OUTPUT', color: 'emerald', titleEn: 'Centimeters', titleAr: 'المخرجات', bodyEn: '`centimeters` (`double`).', bodyAr: '`centimeters` (`double`).' },
+          { badge: 'FACTS & HAND CHECK', color: 'amber', titleEn: '`15 ft 7 in` → `474.98 cm`', titleAr: 'الثوابت والتحقق اليدوي', bodyEn: '`1 ft = 12 in`, `1 in = 2.54 cm` → `12×15 + 7 = 187 in` → `2.54 × 187 =` **`474.98 cm`**.', bodyAr: '`1 ft = 12 in` و `1 in = 2.54 cm` ← `12×15 + 7 = 187` ← `2.54 × 187 =` **`474.98 cm`**.' },
+        ],
+      },
     ],
     tables: [
       {
-        captionEn: 'Algorithm-to-C++ Mapping for Convert Length (Official Lec 6, p. 11)',
-        captionAr: 'ربط خطوات الخوارزمية بجُمل C++ في برنامج تحويل الطول (المحاضرة 6 — ص 11)',
-        headersEn: ['Algorithm Stage', 'C++ Statements'],
-        headersAr: ['مرحلة الخوارزمية', 'جُمل C++ المقابلة'],
+        captionEn: 'Algorithm-to-C++ Step Mapping (Official Lec 6, p. 11)',
+        captionAr: 'تحويل خطوات الخوارزمية إلى جُمل C++ (المحاضرة 6 — ص 11)',
+        headersEn: ['Algorithm Step', 'C++ Statement'],
+        headersAr: ['خطوة الخوارزمية', 'جملة C++ المقابلة'],
         monoCols: [1],
         rowsEn: [
           ['1. Get length (Input)', 'cin >> feet >> inches;'],
-          ['2. Convert to total inches (Process)', 'totalInches = INCHES_PER_FOOT * feet + inches;'],
-          ['3. Convert to centimeters (Process)', 'centimeters = CENTIMETERS_PER_INCH * totalInches;'],
-          ['4. Output centimeters (Output)', 'cout << "Centimeters = " << centimeters << endl;'],
+          ['2. Convert to total inches', 'totalInches = INCHES_PER_FOOT * feet + inches;'],
+          ['3. Convert to centimeters', 'centimeters = CENTIMETERS_PER_INCH * totalInches;'],
+          ['4. Output result', 'cout << "Centimeters = " << centimeters << endl;'],
         ],
         rowsAr: [
-          ['1. قراءة الطول (إدخال)', 'cin >> feet >> inches;'],
-          ['2. التحويل لإجمالي البوصات (معالجة)', 'totalInches = INCHES_PER_FOOT * feet + inches;'],
-          ['3. التحويل لسنتيمتر (معالجة)', 'centimeters = CENTIMETERS_PER_INCH * totalInches;'],
-          ['4. طباعة الناتج (إخراج)', 'cout << "Centimeters = " << centimeters << endl;'],
+          ['1. قراءة الطول', 'cin >> feet >> inches;'],
+          ['2. التحويل لإجمالي البوصات', 'totalInches = INCHES_PER_FOOT * feet + inches;'],
+          ['3. التحويل لسنتيمتر', 'centimeters = CENTIMETERS_PER_INCH * totalInches;'],
+          ['4. طباعة الناتج', 'cout << "Centimeters = " << centimeters << endl;'],
         ],
       },
     ],
     codeExamples: [
       {
         titleEn: 'Complete Runnable Lec 6 Program: Feet & Inches → Centimeters',
-        titleAr: 'برنامج المحاضرة 6 الكامل: تحويل القدم والبوصة إلى سنتيمتر',
+        titleAr: 'برنامج المحاضرة 6 الكامل: القدم والبوصة إلى سنتيمتر',
         code: `#include <iostream>
 using namespace std;
 
@@ -572,12 +671,12 @@ int main() {
 }`,
         stdin: '15 7',
         sampleOutput: `Total inches = 187\nCentimeters = 474.98`,
-        noteEn: 'Watch the Lab 06 Debug Trap: writing `totalInches = feet + inches * 12;` compiles cleanly (Logic Error!) because it multiplies inches by 12 instead of feet!',
-        noteAr: 'انتبه لفخ Lab 06: كتابة `totalInches = feet + inches * 12;` تُترجم بدون خطأ لكنها **خطأ منطقي** لأنها ضربت البوصات في 12 بدل الأقدام!',
+        noteEn: 'Lab 06 Debug Trap: `feet + inches * 12` compiles cleanly (Logic Error!) because it multiplies inches by 12 instead of feet!',
+        noteAr: 'فخ Lab 06: كتابة `feet + inches * 12` خطأ منطقي صامت لأنها تضرب البوصة في 12 بدل القدم!',
       },
       {
-        titleEn: 'Lab 06 Challenge: Minutes to Hours & Leftover Minutes',
-        titleAr: 'تطبيق Lab 06: تحويل الدقائق إلى ساعات ودقائق متبقية',
+        titleEn: 'Lab 06 Challenge: Minutes → Hours & Leftover Minutes (`/` and `%`)',
+        titleAr: 'تطبيق Lab 06: تحويل الدقائق إلى ساعات ودقائق متبقية (`/` و `%`)',
         code: `#include <iostream>
 using namespace std;
 
@@ -593,69 +692,76 @@ int main() {
 }`,
         stdin: '135',
         sampleOutput: `2 hr 15 min`,
-        noteEn: 'Integer `/` gives whole hours (`135 / 60 = 2`), and `%` gives remaining minutes (`135 % 60 = 15`).',
-        noteAr: 'القسمة الصحيحة `/` تعطي الساعات الكاملة (`135 / 60 = 2`) وباقي القسمة `%` يعطي الدقائق المتبقية (`135 % 60 = 15`).',
+        noteEn: 'Also in Lab 06: for Average of 3 Marks, always write `(a + b + c) / 3.0` (NOT `/ 3`)!',
+        noteAr: 'وفي Lab 06 أيضًا: لمتوسط 3 درجات اكتب دائمًا `(a + b + c) / 3.0` (وليس `/ 3`)!',
       },
     ],
     keyPointsEn: [
-      'Always test your program against a **hand-calculated** sample (`15 ft 7 in → 187 in → 474.98 cm`) to catch logic errors immediately.',
-      'Use `const` for fixed magic numbers (`2.54`, `12`, `60`) so your code is self-documenting and impossible to break accidentally.',
+      'Hand-test every IPO program (`15 ft 7 in → 474.98 cm`) to catch logic errors immediately.',
+      'Use `const` for fixed conversion factors (`12`, `2.54`, `60`).',
     ],
     keyPointsAr: [
-      'اختبر برنامجك دائمًا على **مثال محسوب يدويًا** (`15 ft 7 in → 187 in → 474.98 cm`) لاكتشاف أي خطأ منطقي فورًا.',
-      'استخدم `const` للأرقام الثابتة (`2.54`, `12`, `60`) لجعل الكود واضحًا ومحميًا من التعديل الخطأ.',
+      'اختبر برنامجك دائمًا على مثال محسوب يدويًا (`15 ft 7 in → 474.98 cm`) لكشف الأخطاء المنطقية.',
+      'استخدم `const` لكل عوامل التحويل الثابتة (`12`, `2.54`, `60`).',
     ],
   },
   {
     number: '3.3',
     titleEn: 'Classic Pattern: Swapping Two Variables (With & Without temp)',
-    titleAr: 'النمط الكلاسيكي: تبديل قيم متغيرين (باستخدام `temp` وبدونه)',
+    titleAr: 'النمط الكلاسيكي: تبديل قيم متغيرين (بـ `temp` وبدونه)',
     sourceRef: 'Lab 05 (Trace 1)',
     summaryEn:
-      'Writing `a = b; b = a;` FAILS because the first line overwrites `a` forever! To swap two variables safely, either save `a` in a third `temp` variable first (3 lines), or use Lab 05\'s arithmetic trick (`x = x + y; y = x - y; x = x - y;`).',
+      'Writing `a = b; b = a;` FAILS because line 1 destroys `a`! Swap safely using a third variable `temp` (best for all types) or Lab 05\'s arithmetic trick without `temp`.',
     summaryAr:
-      'كتابة `a = b; b = a;` **تفشل** لأن السطر الأول يمسح قيمة `a` الأصلية للأبد! لتبديل متغيرين بشكل سليم نستخدم متغيرًا ثالثًا مؤقتًا `temp` (3 سطور)، أو الطريقة الحسابية من Lab 05 بدون متغير ثالث (`x = x + y; y = x - y; x = x - y;`).',
-    paragraphsEn: [
-      'Suppose `a = 5` and `b = 9`. If you naively write `a = b; b = a;`, after line 1 BOTH `a` and `b` equal `9`—the original `5` is lost forever! The standard, safest solution in C++ (works for `int`, `double`, `char`, `string`, everything) is the **3-step `temp` swap**: `int temp = a; a = b; b = temp;`.',
-      'Lab 05 (Trace 1) also teaches the clever **no-`temp` arithmetic swap** for integers: `x = x + y; y = x - y; x = x - y;`. Trace it carefully in the table below—it\'s a favorite Output-Prediction question on quizzes!',
-    ],
-    paragraphsAr: [
-      'تخيّل أن `a = 5` و `b = 9`. لو كتبت `a = b; b = a;`، بعد السطر الأول ستصبح `a = 9` و `b = 9` وتضيع القيمة `5` للأبد! الحل القياسي والآمن (ويعمل مع كل الأنواع `int`, `double`, `char`, `string`) هو استخدام متغير مؤقت **`temp`**: `int temp = a; a = b; b = temp;`.',
-      'كما يعرض Lab 05 (Trace 1) طريقة **التبديل الحسابي بدون متغير ثالث** للأعداد: `x = x + y; y = x - y; x = x - y;` — تتبعها بدقة في الجدول التالي لأنها تأتي كثيرًا في أسئلة توقع الـ Output!',
-    ],
+      'كتابة `a = b; b = a;` **تفشل** لأن السطر الأول يمسح `a` للأبد! بدّل بأمان باستخدام متغير ثالث `temp` (الأفضل لكل الأنواع) أو بالطريقة الحسابية من Lab 05.',
     analogy: {
       titleEn: 'Two Cups of Juice Analogy',
       titleAr: 'تشبيه كوبايتي العصير',
       textEn:
-        'You hold a cup of Orange Juice (`a`) and a cup of Apple Juice (`b`) and want to swap them. You can\'t pour `b` directly into `a` without spilling `a`—you grab an **empty third cup (`temp`)**, pour `a` into `temp`, pour `b` into `a`, then pour `temp` into `b`!',
+        'To swap Orange Juice (`a`) and Apple Juice (`b`), grab an **empty third cup (`temp`)**: pour `a → temp`, pour `b → a`, pour `temp → b`!',
       textAr:
-        'معاك كوباية عصير برتقال (`a`) وكوباية عصير تفاح (`b`) وعايز تبدّلهم. ما ينفعش تصب `b` في `a` وإلا هتتلخبط وتضيع `a` — لازم تجيب **كوباية فاضية ثالثة (`temp`)**، تصب `a` في `temp`، ثم `b` في `a`، ثم `temp` في `b`!',
+        'لتبديل كوباية برتقال (`a`) بكوباية تفاح (`b`)، نحتاج **كوباية فاضية ثالثة (`temp`)**: صب `a ← temp`، ثم `b ← a`، ثم `temp ← b`!',
     },
-    tables: [
+    comparisons: [
       {
-        captionEn: 'Step-by-Step Trace: Arithmetic Swap Without Third Variable (`x = 5, y = 9` — Lab 05)',
-        captionAr: 'جدول تتبع التبديل الحسابي بدون متغير ثالث (`x = 5, y = 9` — Lab 05)',
-        headersEn: ['Step / Statement', 'x', 'y', 'Calculation'],
-        headersAr: ['السطر المنفّذ', 'x', 'y', 'الحساب'],
-        monoCols: [0, 1, 2],
-        rowsEn: [
-          ['Initial values', '5', '9', 'Start state'],
-          ['x = x + y;', '14', '9', '`5 + 9 = 14` (`x` now holds the sum)'],
-          ['y = x - y;', '14', '5', '`14 - 9 = 5` (`y` gets original `x`!)'],
-          ['x = x - y;', '9', '5', '`14 - 5 = 9` (`x` gets original `y`!)'],
-        ],
-        rowsAr: [
-          ['القيم الابتدائية', '5', '9', 'بداية التتبع'],
-          ['x = x + y;', '14', '9', '`5 + 9 = 14` (`x` تحمل المجموع مؤقتًا)'],
-          ['y = x - y;', '14', '5', '`14 - 9 = 5` (`y` أخذت قيمة `x` الأصلية!)'],
-          ['x = x - y;', '9', '5', '`14 - 5 = 9` (`x` أخذت قيمة `y` الأصلية!)'],
-        ],
+        captionEn: 'Two Valid Ways to Swap `a` and `b`',
+        captionAr: 'الطريقتان الصحيحتان لتبديل متغيرين',
+        left: {
+          badge: '★ RECOMMENDED',
+          accent: 'emerald',
+          titleEn: 'With `temp` Variable',
+          titleAr: 'باستخدام متغير ثالث (`temp`) ★',
+          pointsEn: [
+            'Works for **EVERY type** (`int`, `double`, `char`, `string`).',
+            'Crystal clear & zero overflow risk.',
+          ],
+          pointsAr: [
+            'تعمل مع **كل أنواع البيانات** (`int`, `double`, `char`, `string`).',
+            'واضحة جدًا وآمنة تمامًا بدون خطر Overflow.',
+          ],
+          code: `int temp = a;\na = b;\nb = temp;`,
+        },
+        right: {
+          badge: 'LAB 05 TRICK',
+          accent: 'amber',
+          titleEn: 'Arithmetic Swap (No `temp`)',
+          titleAr: 'التبديل الحسابي (بدون `temp`)',
+          pointsEn: [
+            'Uses `+` and `-` on numeric variables only.',
+            'Favorite Trace-the-Output quiz question (`5, 9 → 14, 9 → 14, 5 → 9, 5`)!',
+          ],
+          pointsAr: [
+            'تعمل مع الأعداد فقط عبر `+` و `-`.',
+            'مشهورة جدًا في أسئلة تتبع الكود (`5, 9 → 14, 9 → 14, 5 → 9, 5`)!',
+          ],
+          code: `x = x + y;\ny = x - y;\nx = x - y;`,
+        },
       },
     ],
     codeExamples: [
       {
-        titleEn: 'Both Swap Patterns Side-by-Side (Runnable)',
-        titleAr: 'طريقتا التبديل معًا (بـ `temp` وبدونه)',
+        titleEn: 'Both Swap Patterns Live Demo (Runnable)',
+        titleAr: 'تجربة طريقتي التبديل معًا',
         code: `#include <iostream>
 using namespace std;
 
@@ -674,17 +780,15 @@ int main() {
     return 0;
 }`,
         sampleOutput: `With temp: 9 5\nNo temp: 9 5`,
-        noteEn: 'In real software engineering, prefer the `temp` swap—it works for every type and never risks integer overflow!',
-        noteAr: 'في البرمجة العملية نفضّل طريقة `temp` لأنها أوضح وتعمل مع كل أنواع البيانات ولا تخشى من الـ Overflow.',
       },
     ],
     keyPointsEn: [
-      'Always memorize the exact 3-line `temp` cycle: `temp = a; a = b; b = temp;` (notice the diagonal pattern!).',
-      'Watch out for `a = b; b = a;` in Debug challenges—it always leaves both variables equal to `b`.',
+      'Memorize the diagonal `temp` cycle: `temp = a; a = b; b = temp;`.',
+      'Watch out for buggy `a = b; b = a;`—it leaves BOTH variables equal to `b`!',
     ],
     keyPointsAr: [
-      'احفظ الدائرة الثلاثية للتبديل: `temp = a; a = b; b = temp;`.',
-      'انتبه لخطأ `a = b; b = a;` في أسئلة تصليح الأخطاء — يجعل المتغيرين بنفس قيمة `b`!',
+      'احفظ الدائرة الثلاثية: `temp = a; a = b; b = temp;`.',
+      'انتبه للكود الخاطئ `a = b; b = a;` — يجعل المتغيرين بنفس قيمة `b`!',
     ],
   },
 ];
@@ -696,46 +800,67 @@ export const CPP4_SECTIONS: ModuleSection[] = [
     titleAr: 'المعاملات الحسابية، فخ القسمة الصحيحة، والتعبيرات المختلطة',
     sourceRef: 'Lec 6 (pp. 4–5) · Lab 06',
     summaryEn:
-      'C++ provides 5 arithmetic operators (`+`, `-`, `*`, `/`, `%`). The #1 exam trap in C++ is **Integer Division**: when BOTH operands of `/` are `int`, C++ **truncates (drops)** the entire fractional part (`7 / 2 = 3`, `2 / 3 = 0`)!',
+      'The #1 C++ exam trap is **Integer Division**: when BOTH operands of `/` are `int`, C++ **drops the entire fraction** (`7 / 2 = 3`, `2 / 3 = 0`)—and in mixed expressions like `6 / 4 + 3.9`, integer division happens FIRST (`1 + 3.9 = 4.9`)!',
     summaryAr:
-      'توفّر C++ خمسة معاملات حسابية (`+`, `-`, `*`, `/`, `%`). أشهر فخ امتحاني في المنهج هو **القسمة الصحيحة (`Integer Division`)**: عندما يكون طرفا القسمة `/` من نوع `int`، تقوم C++ **بحذف الكسر تمامًا بدون تقريب** (`7 / 2 = 3` و `2 / 3 = 0`)!',
-    paragraphsEn: [
-      '**Integer Division vs Floating-Point Division (Lec 6 p. 4):** If BOTH operands of `/` are integers, the result is an integer with the fraction **discarded** (NOT rounded! `9 / 5 = 1`, NOT `2`; `2 / 3 = 0`). If **at least ONE** operand is `double`/`float` (`7.0 / 2`, `7 / 2.0`, or `7.0 / 2.0`), C++ promotes the other operand and produces a `double` (`3.5`).',
-      '**Modulus (`%` — Remainder Operator):** Gives the integer remainder after division (`7 % 2 = 1`, `25 % 7 = 4`, `10 % 5 = 0`). **Strict Rule:** `%` works **ONLY with integers**—writing `7.5 % 2` is a **compile error**! Common uses: checking even/odd (`n % 2 == 0`), extracting the last digit (`n % 10`), and wrapping time (`mins % 60`).',
-      '**Mixed-Type Expressions (Lec 6 p. 5):** C++ evaluates ONE operator at a time according to precedence—promotion happens **at each operation**, NOT globally at the start! Look at the famous Lec 6 example **`6 / 4 + 3.9`**:\n1. First evaluate `6 / 4` → BOTH are `int` → **`1`** (NOT `1.5`!).\n2. Next evaluate `1 + 3.9` → mixed `int + double` → `1` promotes to `1.0` → **`4.9`** (NOT `5.4`!).\nSimilarly: `5.4 * 2 - 13.6 + 18 / 2` → `10.8 - 13.6 + 9` → **`6.2`**.',
-      '**Type Casting (Avoiding Truncation):** When dividing two `int` variables like `sum` and `count`, cast one operand to `double` using `static_cast<double>(sum) / count` or `(double)sum / count`, or divide by a floating literal like `sum / 6.0`.',
-    ],
-    paragraphsAr: [
-      '**القسمة الصحيحة ضد العشرية (محاضرة 6 ص 4):** إذا كان طرفا `/` من نوع `int`، يُحذف الكسر نهائيًا **بدون تقريب** (`9 / 5 = 1` وليس `2`؛ `2 / 3 = 0`). أما إذا كان **أحد الطرفين على الأقل** عشريًا (`7.0 / 2` أو `7 / 2.0`)، يترقى الطرف الآخر وتكون النتيجة `double` (`3.5`).',
-      '**باقي القسمة (`%` — Modulus):** يعطي باقي القسمة الصحيحة (`7 % 2 = 1`، `25 % 7 = 4`). **شرط صارم:** يعمل `%` **مع الأعداد الصحيحة فقط** — كتابة `7.5 % 2` خطأ ترجمة! استخداماته الأشهر: معرفة الزوجي/الفردي (`n % 2 == 0`)، استخراج آخر خانة (`n % 10`)، وحساب الدقائق المتبقية (`mins % 60`).',
-      '**التعبيرات المختلطة (`Mixed Expressions` — محاضرة 6 ص 5):** C++ تحسب كل عملية لوحدها حسب الأولوية! انظر لأشهر سؤال في المحاضرة **`6 / 4 + 3.9`**:\n1. أولًا نحسب `6 / 4` ← الطرفان `int` ← الناتج **`1`** (وليس `1.5`!).\n2. ثانيًا نحسب `1 + 3.9` ← `int + double` ← تترقى `1` إلى `1.0` ← الناتج **`4.9`** (وليس `5.4`!).\nومثال آخر: `5.4 * 2 - 13.6 + 18 / 2` ← `10.8 - 13.6 + 9` ← **`6.2`**.',
-      '**التحويل الصريح للنوع (`Type Casting`):** عند قسمة متغيرين `int` مثل `sum` و `count`، حوّل أحدهما بـ `static_cast<double>(sum) / count` أو `(double)sum / count` أو اقسم على `6.0` بدل `6`.',
-    ],
+      'أشهر فخ في امتحانات C++ هو **القسمة الصحيحة**: إذا كان طرفا `/` من نوع `int` يُحذف الكسر تمامًا بدون تقريب (`7 / 2 = 3` و `2 / 3 = 0`) — وفي `6 / 4 + 3.9` تحدث القسمة الصحيحة أولًا فتصبح `1 + 3.9 = 4.9`!',
     tables: [
       {
-        captionEn: 'The 5 C++ Arithmetic Operators (Official Lec 6, p. 4)',
-        captionAr: 'المعاملات الحسابية الخمسة في C++ (المحاضرة 6 — ص 4)',
-        headersEn: ['Operator', 'Meaning', 'Examples & Results'],
-        headersAr: ['المعامل', 'المعنى', 'أمثلة ونتائج'],
+        captionEn: 'The 5 Arithmetic Operators (Official Lec 6, p. 4)',
+        captionAr: 'المعاملات الحسابية الخمسة (المحاضرة 6 — ص 4)',
+        headersEn: ['Operator', 'Meaning', 'Official Examples'],
+        headersAr: ['المعامل', 'المعنى', 'أمثلة المحاضرة'],
         monoCols: [0, 2],
         rowsEn: [
-          ['+  -  *', 'Add, Subtract, Multiply', '7 * 2 → 14 · 2 + 3.5 → 5.5'],
-          ['/ (int / int)', 'Integer division (drops fraction)', '7 / 2 → 3 · 2 / 3 → 0 · 17 / 5 → 3'],
-          ['/ (double)', 'Floating-point division (keeps fraction)', '7.0 / 2 → 3.5 · 7 / 2.0 → 3.5'],
-          ['%', 'Remainder / Modulus (integers ONLY!)', '7 % 2 → 1 · 17 % 5 → 2 · 25 % 7 → 4'],
+          ['+  -  *', 'Add, subtract, multiply', '7 * 2 → 14 · 2 + 3.5 → 5.5'],
+          ['/ (int / int)', 'Integer division (truncates fraction)', '7 / 2 → 3 · 2 / 3 → 0 · 17 / 5 → 3'],
+          ['/ (double)', 'Floating division (keeps fraction)', '7.0 / 2 → 3.5 · 7 / 2.0 → 3.5'],
+          ['%', 'Remainder / Modulus (**integers ONLY**)', '7 % 2 → 1 · 17 % 5 → 2 · 25 % 7 → 4'],
         ],
         rowsAr: [
           ['+  -  *', 'الجمع، الطرح، الضرب', '7 * 2 → 14 · 2 + 3.5 → 5.5'],
-          ['/ (int / int)', 'قسمة صحيحة (تحذف الكسر تمامًا)', '7 / 2 → 3 · 2 / 3 → 0 · 17 / 5 → 3'],
+          ['/ (int / int)', 'قسمة صحيحة (تحذف الكسر نهائيًا)', '7 / 2 → 3 · 2 / 3 → 0 · 17 / 5 → 3'],
           ['/ (double)', 'قسمة عشرية (تحتفظ بالكسر)', '7.0 / 2 → 3.5 · 7 / 2.0 → 3.5'],
-          ['%', 'باقي القسمة (للأعداد الصحيحة فقط!)', '7 % 2 → 1 · 17 % 5 → 2 · 25 % 7 → 4'],
+          ['%', 'باقي القسمة (**للأعداد الصحيحة فقط**)', '7 % 2 → 1 · 17 % 5 → 2 · 25 % 7 → 4'],
+        ],
+      },
+    ],
+    cardGrids: [
+      {
+        titleEn: '3 High-Frequency Exam Traps on Arithmetic (Lec 6 pp. 4–5)',
+        titleAr: '3 فخاخ امتحانية متكررة في العمليات الحسابية',
+        columns: 3,
+        cards: [
+          {
+            badge: 'TRAP 1',
+            color: 'rose',
+            titleEn: '`double x = 7 / 2;` → `3.0`!',
+            titleAr: '`double x = 7 / 2;` تعطي `3.0`!',
+            bodyEn: '`7 / 2` runs FIRST as `int / int = 3`, then converts to `3.0`. Fix: write `7.0 / 2` or `(double)sum / n`!',
+            bodyAr: '`7 / 2` تُحسب أولًا كقسمة صحيحة (`3`) قبل التخزين! الحل: اكتب `7.0 / 2` أو `(double)sum / n`.',
+          },
+          {
+            badge: 'TRAP 2',
+            color: 'amber',
+            titleEn: '`%` Works on Integers ONLY',
+            titleAr: 'معامل `%` للصحيح فقط',
+            bodyEn: '`7.5 % 2` is a **compile error**! Use `%` for even/odd (`n % 2 == 0`), last digit (`n % 10`), and minutes (`m % 60`).',
+            bodyAr: '`7.5 % 2` **خطأ ترجمة**! نستخدم `%` للزوجي/الفردي (`n % 2 == 0`) وآخر خانة (`n % 10`).',
+          },
+          {
+            badge: 'TRAP 3',
+            color: 'indigo',
+            titleEn: 'Mixed: `6 / 4 + 3.9` = `4.9`',
+            titleAr: 'المختلط: `6 / 4 + 3.9` = `4.9`',
+            bodyEn: 'Promotion happens ONE operator at a time: `6 / 4` → `1` (int!), then `1 + 3.9` → **`4.9`** (NOT `5.4`!).',
+            bodyAr: 'الترقية تحصل عند كل عملية لوحدها: `6 / 4` ← `1`، ثم `1 + 3.9` ← **`4.9`** (وليس `5.4`!).',
+          },
         ],
       },
     ],
     codeExamples: [
       {
-        titleEn: 'Integer Division, Modulus & Mixed Expressions Live Demo',
-        titleAr: 'تجربة القسمة الصحيحة وباقي القسمة والتعبيرات المختلطة',
+        titleEn: 'Integer Division, Modulus & Mixed Expressions Demo',
+        titleAr: 'تجربة القسمة الصحيحة والباقي والتعبيرات المختلطة',
         code: `#include <iostream>
 using namespace std;
 
@@ -747,42 +872,47 @@ int main() {
     return 0;
 }`,
         sampleOutput: `7 / 2 = 3\n7.0 / 2 = 3.5\n17 / 5 + 17 % 5 = 5\n6 / 4 + 3.9 = 4.9`,
-        noteEn: 'Checkpoint from Lec 7: `17 / 5 = 3` and `17 % 5 = 2`, so `3 + 2 = 5`!',
-        noteAr: 'سؤال اختبار المحاضرة: `17 / 5 = 3` و `17 % 5 = 2`، إذن المجموع `3 + 2 = 5`!',
+        noteEn: 'Lec 7 Checkpoint: `17 / 5 = 3` and `17 % 5 = 2`, so `3 + 2 = 5`!',
+        noteAr: 'اختبار المحاضرة 7: `17 / 5 = 3` و `17 % 5 = 2` ← المجموع `5`!',
       },
     ],
     keyPointsEn: [
-      '`double x = 7 / 2;` STILL stores **`3.0`** (NOT `3.5`) because `7 / 2` executes FIRST as `int / int = 3`, and only converts to `double` afterward!',
-      '`%` works ONLY on integers; `a % b` when `0 <= a < b` is simply `a` (e.g., `2 % 5 = 2`).',
+      'When both operands of `/` are `int`, the fraction is **truncated** (dropped, NOT rounded!).',
+      'Divide by `6.0` (or cast with `(double)`) whenever you need a decimal average.',
     ],
     keyPointsAr: [
-      'فخ شهير: `double x = 7 / 2;` تخزّن **`3.0`** (وليس `3.5`) لأن `7 / 2` تُحسب أولًا كقسمة صحيحة (`3`) قبل التخزين!',
-      'معامل `%` للأعداد الصحيحة فقط، وإذا كان المقسوم أصغر من المقسوم عليه مثل `2 % 5` فالناتج هو `2`.',
+      'عند قسمة `int / int` يُحذف الكسر **بدون تقريب** (`9 / 5 = 1`).',
+      'اقسم على `6.0` أو استخدم `(double)` دائمًا لحساب المتوسط العشري.',
     ],
   },
   {
     number: '4.2',
     titleEn: 'Order of Precedence, Associativity & Compound Assignment',
-    titleAr: 'أولوية العمليات الحسابية، اتجاه التجميع، ومعاملات الإسناد المركّب',
+    titleAr: 'أولوية العمليات الحسابية ومعاملات الإسناد المركّب',
     sourceRef: 'Lec 6 (pp. 5, 8)',
     summaryEn:
-      'C++ evaluates arithmetic in strict priority order: **(1) Parentheses `( )`**, **(2) `*`, `/`, `%`**, **(3) `+`, `-`**, resolving ties **Left → Right**. Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`) provides concise shorthand for updating a variable.',
+      'C++ evaluates expressions in strict priority order: **`( )`** → **`*  /  %`** → **`+  -`**, breaking ties **Left → Right**. Compound operators (`+=`, `-=`, `*=`, `/=`, `%=`) shorten updates cleanly.',
     summaryAr:
-      'تحسب C++ العمليات الحسابية بترتيب أولوية صارم: **(1) الأقواس `( )`**، **(2) الضرب والقسمة والباقي `*`, `/`, `%`**، **(3) الجمع والطرح `+`, `-`**، وعند التساوي في الأولوية ننفّذ من **اليسار لليمين**. وتوفّر معاملات الإسناد المركّب (`+=`, `-=`, `*=`, `/=`, `%=`) اختصارًا أنيقًا لتحديث المتغير.',
-    paragraphsEn: [
-      '**Step-by-Step Evaluation of Official Lec 6 Expression:** `3 * 7 - 6 + 2 * 5 / 4 + 6`\n1. Left-to-right `* / %`: `3 * 7 = 21` → `21 - 6 + 2 * 5 / 4 + 6`\n2. Next `*`: `2 * 5 = 10` → `21 - 6 + 10 / 4 + 6`\n3. Next `/` (integer!): `10 / 4 = 2` → `21 - 6 + 2 + 6`\n4. Left-to-right `+ -`: `21 - 6 = 15` → `15 + 2 = 17` → `17 + 6 = ` **`23`**!\nNotice how `10 / 4` became **`2`**, NOT `2.5`—if you did `5 / 4` first instead of left-to-right `2 * 5`, you would wrongly get `2 * 1 = 2` here by luck, or completely wrong answers on `3 * 5 / 4` (`15 / 4 = 3` vs `3 * 1 = 3` vs `5 / 2 * 2 = 4` vs `5 / 4 = 1`)!',
-      '**Compound Assignment Subtlety:** In `x *= y + 2;`, the ENTIRE right-hand side is evaluated first as if wrapped in parentheses: `x = x * (y + 2);` (NOT `x * y + 2`!).',
-    ],
-    paragraphsAr: [
-      '**تتبع مثال المحاضرة 6 الرسمي خطوة بخطوة:** `3 * 7 - 6 + 2 * 5 / 4 + 6`\n1. من اليسار لليمين لـ `* / %`: `3 * 7 = 21` ← `21 - 6 + 2 * 5 / 4 + 6`\n2. الضرب التالي: `2 * 5 = 10` ← `21 - 6 + 10 / 4 + 6`\n3. القسمة الصحيحة: `10 / 4 = 2` ← `21 - 6 + 2 + 6`\n4. الجمع والطرح من اليسار لليمين: `21 - 6 = 15` ← `15 + 2 = 17` ← `17 + 6 = ` **`23`**!',
-      '**ملاحظة ذكية في الإسناد المركّب:** جملة `x *= y + 2;` تعني `x = x * (y + 2);` (يُحسب الطرف الأيمن كاملًا أولًا ثم يُضرب في `x`).',
+      'أولوية العمليات الحسابية في C++ صارمة: **`( )`** ← **`*  /  %`** ← **`+  -`**، وعند التساوي نبدأ من **اليسار لليمين**. ومعاملات الإسناد المركّب (`+=`, `-=`, `*=`, `/=`, `%=`) تختصر التحديث.',
+    flows: [
+      {
+        titleEn: 'Arithmetic Operator Precedence Hierarchy (Lec 6, p. 5)',
+        titleAr: 'ترتيب أولوية العمليات الحسابية (المحاضرة 6 — ص 5)',
+        nodes: [
+          { badge: '1st (Highest)', color: 'rose', titleEn: 'Parentheses `( )`', titleAr: 'الأقواس `( )`', subEn: 'Innermost parentheses evaluated first.', subAr: 'الأقواس الداخلية تُحسب أولًا.' },
+          { badge: '2nd', color: 'amber', titleEn: 'Multiply / Div / Mod', titleAr: 'الضرب والقسمة والباقي', subEn: '`*`, `/`, `%` (Left → Right).', subAr: '`*`, `/`, `%` (من اليسار لليمين).' },
+          { badge: '3rd (Lowest)', color: 'cyan', titleEn: 'Add / Subtract', titleAr: 'الجمع والطرح', subEn: '`+`, `-` (Left → Right).', subAr: '`+`, `-` (من اليسار لليمين).' },
+        ],
+        footerNoteEn: 'Official Lec 6 Trace: `3 * 7 - 6 + 2 * 5 / 4 + 6` → `21 - 6 + 10 / 4 + 6` → `21 - 6 + 2 + 6` = **`23`**!',
+        footerNoteAr: 'تتبع المحاضرة 6 الرسمي: `3 * 7 - 6 + 2 * 5 / 4 + 6` ← `21 - 6 + 10 / 4 + 6` ← `21 - 6 + 2 + 6` = **`23`**!',
+      },
     ],
     tables: [
       {
-        captionEn: 'Compound Assignment Operators Table (Starting from `x = 10, y = 3` — Lec 6, p. 8)',
-        captionAr: 'جدول معاملات الإسناد المركّب (بافتراض `x = 10, y = 3` لكل صف مستقل — محاضرة 6 ص 8)',
-        headersEn: ['Statement', 'Equivalent To', 'Result (`x = 10, y = 3`)'],
-        headersAr: ['الجملة المختصرة', 'تكافئ', 'الناتج (`x = 10, y = 3`)'],
+        captionEn: 'Compound Assignment Operators Table (`x = 10, y = 3` — Official Lec 6, p. 8)',
+        captionAr: 'جدول معاملات الإسناد المركّب (`x = 10, y = 3` لكل صف — المحاضرة 6 ص 8)',
+        headersEn: ['Statement', 'Equivalent Means', 'Result (`x = 10, y = 3`)'],
+        headersAr: ['الجملة المختصرة', 'المعنى المكافئ', 'الناتج (`x = 10, y = 3`)'],
         monoCols: [0, 1, 2],
         rowsEn: [
           ['x += 5;', 'x = x + 5;', '15'],
@@ -802,8 +932,8 @@ int main() {
     ],
     codeExamples: [
       {
-        titleEn: 'Verifying Lec 6 Precedence Expression & Compound Assignment',
-        titleAr: 'التحقق من تعبير الأولويات والإسناد المركّب من محاضرة 6',
+        titleEn: 'Verify Lec 6 Precedence Expression & Compound Assignment',
+        titleAr: 'التحقق العملي من الأولويات والإسناد المركّب',
         code: `#include <iostream>
 using namespace std;
 
@@ -818,15 +948,17 @@ int main() {
     return 0;
 }`,
         sampleOutput: `23\n10 /= 3 -> 3\n10 %= 3 -> 1`,
+        noteEn: 'Note: `x *= y + 2;` evaluates the entire right side first: `x = x * (y + 2);`!',
+        noteAr: 'ملاحظة: `x *= y + 2;` تعني `x = x * (y + 2);` (الطرف الأيمن بالكامل أولًا)!',
       },
     ],
     keyPointsEn: [
-      'Precedence order: **`( )`** → **`*  /  %`** (Left → Right) → **`+  -`** (Left → Right).',
-      'When in doubt on a complex formula, add explicit parentheses `( )`—they make your intent unmistakable and cost zero runtime speed!',
+      'Same-level operators (`*`, `/`, `%` or `+`, `-`) ALWAYS run **Left → Right**.',
+      'Add explicit `( )` whenever a formula could be misread!',
     ],
     keyPointsAr: [
-      'ترتيب الأولوية: **`( )`** ← **`*  /  %`** (من اليسار لليمين) ← **`+  -`** (من اليسار لليمين).',
-      'عند كتابة معادلة معقدة، استخدم الأقواس `( )` دائمًا لتوضيح قصدك ومنع أي خطأ منطقي.',
+      'المعاملات المتساوية في الأولوية تُنفذ دائمًا من **اليسار لليمين**.',
+      'استخدم الأقواس `( )` دائمًا في المعادلات المعقدة لمنع أي خطأ منطقي.',
     ],
   },
   {
@@ -835,69 +967,82 @@ int main() {
     titleAr: 'الزيادة والنقصان: القبلي (`++x` / `--x`) ضد البعدي (`x++` / `x--`)',
     sourceRef: 'Lec 6 (p. 8) · Lec 7',
     summaryEn:
-      'Both `++x` and `x++` add `1` to `x` (and `--x`/`x--` subtract `1`). When written alone (`x++;`), they behave identically—the difference appears ONLY when used inside a larger expression: **Prefix changes FIRST then uses; Postfix uses FIRST then changes!**',
+      'Alone (`x++;`), prefix and postfix both simply add `1`. Inside an expression, remember 4 words: **Prefix = Change FIRST, then use · Postfix = Use FIRST, then change!**',
     summaryAr:
-      'كل من `++x` و `x++` يزيد `x` بمقدار `1` (و `--x` و `x--` ينقص `1`). عندما تُكتب منفردةً (`x++;`) لا يوجد فرق، ويظهر الفرق فقط داخل تعبير أكبر: **القبلي (`++x`) يغيّر أولًا ثم يستخدم؛ البعدي (`x++`) يستخدم القيمة القديمة أولًا ثم يغيّر!**',
-    paragraphsEn: [
-      '**Trace the Official Lec 6 & Lec 7 Examples:**\n• Example 1: `int x = 5; int y = x++; int z = ++x;`\n  - Line 1: `x = 5`.\n  - Line 2 (`y = x++`, Postfix): use OLD `x` (`5`) for `y` (`y = 5`), THEN increment `x` (`x = 6`).\n  - Line 3 (`z = ++x`, Prefix): increment `x` FIRST (`x = 7`), THEN use NEW `x` (`7`) for `z` (`z = 7`).\n  - Final values: **`x = 7, y = 5, z = 7`**!\n• Example 2 (Lec 7 Checkpoint): `int x = 5; int y = x++ + 2;` → Postfix uses `5`, so `y = 5 + 2 = 7`, then `x` becomes `6` ⇒ **`x = 6, y = 7`**!',
-    ],
-    paragraphsAr: [
-      '**تتبع أمثلة المحاضرة 6 و 7 الرسمية:**\n• مثال 1: `int x = 5; int y = x++; int z = ++x;`\n  - السطر 1: `x = 5`.\n  - السطر 2 (`y = x++` — بعدي): نستخدم القيمة القديمة `5` لـ `y` (`y = 5`)، ثم نزيد `x` لتصبح `6`.\n  - السطر 3 (`z = ++x` — قبلي): نزيد `x` أولًا لتصبح `7`، ثم نعطيها لـ `z` (`z = 7`).\n  - القيم النهائية: **`x = 7, y = 5, z = 7`**!\n• مثال 2 (سؤال اختبار محاضرة 7): `int x = 5; int y = x++ + 2;` ← نستخدم `5` فيصبح `y = 5 + 2 = 7` ثم تصبح `x = 6` ⇒ **`x = 6, y = 7`**!',
-    ],
-    tables: [
+      'كجملة منفردة (`x++;`) لا يوجد فرق. أما داخل تعبير فاحفظ القاعدة الذهبية: **القبلي (`++x`) يغيّر أولًا ثم يستخدم · البعدي (`x++`) يستخدم القديمة أولًا ثم يغيّر!**',
+    comparisons: [
       {
-        captionEn: 'Prefix vs Postfix Side-by-Side (Lec 6, p. 8)',
-        captionAr: 'مقارنة الزيادة والنقصان القبلية والبعدية (المحاضرة 6 — ص 8)',
-        headersEn: ['Form', 'Rule', 'Starting `x = 5`', 'Resulting `y`', 'Resulting `x`'],
-        headersAr: ['الصيغة', 'القاعدة', 'البداية `x = 5`', 'قيمة `y`', 'قيمة `x` بعد التنفيذ'],
-        monoCols: [0, 2, 3, 4],
-        rowsEn: [
-          ['++x (Prefix)', '**Change first**, then use new value', 'y = ++x;', '6', '6'],
-          ['x++ (Postfix)', '**Use old value first**, then change', 'y = x++;', '5', '6'],
-          ['--x (Prefix)', '**Decrement first**, then use new value', 'y = --x;', '4', '4'],
-          ['x-- (Postfix)', '**Use old value first**, then decrement', 'y = x--;', '5', '4'],
-        ],
-        rowsAr: [
-          ['++x (قبلي)', '**غيّر أولًا** ثم استخدم القيمة الجديدة', 'y = ++x;', '6', '6'],
-          ['x++ (بعدي)', '**استخدم القديمة أولًا** ثم غيّر', 'y = x++;', '5', '6'],
-          ['--x (قبلي)', '**أنقص أولًا** ثم استخدم الجديدة', 'y = --x;', '4', '4'],
-          ['x-- (بعدي)', '**استخدم القديمة أولًا** ثم أنقص', 'y = x--;', '5', '4'],
-        ],
+        captionEn: 'Prefix vs Postfix Side-by-Side (Official Lec 6, p. 8)',
+        captionAr: 'مقارنة القبلي ضد البعدي (المحاضرة 6 — ص 8)',
+        left: {
+          badge: 'PREFIX',
+          accent: 'cyan',
+          titleEn: '`++x` / `--x`',
+          titleAr: 'القبلي (`++x` / `--x`)',
+          subtitleEn: 'Change FIRST, then use',
+          subtitleAr: 'غيّر أولًا ثم استخدم الجديدة',
+          pointsEn: [
+            'Updates `x` **before** its value is read.',
+            'Starting `x = 5`: `int y = ++x;` → `x = 6, y = 6`.',
+          ],
+          pointsAr: [
+            'يحدّث `x` **قبل** استخدام قيمتها في التعبير.',
+            'مع `x = 5`: جملة `int y = ++x;` ← `x = 6` و `y = 6`.',
+          ],
+        },
+        right: {
+          badge: 'POSTFIX',
+          accent: 'amber',
+          titleEn: '`x++` / `x--`',
+          titleAr: 'البعدي (`x++` / `x--`)',
+          subtitleEn: 'Use FIRST, then change',
+          subtitleAr: 'استخدم القديمة أولًا ثم غيّر',
+          pointsEn: [
+            'Uses the **old** value of `x`, then updates `x` afterward.',
+            'Starting `x = 5`: `int y = x++ + 2;` → `y = 7, x = 6` (Lec 7 Checkpoint!).',
+          ],
+          pointsAr: [
+            'يستخدم القيمة **القديمة** لـ `x` أولًا ثم يحدّثها بعدها.',
+            'مع `x = 5`: `int y = x++ + 2;` ← `y = 7` و `x = 6` (اختبار محاضرة 7!).',
+          ],
+        },
       },
     ],
     codeExamples: [
       {
-        titleEn: 'Official Prefix & Postfix Trace Demo',
-        titleAr: 'تجربة عملية للزيادة القبلية والبعدية',
+        titleEn: 'Official Lec 6 Trace: `y = x++;` then `z = ++x;`',
+        titleAr: 'مثال المحاضرة 6 الرسمي: `y = x++;` ثم `z = ++x;`',
         code: `#include <iostream>
 using namespace std;
 
 int main() {
     int x = 5;
-    int y = x++;
-    int z = ++x;
+    int y = x++; // y = 5, then x = 6
+    int z = ++x; // x = 7, then z = 7
     cout << "x=" << x << " y=" << y << " z=" << z << endl;
     return 0;
 }`,
         sampleOutput: `x=7 y=5 z=7`,
+        noteEn: 'Step 1: `y` gets old `5`, `x` becomes `6`. Step 2: `x` becomes `7` first, then `z` gets `7`!',
+        noteAr: 'خطوة 1: `y` تأخذ `5` القديمة وتصبح `x = 6`. خطوة 2: تزيد `x` إلى `7` أولًا ثم تأخذها `z`!',
       },
     ],
     callout: {
       labelEn: 'NEVER Write `i = i++;` (Lec 7 Watch-Out!)',
-      labelAr: 'تحذير مهم من محاضرة 7: إوعى تكتب `i = i++;`!',
+      labelAr: 'تحذير مهم من محاضرة 7: ممنوع كتابة `i = i++;`!',
       textEn:
-        'Writing `i = i++;` is undefined behavior in C++ and can leave `i` unchanged forever in a loop! Always write simply **`i++;`** or **`++i;`** or **`i += 1;`**.',
+        '`i = i++;` is **undefined behavior** in C++ and can leave `i` stuck forever! Always write simply **`i++;`** or **`++i;`**.',
       textAr:
-        'كتابة `i = i++;` سلوك غير معرّف (Undefined Behavior) في C++ وقد يوقف تحديث العداد تمامًا ويسبب حلقة لا نهائية! اكتب دائمًا **`i++;`** أو **`++i;`** فقط.',
+        'كتابة `i = i++;` سلوك غير معرّف (`Undefined Behavior`) وقد توقف العداد وتسبب حلقة لا نهائية! اكتب **`i++;`** أو **`++i;`** فقط.',
       variant: 'trap',
     },
     keyPointsEn: [
-      'Prefix (`++x`): **Change → Use**. Postfix (`x++`): **Use → Change**.',
-      'As a standalone statement (`x++;` vs `++x;`), both simply add `1` to `x`.',
+      'Prefix (`++x`): **Change → Use** · Postfix (`x++`): **Use → Change**.',
+      'Standalone `x++;` and `++x;` have the exact same effect (`x = x + 1`).',
     ],
     keyPointsAr: [
-      'القبلي (`++x`): **غيّر ← استخدم**. البعدي (`x++`): **استخدم ← غيّر**.',
-      'كجملة مستقلة (`x++;` أو `++x;`)، الاثنان يزيدان `x` بواحد فقط بدون فرق.',
+      'القبلي (`++x`): **غيّر ← استخدم** · البعدي (`x++`): **استخدم ← غيّر**.',
+      'كجملة مستقلة (`x++;` أو `++x;`)، الاثنان يزيدان `x` بمقدار 1 فقط.',
     ],
   },
 ];

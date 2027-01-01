@@ -83,6 +83,34 @@ export const DashboardView: React.FC<Props> = ({
             s.summaryAr.toLowerCase().includes(q) ||
             (s.paragraphsEn ?? []).some((p) => p.toLowerCase().includes(q)) ||
             (s.paragraphsAr ?? []).some((p) => p.toLowerCase().includes(q)) ||
+            (s.cardGrids ?? []).some((g) =>
+              g.cards.some(
+                (c) =>
+                  c.titleEn.toLowerCase().includes(q) ||
+                  c.titleAr.toLowerCase().includes(q) ||
+                  (c.bodyEn ?? '').toLowerCase().includes(q) ||
+                  (c.bodyAr ?? '').toLowerCase().includes(q)
+              )
+            ) ||
+            (s.comparisons ?? []).some(
+              (cmp) =>
+                cmp.left.titleEn.toLowerCase().includes(q) ||
+                cmp.left.titleAr.toLowerCase().includes(q) ||
+                cmp.right.titleEn.toLowerCase().includes(q) ||
+                cmp.right.titleAr.toLowerCase().includes(q)
+            ) ||
+            (s.flows ?? []).some((fl) =>
+              fl.nodes.some((n) => n.titleEn.toLowerCase().includes(q) || n.titleAr.toLowerCase().includes(q))
+            ) ||
+            (s.hierarchy?.levels ?? []).some(
+              (lvl) => lvl.titleEn.toLowerCase().includes(q) || lvl.titleAr.toLowerCase().includes(q)
+            ) ||
+            (s.syntaxBoxes ?? []).some(
+              (sb) =>
+                sb.labelEn.toLowerCase().includes(q) ||
+                sb.labelAr.toLowerCase().includes(q) ||
+                (sb.syntax ?? '').toLowerCase().includes(q)
+            ) ||
             s.keyPointsEn.some((k) => k.toLowerCase().includes(q)) ||
             s.keyPointsAr.some((k) => k.toLowerCase().includes(q))
         ) ||

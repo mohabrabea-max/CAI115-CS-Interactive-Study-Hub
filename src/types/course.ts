@@ -39,6 +39,99 @@ export interface CalloutBox {
   variant: 'tip' | 'warning' | 'trap' | 'code';
 }
 
+export type NoteColor = 'cyan' | 'indigo' | 'emerald' | 'amber' | 'rose' | 'violet';
+
+export interface SectionCard {
+  badge?: string;
+  titleEn: string;
+  titleAr: string;
+  bodyEn?: string;
+  bodyAr?: string;
+  bulletsEn?: string[];
+  bulletsAr?: string[];
+  code?: string;
+  footerEn?: string;
+  footerAr?: string;
+  color?: NoteColor;
+}
+
+export interface SectionCardGrid {
+  titleEn?: string;
+  titleAr?: string;
+  columns?: 2 | 3;
+  cards: SectionCard[];
+}
+
+export interface SectionComparisonSide {
+  badge?: string;
+  titleEn: string;
+  titleAr: string;
+  subtitleEn?: string;
+  subtitleAr?: string;
+  accent?: NoteColor;
+  pointsEn: string[];
+  pointsAr: string[];
+  code?: string;
+}
+
+export interface SectionComparison {
+  captionEn?: string;
+  captionAr?: string;
+  left: SectionComparisonSide;
+  right: SectionComparisonSide;
+  verdictEn?: string;
+  verdictAr?: string;
+}
+
+export interface SectionFlowNode {
+  badge?: string;
+  titleEn: string;
+  titleAr: string;
+  subEn?: string;
+  subAr?: string;
+  edgeLabelEn?: string;
+  edgeLabelAr?: string;
+  color?: NoteColor;
+}
+
+export interface SectionFlow {
+  titleEn?: string;
+  titleAr?: string;
+  nodes: SectionFlowNode[];
+  footerNoteEn?: string;
+  footerNoteAr?: string;
+}
+
+export interface SectionHierarchyLevel {
+  badge: string;
+  titleEn: string;
+  titleAr: string;
+  tagEn?: string;
+  tagAr?: string;
+  detailEn: string;
+  detailAr: string;
+  color?: NoteColor;
+}
+
+export interface SectionHierarchy {
+  variant: 'pyramid' | 'ladder';
+  titleEn?: string;
+  titleAr?: string;
+  levels: SectionHierarchyLevel[];
+  captionEn?: string;
+  captionAr?: string;
+}
+
+export interface SectionSyntaxBox {
+  labelEn: string;
+  labelAr: string;
+  syntax?: string;
+  chips?: string[];
+  noteEn?: string;
+  noteAr?: string;
+  color?: NoteColor;
+}
+
 export interface SectionTable {
   captionEn?: string;
   captionAr?: string;
@@ -86,6 +179,11 @@ export interface ModuleSection {
   summaryAr: string;
   paragraphsEn?: string[];
   paragraphsAr?: string[];
+  syntaxBoxes?: SectionSyntaxBox[];
+  flows?: SectionFlow[];
+  hierarchy?: SectionHierarchy;
+  cardGrids?: SectionCardGrid[];
+  comparisons?: SectionComparison[];
   analogy?: SectionAnalogy;
   steps?: SectionStep[];
   tables?: SectionTable[];
