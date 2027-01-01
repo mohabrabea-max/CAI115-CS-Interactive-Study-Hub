@@ -17,8 +17,9 @@ import {
   Zap,
 } from 'lucide-react';
 import { ALL_MODULES, CPP_MODULES, CS_MODULES, getModuleById } from './data/courseIndex';
-import type { ChapterTabId, LangMode, StudyProgress, ThemeMode, TrackId } from './types/course';
-import { DEFAULT_PROGRESS, loadLang, loadProgress, loadTheme, saveLang, saveProgress, saveTheme } from './utils/storage';
+import { CPP_SCRATCH_CHALLENGES } from './data/cppScratchChallenges';
+import type { ChapterTabId, LangMode, RevisionExamState, StudyProgress, ThemeMode, TrackId } from './types/course';
+import { DEFAULT_PROGRESS, DEFAULT_REVISION_EXAM, loadLang, loadProgress, loadTheme, saveLang, saveProgress, saveTheme } from './utils/storage';
 import { DashboardView } from './components/DashboardView';
 import { ModuleView } from './components/ModuleView';
 import { ExamsHubView } from './components/ExamsHubView';
@@ -26,6 +27,7 @@ import { QuickRefView } from './components/QuickRefView';
 import { BookmarksView } from './components/BookmarksView';
 import { AboutModal } from './components/AboutModal';
 import { CppCompilerWidget } from './components/cpp/CppCompilerWidget';
+import { CppScratchLab } from './components/cpp/CppScratchLab';
 
 type RouteState =
   | { view: 'dashboard' }
@@ -47,6 +49,7 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [trackFilter, setTrackFilter] = useState<'all' | TrackId>('all');
+  const [playgroundTab, setPlaygroundTab] = useState<'free' | 'scratch'>('free');
   const [progress, setProgress] = useState<StudyProgress>(() => loadProgress());
   const mainRef = useRef<HTMLElement>(null);
 
@@ -140,6 +143,26 @@ export default function App() {
     setProgress((p) => ({
       ...p,
       mockExamHistory: [...p.mockExamHistory, { date: new Date().toLocaleDateString(), mode, score, total }],
+    }));
+
+  const markScratchSolved = (challengeId: string) =>
+    setProgress((p) => ({
+      ...p,
+      solvedScratchIds: p.solvedScratchIds.includes(challengeId)
+        ? p.solvedScratchIds
+        : [...p.solvedScratchIds, challengeId],
+    }));
+
+  const saveScratchDraft = (challengeId: string, code: string) =>
+    setProgress((p) => ({
+      ...p,
+      scratchDrafts: { ...p.scratchDrafts, [challengeId]: code },
+    }));
+
+  const updateRevisionExam = (next: RevisionExamState) =>
+    setProgress((p) => ({
+      ...p,
+      revisionExam: next,
     }));
 
   const activeModule = route.view === 'module' ? getModuleById(route.moduleId) : undefined;
@@ -431,6 +454,7 @@ export default function App() {
                 progress={progress}
                 onRecordExam={recordExam}
                 onSetEssayGrade={setEssayGrade}
+                onUpdateRevisionExam={updateRevisionExam}
                 onGoDashboard={() => navigateRoute({ view: 'dashboard' })}
               />
             )}
@@ -448,25 +472,79 @@ export default function App() {
             )}
             {route.view === 'playground' && (
               <div className="space-y-4 pb-10">
-                <div className="rounded-2xl border border-cyan-500/30 bg-white dark:bg-slate-900/90 p-5 flex flex-wrap items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <h1 className="text-xl sm:text-2xl font-extrabold flex items-center gap-2" dir={isBi ? 'rtl' : 'ltr'}>
-                      <Terminal className="w-6 h-6 text-cyan-500 shrink-0" />
-                      <span>{isBi ? 'ملعب وكومبايلر C++ الحر (100% أوفلاين)' : 'Free C++ Offline Playground & Tracer'}</span>
-                    </h1>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
-                      {isBi ? 'اكتب أي كود C++ وشغّله أو تتبّعه خطوة بخطوة مع مراقبة الذاكرة.' : 'Write, run, and auto-step any C++ program offline with live Memory Watch.'}
-                    </p>
+                <div className="rounded-2xl border border-cyan-500/30 bg-white dark:bg-slate-900/90 p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <h1 className="text-xl sm:text-2xl font-extrabold flex items-center gap-2" dir={isBi ? 'rtl' : 'ltr'}>
+                        <Terminal className="w-6 h-6 text-cyan-500 shrink-0" />
+                        <span>{isBi ? 'كومبايلر وتحديات C++ (100% أوفلاين)' : 'C++ Offline Compiler & Scratch Coding Lab'}</span>
+                      </h1>
+                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400" dir={isBi ? 'rtl' : 'ltr'}>
+                        {isBi
+                          ? 'جرّب الكومبايلر الحر بالأمثلة الجاهزة، أو انتقل لقسم تحديات الـ IDE الفاضي لتكتب الكود من الصفر وتصحّحه تلقائيًا.'
+                          : 'Use the Free Playground with starters, or switch to the Blank-IDE Coding Lab to write C++ from scratch with automated grading.'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigateRoute({ view: 'dashboard' })}
+                      className="btn-press px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+                    >
+                      {isBi ? 'الرجوع للرئيسية' : 'Back to Dashboard'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateRoute({ view: 'dashboard' })}
-                    className="btn-press px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
-                  >
-                    {isBi ? 'الرجوع للرئيسية' : 'Back to Dashboard'}
-                  </button>
+
+                  {/* Playground Mode Switcher */}
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      dir={isBi ? 'rtl' : 'ltr'}
+                      onClick={() => setPlaygroundTab('free')}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+                        playgroundTab === 'free'
+                          ? 'bg-cyan-600 text-white border-cyan-500 shadow-sm'
+                          : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50'
+                      }`}
+                    >
+                      <Terminal className="w-4 h-4 shrink-0" />
+                      <span>{isBi ? 'الكومبايلر الحر + أمثلة جاهزة' : 'Free Playground + Starters'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      dir={isBi ? 'rtl' : 'ltr'}
+                      onClick={() => setPlaygroundTab('scratch')}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+                        playgroundTab === 'scratch'
+                          ? 'bg-violet-600 text-white border-violet-500 shadow-sm'
+                          : 'border-violet-500/40 bg-violet-500/10 text-violet-800 dark:text-violet-200 hover:bg-violet-500/20'
+                      }`}
+                    >
+                      <Code2 className="w-4 h-4 shrink-0" />
+                      <span>{isBi ? 'تحديات اكتب الكود من الصفر (IDE فاضي)' : 'Write From Scratch (Blank IDE)'}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold ltr-math ${
+                          playgroundTab === 'scratch'
+                            ? 'bg-white/25 text-white'
+                            : 'bg-violet-500/20 text-violet-700 dark:text-violet-300'
+                        }`}
+                      >
+                        {CPP_SCRATCH_CHALLENGES.filter((c) => progress.solvedScratchIds.includes(c.id)).length}/{CPP_SCRATCH_CHALLENGES.length}
+                      </span>
+                    </button>
+                  </div>
                 </div>
-                <CppCompilerWidget lang={lang} starters={PLAYGROUND_STARTERS} />
+
+                {playgroundTab === 'free' ? (
+                  <CppCompilerWidget lang={lang} starters={PLAYGROUND_STARTERS} />
+                ) : (
+                  <CppScratchLab
+                    lang={lang}
+                    solvedIds={progress.solvedScratchIds}
+                    drafts={progress.scratchDrafts}
+                    onSaveDraft={saveScratchDraft}
+                    onMarkSolved={markScratchSolved}
+                  />
+                )}
               </div>
             )}
           </div>
@@ -489,7 +567,9 @@ export default function App() {
         progress={progress}
         onClose={() => setAboutOpen(false)}
         onImportProgress={(next) => setProgress(next)}
-        onResetProgress={() => setProgress({ ...DEFAULT_PROGRESS })}
+        onResetProgress={() =>
+          setProgress({ ...DEFAULT_PROGRESS, revisionExam: { ...DEFAULT_REVISION_EXAM } })
+        }
       />
     </div>
   );

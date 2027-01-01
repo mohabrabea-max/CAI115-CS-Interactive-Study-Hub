@@ -19,14 +19,18 @@ import {
 } from '../data/courseIndex';
 import { buildMockExam, getSourceMeta, type ExamMode } from '../engine/examPool';
 import { generateDynamicQuestions } from '../engine/questionGenerator';
-import type { EssayCategory, LangMode, QuizQuestion, StudyProgress } from '../types/course';
+import { gradeFullRevisionExam } from '../engine/revisionExamGrader';
+import { REVISION_SHEET_SECTIONS } from '../data/revisionSheetExam';
+import type { EssayCategory, LangMode, QuizQuestion, RevisionExamState, StudyProgress } from '../types/course';
 import { FormattedText } from './FormattedText';
+import { RevisionSheetExamView } from './RevisionSheetExamView';
 
 interface Props {
   lang: LangMode;
   progress: StudyProgress;
   onRecordExam: (mode: string, score: number, total: number) => void;
   onSetEssayGrade: (id: string, grade: 'full' | 'partial' | 'review') => void;
+  onUpdateRevisionExam: (next: RevisionExamState) => void;
   onGoDashboard: () => void;
 }
 
@@ -35,10 +39,11 @@ export const ExamsHubView: React.FC<Props> = ({
   progress,
   onRecordExam,
   onSetEssayGrade,
+  onUpdateRevisionExam,
   onGoDashboard,
 }) => {
   const isBi = lang === 'bilingual';
-  const [hubTab, setHubTab] = useState<'mock' | 'essay' | 'generator'>('mock');
+  const [hubTab, setHubTab] = useState<'revision' | 'mock' | 'essay' | 'generator'>('revision');
 
   // Mock Exam state
   const [mode, setMode] = useState<ExamMode>('midterm');
@@ -236,29 +241,73 @@ export const ExamsHubView: React.FC<Props> = ({
           </button>
         </div>
 
-        {/* 3 Hub Tabs */}
+        {/* 4 Hub Tabs */}
         <div className="flex flex-wrap gap-2">
-          {[
-            { id: 'mock' as const, en: 'Timed Mock Exams (MCQ/TF)', ar: 'امتحانات اختياري وصح/خطأ' },
-            { id: 'essay' as const, en: `Essay & Written (${ALL_ESSAY_QUESTIONS.length})`, ar: `أسئلة مقالي وبرامج (${ALL_ESSAY_QUESTIONS.length})` },
-            { id: 'generator' as const, en: 'Infinite Practice Generator', ar: 'مولّد أسئلة لا نهائي' },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              dir={isBi ? 'rtl' : 'ltr'}
-              onClick={() => setHubTab(t.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
-                hubTab === t.id
-                  ? 'bg-emerald-600 text-white border-emerald-500'
-                  : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
-              }`}
-            >
-              {isBi ? t.ar : t.en}
-            </button>
-          ))}
+          {(() => {
+            const rev = progress.revisionExam;
+            const revBadge = rev.finalSubmitted
+              ? (() => {
+                  const r = gradeFullRevisionExam(REVISION_SHEET_SECTIONS, rev);
+                  return `${r.gpaResult.letter} · ${r.gpaResult.gpa.toFixed(2)}`;
+                })()
+              : rev.submittedSections.length > 0
+              ? `${rev.submittedSections.length}/${REVISION_SHEET_SECTIONS.length}`
+              : null;
+
+            return [
+              {
+                id: 'revision' as const,
+                en: 'CAI115 Revision Sheet Exam',
+                ar: 'امتحان شيت المراجعة الشامل (Revision Sheet)',
+                badge: revBadge,
+              },
+              { id: 'mock' as const, en: 'Timed Mock Exams (MCQ/TF)', ar: 'امتحانات اختياري وصح/خطأ', badge: null },
+              {
+                id: 'essay' as const,
+                en: `Essay & Written (${ALL_ESSAY_QUESTIONS.length})`,
+                ar: `أسئلة مقالي وبرامج (${ALL_ESSAY_QUESTIONS.length})`,
+                badge: null,
+              },
+              { id: 'generator' as const, en: 'Infinite Practice Generator', ar: 'مولّد أسئلة لا نهائي', badge: null },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                dir={isBi ? 'rtl' : 'ltr'}
+                onClick={() => setHubTab(t.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+                  hubTab === t.id
+                    ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                    : t.id === 'revision'
+                    ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-500/20'
+                    : 'border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <span>{isBi ? t.ar : t.en}</span>
+                {t.badge && (
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ltr-math ${
+                      hubTab === t.id ? 'bg-white/25 text-white' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                    }`}
+                  >
+                    {t.badge}
+                  </span>
+                )}
+              </button>
+            ));
+          })()}
         </div>
       </div>
+
+      {/* Tab 0: Standalone CAI115 Revision Sheet Exam */}
+      {hubTab === 'revision' && (
+        <RevisionSheetExamView
+          lang={lang}
+          examState={progress.revisionExam}
+          onUpdateState={onUpdateRevisionExam}
+          onRecordExam={onRecordExam}
+        />
+      )}
 
       {/* Tab 1: Timed Mock Exams */}
       {hubTab === 'mock' && (

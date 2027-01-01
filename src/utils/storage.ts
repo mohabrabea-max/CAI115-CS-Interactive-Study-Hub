@@ -1,8 +1,38 @@
-import type { LangMode, StudyProgress, ThemeMode } from '../types/course';
+import type { LangMode, RevisionExamState, StudyProgress, ThemeMode } from '../types/course';
 
 const STORAGE_KEY = 'cai115_study_hub_v1';
 const THEME_KEY = 'cai115_theme_v1';
 const LANG_KEY = 'cai115_lang_v1';
+
+export const DEFAULT_REVISION_EXAM: RevisionExamState = {
+  activeSectionId: 'sec_a',
+  textAnswers: {},
+  choiceAnswers: {},
+  gateAnswers: {},
+  circuitAnswers: {},
+  flowchartAnswers: {},
+  codeAnswers: {},
+  submittedSections: [],
+  finalSubmitted: false,
+};
+
+function hydrateRevisionExam(raw: unknown): RevisionExamState {
+  if (!raw || typeof raw !== 'object') return { ...DEFAULT_REVISION_EXAM };
+  const r = raw as Partial<RevisionExamState>;
+  return {
+    activeSectionId: typeof r.activeSectionId === 'string' && r.activeSectionId ? r.activeSectionId : 'sec_a',
+    textAnswers: r.textAnswers && typeof r.textAnswers === 'object' ? r.textAnswers : {},
+    choiceAnswers: r.choiceAnswers && typeof r.choiceAnswers === 'object' ? r.choiceAnswers : {},
+    gateAnswers: r.gateAnswers && typeof r.gateAnswers === 'object' ? r.gateAnswers : {},
+    circuitAnswers: r.circuitAnswers && typeof r.circuitAnswers === 'object' ? r.circuitAnswers : {},
+    flowchartAnswers: r.flowchartAnswers && typeof r.flowchartAnswers === 'object' ? r.flowchartAnswers : {},
+    codeAnswers: r.codeAnswers && typeof r.codeAnswers === 'object' ? r.codeAnswers : {},
+    submittedSections: Array.isArray(r.submittedSections) ? r.submittedSections : [],
+    finalSubmitted: Boolean(r.finalSubmitted),
+    finalSubmittedAt: typeof r.finalSubmittedAt === 'string' ? r.finalSubmittedAt : undefined,
+    lastSavedAt: typeof r.lastSavedAt === 'string' ? r.lastSavedAt : undefined,
+  };
+}
 
 export function loadTheme(): ThemeMode {
   try {
@@ -46,16 +76,19 @@ export const DEFAULT_PROGRESS: StudyProgress = {
   quizScores: {},
   solvedDebugIds: [],
   solvedOutputIds: [],
+  solvedScratchIds: [],
+  scratchDrafts: {},
   essaySelfGrades: {},
   bookmarks: [],
   notes: {},
   mockExamHistory: [],
+  revisionExam: { ...DEFAULT_REVISION_EXAM },
 };
 
 export function loadProgress(): StudyProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS };
+    if (!raw) return { ...DEFAULT_PROGRESS, revisionExam: { ...DEFAULT_REVISION_EXAM } };
     const parsed = JSON.parse(raw) as Partial<StudyProgress>;
     return {
       completedChapters: Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [],
@@ -63,14 +96,17 @@ export function loadProgress(): StudyProgress {
       quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
       solvedDebugIds: Array.isArray(parsed.solvedDebugIds) ? parsed.solvedDebugIds : [],
       solvedOutputIds: Array.isArray(parsed.solvedOutputIds) ? parsed.solvedOutputIds : [],
+      solvedScratchIds: Array.isArray(parsed.solvedScratchIds) ? parsed.solvedScratchIds : [],
+      scratchDrafts: parsed.scratchDrafts && typeof parsed.scratchDrafts === 'object' ? parsed.scratchDrafts : {},
       essaySelfGrades:
         parsed.essaySelfGrades && typeof parsed.essaySelfGrades === 'object' ? parsed.essaySelfGrades : {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
       mockExamHistory: Array.isArray(parsed.mockExamHistory) ? parsed.mockExamHistory : [],
+      revisionExam: hydrateRevisionExam(parsed.revisionExam),
     };
   } catch {
-    return { ...DEFAULT_PROGRESS };
+    return { ...DEFAULT_PROGRESS, revisionExam: { ...DEFAULT_REVISION_EXAM } };
   }
 }
 
@@ -117,11 +153,14 @@ export function parseImportedProgress(text: string): StudyProgress | null {
       quizScores: src.quizScores && typeof src.quizScores === 'object' ? src.quizScores : {},
       solvedDebugIds: Array.isArray(src.solvedDebugIds) ? src.solvedDebugIds : [],
       solvedOutputIds: Array.isArray(src.solvedOutputIds) ? src.solvedOutputIds : [],
+      solvedScratchIds: Array.isArray(src.solvedScratchIds) ? src.solvedScratchIds : [],
+      scratchDrafts: src.scratchDrafts && typeof src.scratchDrafts === 'object' ? src.scratchDrafts : {},
       essaySelfGrades:
         src.essaySelfGrades && typeof src.essaySelfGrades === 'object' ? src.essaySelfGrades : {},
       bookmarks: Array.isArray(src.bookmarks) ? src.bookmarks : [],
       notes: src.notes && typeof src.notes === 'object' ? src.notes : {},
       mockExamHistory: Array.isArray(src.mockExamHistory) ? src.mockExamHistory : [],
+      revisionExam: hydrateRevisionExam(src.revisionExam),
     };
   } catch {
     return null;

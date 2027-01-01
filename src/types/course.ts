@@ -368,14 +368,71 @@ export interface MockExamRecord {
   total: number;
 }
 
+export interface CppScratchTestCase {
+  labelEn: string;
+  labelAr: string;
+  stdin: string;
+  expectedDisplay: string;
+  matchMode: 'exact' | 'tokens' | 'regex';
+  expectedTokens?: string[];
+  orderedTokens?: boolean;
+  forbiddenTokens?: string[];
+  regex?: string;
+}
+
+export interface CppScratchChallenge {
+  id: string;
+  moduleId: number;
+  difficulty: 'easy' | 'medium' | 'hard';
+  titleEn: string;
+  titleAr: string;
+  promptEn: string;
+  promptAr: string;
+  inputFormatEn: string;
+  inputFormatAr: string;
+  outputFormatEn: string;
+  outputFormatAr: string;
+  sampleStdin: string;
+  sampleStdout: string;
+  testCases: CppScratchTestCase[];
+  requirePatterns?: { pattern: string; labelEn: string; labelAr: string }[];
+  hintEn: string;
+  hintAr: string;
+  solutionCode: string;
+  sourceLabel: string;
+}
+
+export interface RevisionExamState {
+  activeSectionId: string;
+  textAnswers: Record<string, string>;
+  choiceAnswers: Record<string, number>;
+  gateAnswers: Record<string, { name?: string; expr?: string }>;
+  circuitAnswers: Record<
+    string,
+    { x1?: string; x2?: string; y?: string; table?: Record<string, 0 | 1> }
+  >;
+  flowchartAnswers: Record<
+    string,
+    { symbols?: Record<number, string>; formulaIdx?: number }
+  >;
+  codeAnswers: Record<string, string>;
+  submittedSections: string[];
+  finalSubmitted: boolean;
+  finalSubmittedAt?: string;
+  lastSavedAt?: string;
+}
+
 export interface StudyProgress {
   completedChapters: number[];
   checkedItems: Record<string, boolean>;
   quizScores: Record<number, { best: number; total: number }>;
   solvedDebugIds: string[];
   solvedOutputIds: string[];
+  solvedScratchIds: string[];
+  scratchDrafts: Record<string, string>;
   essaySelfGrades: Record<string, 'full' | 'partial' | 'review'>;
   bookmarks: number[];
   notes: Record<number, string>;
   mockExamHistory: MockExamRecord[];
+  revisionExam: RevisionExamState;
 }
